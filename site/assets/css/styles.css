@@ -1185,6 +1185,28 @@ body.nav-open .menu-btn .icon-close { display: inline-block; }
 .price-note p { flex: 1; min-width: 240px; font-size: 14.5px; line-height: 1.7; color: var(--muted); }
 .price-note p b { color: var(--ink); }
 
+/* Student subscription plans */
+.plans-head { text-align: center; max-width: 740px; margin: 48px auto 28px; }
+.plans-head h3 {
+  font-family: 'Alexandria', sans-serif;
+  font-weight: 800;
+  font-size: clamp(24px, 3.4vw, 34px);
+  letter-spacing: -.03em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.plans-head p { margin-top: 10px; font-size: 15.5px; line-height: 1.8; color: var(--muted); }
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.price-card h4 { font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -.02em; line-height: 1.3; }
+.pl-sub { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.price-featured .pl-sub { color: #B9C1DF; }
+.plans-fine { margin-top: 16px; text-align: center; font-size: 13px; line-height: 1.8; color: var(--muted); }
+
 /* ==========================================================================
    Process (dark)
    ========================================================================== */
@@ -2066,6 +2088,7 @@ body.nav-open .menu-btn .icon-close { display: inline-block; }
   .work-cta { grid-column: 1 / -1; min-height: 240px; }
   .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .price-featured { margin-top: 0; margin-bottom: 0; }
+  .plan-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps::before { display: none; }
   .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -130,6 +130,18 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   assert(contactState.waText.includes('970592533678'), `contact WhatsApp card shows number (${contactState.waText})`);
   assert(contactState.igHidden && contactState.fbHidden, 'empty Instagram/Facebook cards are hidden');
 
+  // Student subscription plans
+  const plansState = await page.evaluate(() => ({
+    count: document.querySelectorAll('.plan-grid .plan-card').length,
+    featured: document.querySelectorAll('.plan-grid .plan-card.price-featured').length,
+    links: [...document.querySelectorAll('.plan-grid .plan-card [data-wa]')].map((a) => a.getAttribute('href') || ''),
+    hasPlansAnchor: !!document.getElementById('plans')
+  }));
+  assert(plansState.count === 3, `3 student subscription plans (got ${plansState.count})`);
+  assert(plansState.featured === 1, `one featured plan (got ${plansState.featured})`);
+  assert(plansState.hasPlansAnchor, '#plans anchor exists');
+  assert(plansState.links.length === 3 && plansState.links.every((h) => h.startsWith('https://wa.me/970592533678?text=')), 'plan CTAs open WhatsApp with configured number');
+
   // Filters
   await page.evaluate(() => document.getElementById('works').scrollIntoView());
   await wait(150);

@@ -1,7 +1,0 @@
-# dependencies & test artifacts
-tools/node_modules/
-tools/shots/
-tools/*.log
-
-# deployment archive (rebuilt from site/)
-hallha-site.zip
