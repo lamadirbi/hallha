@@ -65,6 +65,7 @@ hallha/
 │  ├─ source/stories.html         ← مصدر صور الستوري للهايلايتات (14 سلايد: ?h=<key>&i=<n>)
 │  ├─ exports/                    ← المخرجات الجاهزة PNG (منها highlight-<key>-story-<n>-1080x1920.png)
 │  └─ launch-kit.md               ← بايو + بوستات + هايلايت + قوالب ردود
+│  └─ video-scripts.md            ← سكريبتات سلسلة الريلز (20 فيديو: هوك + نص + CTA لكل موضوع بالموقع)
 ├─ samples-src/                   ← مصادر تصاميم/أغلفة النماذج
 ├─ tools/                         ← سكربتات التطوير والفحص (مش جزء من الموقع)
 ├─ deploy/nginx-hallha.conf       ← نموذج إعداد Nginx
