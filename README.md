@@ -3,8 +3,9 @@
 موقع تعريفي ثابت (Static) بالعربي واتجاه RTL، بدون أي framework أو build step — HTML + CSS + JS فقط، وخطوط محلية. مستوحى من شخصية البراند الرسمية «رفيقة حلّها».
 
 - **الشعار والهوية:** «حلّها» / HALLHA — «حلّها… وارتاح بالك.» — لكل التخصصات الجامعية، من 5 لـ 50 ₪.
-- **🔗 الرابط النظيف للمشاركة:** https://lamadirbi.github.io/hallha/ (GitHub Pages — بدون أي تحذيرات)
-- **الموقع على السيرفر:** https://hallha.169.58.236.15.nip.nu ⚠️ (شغّال، بس دومين `nip.nu` المشترك محظور عند Google Safe Browsing فكروم بيعرض «Dangerous site» لكل `*.nip.nu` — شوف قسم النشر)
+- **🔗 رابط الموقع (نظيف):** **https://hallha.abrdns.com** (على سيرفرك، HTTPS + شهادة Let's Encrypt تلقائية، بدون أي تحذيرات)
+- **نسخة احتياطية:** https://lamadirbi.github.io/hallha/ (GitHub Pages)
+- **الرابط القديم:** `hallha.169.58.236.15.nip.nu` → بيعمل تحويل تلقائي لـ `hallha.abrdns.com` (دومين `nip.nu` المشترك محظور عند Google Safe Browsing)
 - **مستودع GitHub:** https://github.com/lamadirbi/hallha
 - **دليل الصفحة (بايو، هايلايت، بوستات، قوالب ردود):** [`brand/launch-kit.md`](brand/launch-kit.md)
 - **الشخصية الرسمية وقواعد استخدامها:** [`brand/character/README.md`](brand/character/README.md)
@@ -99,17 +100,18 @@ window.HALLHA_CONFIG = {
 
 | الوجهة | الرابط | الملاحظات |
 |---|---|---|
-| GitHub Pages (للمشاركة) | **https://lamadirbi.github.io/hallha/** | من فرع `gh-pages` — نظيف بدون تحذيرات |
-| السيرفر (أساسي) | https://hallha.169.58.236.15.nip.nu | Contabo `169.58.236.15` — aaPanel + Nginx + Let's Encrypt. ⚠️ `nip.nu` محظور عند Google Safe Browsing (كل `*.nip.nu`)، فهاد الرابط بيطلع تحذير أحمر بكرووم لحد ما ننقل لسب-دومين نظيف |
+| **السيرفر (الرسمي)** | **https://hallha.abrdns.com** | Contabo `169.58.236.15` — aaPanel + Nginx + Let's Encrypt. دومين `abrdns.com` (CloudDNS) A record → `169.58.236.15`؛ نظيف عند Google Safe Browsing ✅ |
+| GitHub Pages (احتياطي) | https://lamadirbi.github.io/hallha/ | من فرع `gh-pages` — نظيف بدون تحذيرات |
+| القديم | http://hallha.169.58.236.15.nip.nu | 301 → `https://hallha.abrdns.com` (لأن `nip.nu` كامل محظور عند Google Safe Browsing) |
 
-> **ليش التحذير؟** Google Safe Browsing حظر دومين `nip.nu` المشترك (wildcard DNS) كامل — مو الموقع تبعنا ولا الـ IP. تأكدنا: `hallha...nip.nu` و`zikra...nip.nu` و`farah...nip.nu` كلهم نفس النتيجة، بينما الـ IP `169.58.236.15` وحاله نظيف.
-> **الحل:** سب-دومين نظيف على نفس السيرفر — يا إما `*.duckdns.org` جديد (من حساب DuckDNS: أضف اسم جديد من موقعهم مثل `hallhastudy` وبعدها نربطه + شهادة SSL بخطوة)، أو دومين خاص إذا عندك واحد (`hallha.<دومينك>` → A record على `169.58.236.15`).
+> **ملاحظة عن `nip.nu`:** Google Safe Browsing حاظر دومين `nip.nu` المشترك كامل (كل `*.nip.nu` بيطلع عليه «Dangerous site» بكرووم — حتى zikra/farah/aboodi/radarbusiness)، بينما الـ IP `169.58.236.15` نظيف. لهدا نقلنا HALLHA على `hallha.abrdns.com` وخلّينا `nip.nu` يعمل تحويل إله.
 
 **تفاصيل النشر عالسيرفر:**
 - Web root: `/www/wwwroot/hallha` (مالكه `www:www`).
-- Vhost: `/www/server/panel/vhost/nginx/hallha.169.58.236.15.nip.nu.conf` (منفصل تماماً عن باقي المواقع — ما منلمس أي vhost ثاني).
-- الشهادة: `/etc/letsencrypt/live/hallha.169.58.236.15.nip.nu/` — certbot webroot + `certbot.timer` + renew hook بيعمل nginx reload.
-- HTTP → HTTPS redirect تلقائي.
+- Vhost الجديد: `/www/server/panel/vhost/nginx/hallha.abrdns.com.conf` — HTTP (acme + redirect) + HTTPS، **منفصل تماماً عن باقي المواقع**.
+- Vhost القديم: `/www/server/panel/vhost/nginx/hallha.169.58.236.15.nip.nu.conf` — صار redirect فقط لـ `hallha.abrdns.com` + acme-challenge (للشهادة القديمة).
+- الشهادة: `/etc/letsencrypt/live/hallha.abrdns.com/` — certbot webroot + `certbot.timer` + renew hook بيعمل nginx reload (dry-run نجح). شهادة `hallha.169.58.236.15.nip.nu` لسا موجودة للتجديد بس.
+- HTTP → HTTPS redirect تلقائي + HSTS.
 
 **إعادة الرفع بعد أي تعديل على الموقع:**
 ```bash
@@ -132,7 +134,7 @@ git push -f origin gh-pages
 ```
 
 ### قاعدة رفع المشاريع الجاية على نفس السيرفر (سب-دومين لكل مشروع)
-1. سب-دومين نظيف لسه مش محظور: دومين خاص عندك (`<اسم>.<دومينك>` A → `169.58.236.15`) أو `*.duckdns.org` جديد (لازم يتضاف من موقع DuckDNS وأنت مسجّل دخول — الـ API ما بيعمل أسماء جديدة). ⚠️ **لا تستخدم `nip.nu`** — الدومين المشترك كامل محظور عند Google Safe Browsing وكروم بيعرض «Dangerous site» لكل `*.nip.nu`.
+1. سب-دومين نظيف: المستخدم عنده CloudDNS ويعمل سب-دومينات مجانية زي `hallha.abrdns.com` (A record → `169.58.236.15`) — استخدمها (نظيفة عند Google Safe Browsing). بدائل: دومين خاص (`<اسم>.<دومينك>` A → `169.58.236.15`) أو `*.duckdns.org` جديد (يتضاف من موقع DuckDNS وأنت مسجّل دخول). ⚠️ **لا تستخدم `nip.nu`** — الدومين المشترك كامل محظور عند Google Safe Browsing وكروم بيعرض «Dangerous site» لكل `*.nip.nu`.
 2. Web root جديد `/www/wwwroot/<اسم-المشروع>` + ملف vhost جديد `/www/server/panel/vhost/nginx/<domain>.conf` — **بدون أي تعديل على vhosts ثانية**.
 3. `/www/server/nginx/sbin/nginx -t && /www/server/nginx/sbin/nginx -s reload`.
 4. شهادة SSL: `certbot certonly --webroot -w /www/wwwroot/<اسم> -d <domain>` ثم بلوك 443.
@@ -178,5 +180,6 @@ node render-samples.js           # إعادة توليد أغلفة النماذ
 - [x] الكود على GitHub + نسخة GitHub Pages.
 - [ ] **روابط انستغرام وفيسبوك** لما تفتح الصفحات → تنحط بـ `config.js` وتتفعّل البطاقات.
 - [ ] **تغيير باسوردات السيرفر** (root و aapanel) لأنها انبعتت بالشات — مستحسن تغييرها فوراً.
-- [ ] (اختياري) سب-دومين نظيف على السيرفر بدل `nip.nu` — يا إما `*.duckdns.org` جديد (يتضاف من حساب DuckDNS) أو دومين خاص (`hallha.<دومينك>` → A `169.58.236.15`)، وبعدها vhost + certbot بدقيقة. الرابط النظيف حالياً: `https://lamadirbi.github.io/hallha/`.
+- [x] سب-دومين نظيف على السيرفر: `hallha.abrdns.com` (CloudDNS) + HTTPS + تلقائي التجديد، والقديم `nip.nu` صار تحويل إله.
+- [ ] (اختياري) ربط سب-دومين `hallha.abrdns.com` بالـ Dynamic URL تبع CloudDNS إذا تغيّر IP السيرفر مستقبلاً (أو تحديث الـ A record يدوياً؛ السيرفر ثابت فمش ضروري هلق).
 - [ ] **فيديوهات الريلز** (صورة + صوت) — الخطوة الجاية.
