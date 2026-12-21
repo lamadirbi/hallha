@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Handwritten Homework — Portfolio Cover</title>
+<link rel="stylesheet" href="../site/assets/fonts/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow: hidden; }
+  body { width: 1440px; height: 900px; overflow: hidden; font-family: 'IBM Plex Sans Arabic', sans-serif; color: #10162F; background: linear-gradient(135deg, #F6EFE0 0%, #EFE6D3 55%, #F3ECDD 100%); position: relative; -webkit-font-smoothing: antialiased; }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(16,22,47,.14) 1.5px, transparent 1.5px); background-size: 28px 28px; mask-image: linear-gradient(110deg, rgba(0,0,0,.55), transparent 62%); -webkit-mask-image: linear-gradient(110deg, rgba(0,0,0,.55), transparent 62%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); }
+  .blob.a { width: 460px; height: 460px; background: rgba(201,242,84,.55); top: -200px; right: -140px; }
+  .blob.b { width: 420px; height: 420px; background: rgba(255,107,74,.24); bottom: -200px; left: -120px; }
+  .stage { position: relative; z-index: 2; height: 100%; padding: 52px 60px; display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 40px; align-items: center; }
+  .stage > div { min-width: 0; }
+  .brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 34px; }
+  .brand-row img { width: 48px; height: 48px; border-radius: 13px; box-shadow: 0 8px 18px rgba(16,22,47,.16); }
+  .brand-row b { font-family: 'Alexandria'; font-weight: 900; font-size: 25px; letter-spacing: -.04em; }
+  .brand-row span { font-size: 14px; color: #666C87; font-weight: 600; margin-inline-start: 6px; padding-inline-start: 14px; border-inline-start: 1.5px solid rgba(16,22,47,.16); }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; background: #10162F; color: #C9F254; border-radius: 999px; padding: 7px 15px; font-family: 'Space Grotesk'; font-weight: 700; font-size: 13.5px; letter-spacing: .05em; direction: ltr; }
+  .kicker i { width: 8px; height: 8px; border-radius: 50%; background: #FF6B4A; display: block; }
+  h1 { font-family: 'Alexandria'; font-weight: 900; font-size: 64px; line-height: 1.22; letter-spacing: -.045em; margin-top: 18px; color: #10162F; }
+  h1 .mk { position: relative; display: inline-block; white-space: nowrap; z-index: 0; }
+  h1 .mk::before { content: ""; position: absolute; z-index: -1; left: -.05em; right: -.05em; bottom: .06em; height: .44em; background: #C9F254; border-radius: 8px; transform: rotate(-1deg); }
+  h1 .coral { color: #D8481F; }
+  .sub { margin-top: 18px; font-size: 19.5px; line-height: 1.8; color: #5F6684; font-weight: 500; max-width: 33ch; }
+  .sub b { color: #10162F; font-weight: 700; }
+  .features { margin-top: 24px; display: flex; flex-direction: column; gap: 11px; }
+  .feat { display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 600; color: #1A2247; }
+  .feat i { flex: none; width: 27px; height: 27px; border-radius: 9px; background: #10162F; color: #C9F254; display: grid; place-items: center; }
+  .feat i svg { width: 15px; height: 15px; }
+  .feat:nth-child(2) i { background: #C9F254; color: #10162F; border: 1.5px solid #10162F; border-radius: 9px; }
+  .chips { display: flex; gap: 9px; margin-top: 26px; flex-wrap: wrap; }
+  .chip { background: #FFFCF6; border: 1.5px solid rgba(16,22,47,.14); border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 700; color: #1A2247; box-shadow: 0 6px 14px rgba(16,22,47,.06); }
+  .chip.on { background: #FF6B4A; border-color: #10162F; color: #10162F; }
+
+  .preview { position: relative; height: 760px; display: flex; align-items: center; justify-content: center; }
+  .sheet-back { position: absolute; width: 410px; height: 620px; background: #E3DBC9; border: 1.5px solid rgba(16,22,47,.1); border-radius: 8px; transform: rotate(4.5deg) translate(18px, 6px); box-shadow: 0 24px 50px rgba(30,34,54,.16); }
+  .sheet { position: relative; height: 700px; width: auto; transform: rotate(-2.2deg); border-radius: 5px; overflow: hidden; box-shadow: 0 36px 70px rgba(30,34,54,.32), 0 2px 0 rgba(255,255,255,.6) inset; background: #FFFCF2; }
+  .sheet img { display: block; height: 100%; width: auto; }
+  .tag-paper { position: absolute; top: 46px; left: 6px; background: #FF6B4A; color: #10162F; font-family: 'Alexandria'; font-weight: 900; font-size: 16px; padding: 9px 17px; border-radius: 12px; border: 2px solid #10162F; transform: rotate(-6deg); box-shadow: 5px 6px 0 #10162F; z-index: 4; }
+  .tag-ok { position: absolute; bottom: 40px; right: 0; display: flex; align-items: center; gap: 9px; background: #C9F254; color: #10162F; border: 2px solid #10162F; border-radius: 16px; padding: 10px 15px; font-weight: 700; transform: rotate(3deg); box-shadow: 5px 6px 0 #10162F; z-index: 4; }
+  .tag-ok i { width: 28px; height: 28px; border-radius: 50%; background: #10162F; color: #C9F254; display: grid; place-items: center; flex: none; }
+  .tag-ok i svg { width: 15px; height: 15px; }
+  .tag-ok small { display: block; font-size: 11px; opacity: .72; line-height: 1.4; }
+  .tag-ok b { display: block; font-family: 'Alexandria'; font-size: 14.5px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="dots"></div><div class="blob a"></div><div class="blob b"></div>
+<div class="stage">
+  <div>
+    <div class="brand-row"><img src="../site/assets/img/logo-mark.svg" alt=""><b>حلّها</b><span>نماذج واجبات للطلاب</span></div>
+    <span class="kicker"><i></i> HANDWRITTEN HOMEWORK · A4</span>
+    <h1>واجبات <span class="mk">بخط اليد</span><br><span class="coral">مرتّبة وجاهزة.</span></h1>
+    <div class="sub">صفحة دفتر بخط عربي <b>واضح ومرتّب</b> — شرح، خطوات، كود، وتحليل تعقيد… كل شي بمكانه.</div>
+    <div class="features">
+      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></i> خط عربي مرتّب + كود Java بخط اليد</div>
+      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></i> صفحة A4 واحدة جاهزة للطباعة</div>
+      <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></i> تسليم PDF عالي الدقة أو صورة PNG</div>
+    </div>
+    <div class="chips">
+      <span class="chip on">نموذج: البحث الثنائي</span>
+      <span class="chip">PDF · PNG</span>
+      <span class="chip">A4 — صفحة واحدة</span>
+    </div>
+  </div>
+  <div class="preview">
+    <div class="sheet-back"></div>
+    <div class="sheet"><img src="../site/samples/handwritten/homework-binary-search.png" alt=""></div>
+    <div class="tag-paper">تحليل الخوارزميات</div>
+    <div class="tag-ok">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></i>
+      <span><small>جاهز للطباعة والتسليم</small><b>PDF أو صورة PNG</b></span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

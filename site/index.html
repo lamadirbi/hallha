@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حلّها — واجبات، كويزات وتقارير لكل التخصصات الجامعية</title>
+<meta name="description" content="حلّها: حل واجبات، كويزات، واجبات بخط اليد، تقارير وتوثيق ومشاريع برمجية — لكل التخصصات الجامعية (هندسة، طب، قانون، إدارة أعمال، آداب، تكنولوجيا معلومات وغيرها) وبأسعار رمزية من 5 إلى 50 شيكل.">
+<meta name="theme-color" content="#FDF4F8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حلّها — واجبك… علينا.">
+<meta property="og:description" content="واجبات، كويزات، بخط اليد، تقارير ومشاريع — لكل التخصصات الجامعية، مرتّبة وبالوقت، من 5 إلى 50 شيكل.">
+<meta property="og:image" content="assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Alexandria-Arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexSansArabic-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M8.5 7.5h7M8.5 11h5"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8 8.5 1.2 1.2L11.5 7.4M8 14.5l1.2 1.2 2.3-2.3M14.5 8.5H17M14.5 14.5H17"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.4 2.4 0 0 0-3.4-3.4L4.6 16.6z"/><path d="m13.8 7.4 3.4 3.4M4 20l1-4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h8L19 8v13.2H6z"/><path d="M14 2.8V8h5M9.2 12.5h6M9.2 16h4.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.2L4 8.5"/><path d="M4 4v4.5h4.5M4 13a8 8 0 0 0 14.6 4.2L20 15.5"/><path d="M20 20v-4.5h-4.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.6 4.6L19 7"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V8a1.5 1.5 0 0 1 1.5-1.5h5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 4.7 2.6 7.4 8 8-5.4.6-7.4 3.3-8 8-.6-4.7-2.6-7.4-8-8 5.4-.6 7.4-3.3 8-8z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.8 7.5 9.5 4.5-1.7 7.5-5.1 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8 8 0 0 1-11.9 7L4 20l1.5-4.2A8 8 0 1 1 20.5 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+  <symbol id="i-rupee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10M7 8.5h10M7 13h4c3.6 0 5.5-1.8 5.5-4.5M9 13l6.5 7"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.54 0-3.04-.41-4.35-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.33c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.06 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.06 0 1.21.88 2.38 1 2.55.13.17 1.73 2.64 4.2 3.7.59.25 1.04.4 1.4.51.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2C16.5 2.1 15.4 2 14.2 2 11.5 2 9.8 3.6 9.8 6.5v2H7v3.3h2.8V22H14V11.8h3l.5-3.3H14z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-9.6-9C.9 8.3 2.6 4.8 6 4.3c2.2-.3 4.2.8 5.2 2.6.2.4.8.4 1 0 1-1.8 3-2.9 5.2-2.6 3.4.5 5.1 4 3.6 7.2-2.1 4.4-9 9-9 9z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="حلّها — الصفحة الرئيسية">
+      <img src="assets/img/logo-mark.svg" alt="" width="46" height="46">
+      <span class="brand-text"><b>حلّها</b><small>HALLHA</small></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
+      <a href="#services">الخدمات</a>
+      <a href="#works">أعمالنا</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#process">طريقة الطلب</a>
+      <a href="#request">اطلب خدمتك</a>
+      <a href="#faq">أسئلة شائعة</a>
+      <a class="nav-cta" href="#contact" data-wa>
+        <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        اطلب واجبك
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm header-cta" href="#contact" data-wa>
+        <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        اطلب واجبك
+      </a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="blob blob-lime"></span>
+      <span class="blob blob-coral"></span>
+      <span class="hero-dots"></span>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="badge reveal">
+          <i class="badge-dot"></i>
+          لكل التخصصات الجامعية · من 5 إلى 50 شيكل
+        </span>
+        <h1 id="heroTitle" class="reveal">
+          واجبك… <span class="marker">محلول بذكاء</span>،<br>
+          وبسعر بيريّح جيبك.
+        </h1>
+        <p class="hero-lead reveal">
+          من كويز قصير، لواجب بخط اليد، لتقرير أو مشروع — إحنا بنساعدك توصّل الحل مرتّب
+          وبالوقت، وبأسعار رمزية بتناسب الطلاب. لكل التخصصات: هندسة، طب، قانون،
+          إدارة أعمال، آداب، تكنولوجيا معلومات… وأكثر.
+        </p>
+        <div class="hero-ctas reveal">
+          <a class="btn btn-primary btn-lg" href="#contact" data-wa data-wa-msg="مرحباً حلّها 👋 بدي أطلب حل واجب/مشروع.">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            اطلب واجبك الآن
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#request">
+            عبّي طلب خدمة
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+          </a>
+        </div>
+        <ul class="hero-trust reveal" aria-label="مميزات الخدمة">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> تسليم في الوقت المتفق عليه</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> تعديلات ضمن الاتفاق</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> شرح مختصر مع الحل</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> خصوصية تامة</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="hv-glow"></div>
+
+        <div class="mascot-card">
+          <img src="assets/img/mascot.jpg" alt="" width="1024" height="1536">
+        </div>
+
+        <div class="req-card">
+          <div class="req-top">
+            <span class="req-id">طلب جديد <b>#1042</b></span>
+            <span class="pill-live"><i></i> قيد التنفيذ</span>
+          </div>
+          <h3>تقرير مادة — إدارة أعمال</h3>
+          <div class="req-tags"><span>Word</span><span>12 صفحة</span><span>مع المراجع</span></div>
+          <ul class="req-steps">
+            <li class="done"><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span> قراءة التعليمات <em>تم</em></li>
+            <li class="done"><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span> كتابة التقرير والتوثيق <em>تم</em></li>
+            <li class="now"><span class="tick"></span> المراجعة النهائية <em>الآن</em></li>
+          </ul>
+          <div class="req-foot">
+            <div><small>السعر</small><b>25 ₪</b></div>
+            <div><small>التسليم</small><b>بكرا 10:00</b></div>
+          </div>
+        </div>
+
+        <div class="note note-coral">
+          <small>مش بس هندسة!</small>
+          <b>لكل التخصصات الجامعية</b>
+        </div>
+
+        <div class="note note-lime">
+          <span class="nl-ic"><svg class="icon"><use href="#i-check"/></svg></span>
+          <span><small>جاهز للتسليم</small><b>مرتّب + مع الشرح</b></span>
+        </div>
+
+        <div class="sticker">
+          <svg class="icon"><use href="#i-spark"/></svg>
+          <span>حلّها</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="marquee" aria-label="التخصصات والخدمات">
+    <div class="marquee-track">
+      <ul class="marquee-list">
+        <li>هندسة</li><li>طب</li><li>تمريض</li><li>صيدلة</li><li>قانون</li><li>إدارة أعمال</li><li>محاسبة</li>
+        <li>تربية</li><li>آداب</li><li>إعلام</li><li>تصميم</li><li>علم نفس</li><li>تكنولوجيا معلومات</li>
+        <li>برمجة</li><li>كويزات</li><li>واجبات بخط اليد</li><li>تقارير وتوثيق</li><li>ومشاريع برمجية</li>
+      </ul>
+      <ul class="marquee-list" aria-hidden="true">
+        <li>هندسة</li><li>طب</li><li>تمريض</li><li>صيدلة</li><li>قانون</li><li>إدارة أعمال</li><li>محاسبة</li>
+        <li>تربية</li><li>آداب</li><li>إعلام</li><li>تصميم</li><li>علم نفس</li><li>تكنولوجيا معلومات</li>
+        <li>برمجة</li><li>كويزات</li><li>واجبات بخط اليد</li><li>تقارير وتوثيق</li><li>ومشاريع برمجية</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services" id="services" aria-labelledby="servicesTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i></i> خدماتنا</span>
+        <h2 id="servicesTitle">كل اللي بتحتاجه لمادتك…<br><span class="marker-soft">بمكان واحد.</span></h2>
+        <p>أي تخصص كنت بتدرس — اختار الخدمة اللي بتناسبك، ابعت التفاصيل، وخلّي الباقي علينا.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal" style="--d:.0s">
+          <div class="sc-top"><span class="sc-ic"><svg class="icon"><use href="#i-book"/></svg></span><span class="sc-num">01</span></div>
+          <h3>حل واجبات</h3>
+          <p>شيتات، تمارين، مسائل، وتقارير — لكل المواد ولكل التخصصات، مرتبة وواضحة مع خطوات الحل المختصرة.</p>
+          <div class="sc-tags"><span>لجميع المواد</span><span>لجميع التخصصات</span></div>
+        </article>
+
+        <article class="service-card reveal" style="--d:.06s">
+          <div class="sc-top"><span class="sc-ic sc-ic-lime"><svg class="icon"><use href="#i-quiz"/></svg></span><span class="sc-num">02</span></div>
+          <h3>كويزات واختبارات قصيرة</h3>
+          <p>حل دقيق مع مفتاح إجابات وشرح مختصر لكل سؤال، جاهز للمراجعة والتسليم.</p>
+          <div class="sc-tags"><span>أونلاين / ورقي</span><span>PDF</span></div>
+        </article>
+
+        <article class="service-card reveal" style="--d:.12s">
+          <div class="sc-top"><span class="sc-ic sc-ic-coral"><svg class="icon"><use href="#i-pen"/></svg></span><span class="sc-num">03</span></div>
+          <h3>واجبات بخط اليد</h3>
+          <p>نسخة بخط واضح ومرتب على ورقة دفتر — جاهزة للطباعة أو تسليمها كصور.</p>
+          <div class="sc-tags"><span>PDF / صور</span><span>جاهز للطباعة</span></div>
+        </article>
+
+        <article class="service-card reveal" style="--d:.0s">
+          <div class="sc-top"><span class="sc-ic"><svg class="icon"><use href="#i-code"/></svg></span><span class="sc-num">04</span></div>
+          <h3>مشاريع برمجية</h3>
+          <p>مشاريع مواد أو تخرّج: Console، Desktop، أو ويب — بأي لغة: C#، Java، Python، PHP، JavaScript وأكثر.</p>
+          <div class="sc-tags"><span>Full-Stack</span><span>كود + شرح</span></div>
+        </article>
+
+        <article class="service-card reveal" style="--d:.06s">
+          <div class="sc-top"><span class="sc-ic sc-ic-lime"><svg class="icon"><use href="#i-file"/></svg></span><span class="sc-num">05</span></div>
+          <h3>تقارير وتوثيق</h3>
+          <p>توثيق المشروع، شرح الكود، وتنسيق التقرير بشكل احترافي جاهز للتسليم — لأي تخصص.</p>
+          <div class="sc-tags"><span>Word / PDF</span><span>تقرير مادة</span></div>
+        </article>
+
+        <article class="service-card reveal" style="--d:.12s">
+          <div class="sc-top"><span class="sc-ic sc-ic-coral"><svg class="icon"><use href="#i-refresh"/></svg></span><span class="sc-num">06</span></div>
+          <h3>تعديلات ومتابعة</h3>
+          <p>في ملاحظات من الدكتور أو المادة؟ منعدّل الحل حسب الاتفاق لحد ما يوصل المطلوب.</p>
+          <div class="sc-tags"><span>ضمن الاتفاق</span><span>متابعة</span></div>
+        </article>
+      </div>
+
+      <div class="subjects reveal">
+        <span class="subjects-label">بتدرس تخصص ثاني؟</span>
+        <ul class="subjects-list">
+          <li>هندسة</li><li>طب وتمريض</li><li>صيدلة</li><li>قانون</li><li>إدارة أعمال ومحاسبة</li>
+          <li>تربية وآداب</li><li>إعلام وتصميم</li><li>علوم ورياضيات</li><li>تكنولوجيا معلومات</li>
+          <li>وأكثر — اسأل!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="section works" id="works" aria-labelledby="worksTitle">
+    <div class="container">
+      <div class="section-head section-head-row reveal">
+        <div>
+          <span class="eyebrow"><i></i> أعمالنا</span>
+          <h2 id="worksTitle">شغل حقيقي…<br><span class="marker-soft">مش مجرد كلام.</span></h2>
+          <p>من مشاريع مواد كاملة لنماذج كويزات وواجبات — افتح أي عمل وشوف التفاصيل والملفات. وأي تخصص ثاني بتدرسه، بحلّي لك واجباته كمان.</p>
+        </div>
+        <div class="filters" role="group" aria-label="تصفية الأعمال">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">الكل <span>8</span></button>
+          <button class="filter-btn" type="button" data-filter="software" aria-pressed="false">مشاريع برمجية <span>4</span></button>
+          <button class="filter-btn" type="button" data-filter="quiz" aria-pressed="false">كويزات <span>3</span></button>
+          <button class="filter-btn" type="button" data-filter="homework" aria-pressed="false">واجبات <span>1</span></button>
+        </div>
+      </div>
+
+      <div class="works-grid" id="worksGrid">
+
+        <article class="work-card reveal" data-cat="software" data-work="gym">
+          <button class="work-cover" type="button" data-work-open="gym" aria-label="فتح تفاصيل نظام إدارة الصالة الرياضية">
+            <img src="assets/img/works/gym-main.png" alt="الواجهة الرئيسية لنظام إدارة الصالة الرياضية مع بطاقات الإحصائيات وجدول المشتركين" loading="lazy" width="1572" height="951">
+            <span class="work-cat">مشروع برمجي</span>
+            <span class="work-open-hint">شوف التفاصيل <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></span>
+          </button>
+          <div class="work-body">
+            <div class="work-meta"><span>C# · WinForms · Access</span><span>2026</span></div>
+            <h3>نظام إدارة الصالة الرياضية</h3>
+            <p>تطبيق سطح مكتب عربي لإدارة المشتركين، الاشتراكات، التجديد، والإحصائيات مع تصدير Excel.</p>
+            <div class="work-foot">
+              <button class="link-more" type="button" data-work-open="gym">تفاصيل المشروع <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <span class="work-badge-old">مشروع مقرر</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card reveal" data-cat="software" data-work="currency">
+          <button class="work-cover" type="button" data-work-open="currency" aria-label="فتح تفاصيل نظام تحويل العملات">
+            <img src="assets/img/works/currency-converter.png" alt="واجهة نظام تحويل العملات مع نتيجة تحويل 100 دولار إلى شيكل" loading="lazy" width="960" height="648">
+            <span class="work-cat">مشروع برمجي</span>
+            <span class="work-open-hint">شوف التفاصيل <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></span>
+          </button>
+          <div class="work-body">
+            <div class="work-meta"><span>C# · WinForms · JSON · GDI+</span><span>2026</span></div>
+            <h3>نظام تحويل العملات</h3>
+            <p>تحويل فوري بين العملات، إدارة أسعار يومية، مفضلة، وتحليل تاريخي مع رسم بياني خطي.</p>
+            <div class="work-foot">
+              <button class="link-more" type="button" data-work-open="currency">تفاصيل المشروع <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <span class="work-badge-old">52 اختباراً</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card reveal" data-cat="software" data-work="java-library">
+          <button class="work-cover" type="button" data-work-open="java-library" aria-label="فتح تفاصيل مشروع نظام إدارة المكتبة بلغة جافا">
+            <img src="assets/img/works/java-library.png" alt="غلاف مشروع نظام إدارة المكتبة بلغة Java مع ناتج التشغيل" loading="lazy" width="1440" height="1000">
+            <span class="work-cat">مشروع برمجي</span>
+            <span class="work-open-hint">شوف التفاصيل <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></span>
+          </button>
+          <div class="work-body">
+            <div class="work-meta"><span>Java 17 · OOP · Files</span><span>2026</span></div>
+            <h3>نظام إدارة المكتبة — Java</h3>
+            <p>مشروع كائني التوجه من سطر الأوامر: استعارة وإرجاع، غرامات تأخير، بحث عربي، وحفظ للبيانات.</p>
+            <div class="work-foot">
+              <button class="link-more" type="button" data-work-open="java-library">تفاصيل المشروع <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <span class="work-badge-ok">24 اختباراً ناجحاً</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card reveal" data-cat="software" data-work="taskflow">
+          <button class="work-cover" type="button" data-work-open="taskflow" aria-label="فتح تفاصيل تطبيق TaskFlow لإدارة مهام الطلاب">
+            <img src="assets/img/works/taskflow.png" alt="واجهة تطبيق TaskFlow لإدارة مهام الطلاب مع الإحصائيات وقائمة المهام" loading="lazy" width="1440" height="1000">
+            <span class="work-cat">تطبيق ويب</span>
+            <span class="work-open-hint">شوف التفاصيل <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></span>
+          </button>
+          <div class="work-body">
+            <div class="work-meta"><span>HTML · CSS · JavaScript</span><span>2026</span></div>
+            <h3>TaskFlow — منظّم مهام الطلاب</h3>
+            <p>تطبيق ويب عملي لإدارة المهام: أولويات، مواعيد، تصفية، بحث، إحصائيات، وحفظ تلقائي.</p>
+            <div class="work-foot">
+              <button class="link-more" type="button" data-work-open="taskflow">تفاصيل المشروع <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <span class="work-badge-live">تجربة مباشرة</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card reveal" data-cat="quiz" data-work="quiz-python">
+          <button class="work-cover" type="button" data-work-open="quiz-python" aria-label="فتح تفاصيل نموذج كويز Python">
+            <img src="assets/img/works/quiz-python.png" alt="صفحة نموذج كويز أساسيات Python مع الأسئلة" loading="lazy" width="1440" height="1000">
+            <span class="work-cat">كويز</span>
+            <span class="work-open-hint">شوف التفاصيل <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></span>
+          </button>
+          <div class="work-body">
+            <div class="work-meta"><span>Python · 10 أسئلة</span><span>نموذج</span></div>
+            <h3>كويز أساسيات Python</h3>
+            <p>10 أسئلة اختيار من متعدد تغطي العمليات، القوائم، الدوال، والاستثناءات — مع مفتاح إجابات وشرح.</p>
+            <div class="work-foot">
+              <button class="link-more" type="button" data-work-open="quiz-python">تفاصيل النموذج <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <span class="work-badge-soft">PDF جاهز</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card reveal" data-cat="quiz" data-work="quiz-sql">
+          <button class="work-cover" type="button" data-work-open="quiz-sql" aria-label="فتح تفاصيل نموذج كويز SQL">
+            <img src="assets/img/works/quiz-sql.png" alt="صفحة نموذج كويز قواعد البيانات SQL مع الأسئلة" loading="lazy" width="1440" height="1000">
+            <span class="work-cat">كويز</span>
+            <span class="work-open-hint">شوف التفاصيل <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></span>
+          </button>
+          <div class="work-body">
+            <div class="work-meta"><span>SQL · 10 أسئلة</span><span>نموذج</span></div>
+            <h3>كويز قواعد البيانات — SQL</h3>
+            <p>SELECT، التصفية، التجميع، JOIN، القيود، وNULL — مع مفتاح إجابات وشرح مختصر.</p>
+            <div class="work-foot">
+              <button class="link-more" type="button" data-work-open="quiz-sql">تفاصيل النموذج <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <span class="work-badge-soft">PDF جاهز</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card reveal" data-cat="quiz" data-work="quiz-java">
+          <button class="work-cover" type="button" data-work-open="quiz-java" aria-label="فتح تفاصيل نموذج كويز Java OOP">
+            <img src="assets/img/works/quiz-java.png" alt="صفحة نموذج كويز Java للبرمجة كائنية التوجه" loading="lazy" width="1440" height="1000">
+            <span class="work-cat">كويز</span>
+            <span class="work-open-hint">شوف التفاصيل <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></span>
+          </button>
+          <div class="work-body">
+            <div class="work-meta"><span>Java · OOP · 10 أسئلة</span><span>نموذج</span></div>
+            <h3>كويز Java — البرمجة كائنية التوجه</h3>
+            <p>مبادئ OOP، الوراثة، تعدد الأشكال، الصنف المجرّد، والمُحدِّدات — مع تتبّع ناتج الكود.</p>
+            <div class="work-foot">
+              <button class="link-more" type="button" data-work-open="quiz-java">تفاصيل النموذج <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <span class="work-badge-soft">PDF جاهز</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card reveal" data-cat="homework" data-work="handwritten">
+          <button class="work-cover" type="button" data-work-open="handwritten" aria-label="فتح تفاصيل نموذج واجب بخط اليد — البحث الثنائي">
+            <img src="assets/img/works/homework-cover.png" alt="غلاف نموذج واجب بخط اليد لمادة تحليل الخوارزميات — البحث الثنائي" loading="lazy" width="1440" height="900">
+            <span class="work-cat">واجب بخط اليد</span>
+            <span class="work-open-hint">شوف التفاصيل <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></span>
+          </button>
+          <div class="work-body">
+            <div class="work-meta"><span>تحليل خوارزميات · A4</span><span>نموذج</span></div>
+            <h3>واجب بخط اليد — البحث الثنائي</h3>
+            <p>صفحة واحدة مرتّبة: الشرح، الخطوات، كود Java، تحليل التعقيد، ومثال محلول — جاهزة للطباعة.</p>
+            <div class="work-foot">
+              <button class="link-more" type="button" data-work-open="handwritten">تفاصيل النموذج <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <span class="work-badge-soft">PDF / صورة</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-cta reveal" data-cat="cta">
+          <span class="wc-ic"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+          <h3>واجبك الجاي…<br>مكانه هون.</h3>
+          <p>ابعت التفاصيل وبنرجعلك بالسعر والمدة قبل ما نبدأ — لأي تخصص جامعي.</p>
+          <a class="btn btn-primary" href="#contact" data-wa data-wa-msg="مرحباً حلّها 👋 بدي أطلب حل واجب/مشروع.">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            اطلب واجبك
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section pricing" id="pricing" aria-labelledby="pricingTitle">
+    <div class="container">
+      <div class="section-head centered reveal">
+        <span class="eyebrow"><i></i> الأسعار</span>
+        <h2 id="pricingTitle">أسعار رمزية… <span class="marker-soft">قد ما بنقدر.</span></h2>
+        <p>من 5 لـ 50 شيكل حسب نوع الواجب وحجمه والمدة المطلوبة — لكل التخصصات الجامعية بدون استثناء. ابعت التفاصيل وبنخبرك بالسعر النهائي قبل ما نبدأ.</p>
+      </div>
+
+      <div class="price-grid">
+        <article class="price-card reveal" style="--d:.0s">
+          <div class="pc-head"><span class="pc-ic"><svg class="icon"><use href="#i-quiz"/></svg></span><h3>كويز قصير</h3></div>
+          <div class="pc-price"><span class="pc-cur">₪</span><b>5–10</b><small>حسب عدد الأسئلة</small></div>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg> حل نموذج كويز كامل</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> مفتاح إجابات مختصر</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> تسليم PDF أو صورة</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#contact" data-wa data-wa-msg="مرحباً حلّها 👋 بدي حل كويز قصير.">اطلب كويز</a>
+        </article>
+
+        <article class="price-card reveal" style="--d:.06s">
+          <div class="pc-head"><span class="pc-ic"><svg class="icon"><use href="#i-book"/></svg></span><h3>واجب عادي</h3></div>
+          <div class="pc-price"><span class="pc-cur">₪</span><b>10–20</b><small>شيتات وتمارين وتقارير قصيرة</small></div>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg> حل خطوة بخطوة</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> تنسيق مرتّب وواضح</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> تسليم Word أو PDF</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#contact" data-wa data-wa-msg="مرحباً حلّها 👋 بدي حل واجب عادي.">اطلب واجب</a>
+        </article>
+
+        <article class="price-card price-featured reveal" style="--d:.12s">
+          <span class="pc-flag">الأكثر طلباً</span>
+          <div class="pc-head"><span class="pc-ic"><svg class="icon"><use href="#i-pen"/></svg></span><h3>واجب بخط اليد</h3></div>
+          <div class="pc-price"><span class="pc-cur">₪</span><b>15–25</b><small>بخط واضح ومرتّب</small></div>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg> PDF أو صور جاهزة</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> مناسب للطباعة والتسليم</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> تعديل الملاحظات ضمن الاتفاق</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#contact" data-wa data-wa-msg="مرحباً حلّها 👋 بدي واجب بخط اليد.">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            اطلب واجب خط يد
+          </a>
+        </article>
+
+        <article class="price-card reveal" style="--d:.18s">
+          <div class="pc-head"><span class="pc-ic"><svg class="icon"><use href="#i-code"/></svg></span><h3>مشروع برمجي</h3></div>
+          <div class="pc-price"><span class="pc-cur">₪</span><b>25–50</b><small>حسب الحجم واللغة</small></div>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg> كود نظيف + شرح</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> توثيق وتقرير عند الطلب</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> متابعة بعد التسليم</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#contact" data-wa data-wa-msg="مرحباً حلّها 👋 عندي مشروع برمجي وبدي أعرف السعر.">ناقش مشروعك</a>
+        </article>
+      </div>
+
+      <div class="price-note reveal">
+        <span class="pn-ic"><svg class="icon"><use href="#i-spark"/></svg></span>
+        <p><b>مش متأكد كم السعر؟</b> ابعت صورة الواجب أو وصف المشروع — مهما كان تخصصك — وبنرجعلك بالسعر النهائي والمدة قبل البدء، بدون أي التزام.</p>
+        <a class="link-arrow" href="#request">عبّي طلب خدمة <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section process" id="process" aria-labelledby="processTitle">
+    <div class="container">
+      <div class="section-head centered reveal">
+        <span class="eyebrow eyebrow-dark"><i></i> طريقة الطلب</span>
+        <h2 id="processTitle">أربع خطوات… <span class="marker-lime">وواجبك خلص.</span></h2>
+        <p>بدون تعقيد وبدون تسجيل — عبّي نموذج الطلب أو ابعت عالواتساب، واتفاق واضح وتسليم في الموعد.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal" style="--d:.0s">
+          <span class="step-num">1</span>
+          <span class="step-ic"><svg class="icon"><use href="#i-chat"/></svg></span>
+          <h3>ابعت التفاصيل</h3>
+          <p>صورة الواجب أو الملف + المادة + التخصص + الموعد — أو عبّي نموذج الطلب تحت.</p>
+        </li>
+        <li class="step reveal" style="--d:.08s">
+          <span class="step-num">2</span>
+          <span class="step-ic"><svg class="icon"><use href="#i-rupee"/></svg></span>
+          <h3>استلم السعر والمدة</h3>
+          <p>نراجع الطلب ونخبرك بالسعر النهائي ومدة التسليم قبل ما نبدأ.</p>
+        </li>
+        <li class="step reveal" style="--d:.16s">
+          <span class="step-num">3</span>
+          <span class="step-ic"><svg class="icon"><use href="#i-zap"/></svg></span>
+          <h3>نبدأ الحل</h3>
+          <p>نشتغل على الواجب أو المشروع حسب المتطلبات بالضبط.</p>
+        </li>
+        <li class="step reveal" style="--d:.24s">
+          <span class="step-num">4</span>
+          <span class="step-ic"><svg class="icon"><use href="#i-check"/></svg></span>
+          <h3>استلم وسلّم</h3>
+          <p>تستلم الملف مرتّب، وإذا في ملاحظات منعدّل ضمن الاتفاق.</p>
+        </li>
+      </ol>
+
+      <div class="why-grid">
+        <div class="why reveal"><span class="why-ic"><svg class="icon"><use href="#i-clock"/></svg></span><div><b>تسليم بالوقت</b><small>الموعد المتفق عليه هو خط أحمر.</small></div></div>
+        <div class="why reveal"><span class="why-ic"><svg class="icon"><use href="#i-book"/></svg></span><div><b>أي تخصص ومادة</b><small>هندسة، طب، قانون، إدارة أعمال، IT… وأكثر.</small></div></div>
+        <div class="why reveal"><span class="why-ic"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>خصوصية تامة</b><small>بياناتك وواجباتك بينك وبيننا.</small></div></div>
+        <div class="why reveal"><span class="why-ic"><svg class="icon"><use href="#i-code"/></svg></span><div><b>شرح مع الحل</b><small>تفهم الحل مش بس تسلّمه.</small></div></div>
+      </div>
+
+      <div class="process-cta reveal">
+        <a class="btn btn-lime btn-lg" href="#request">
+          <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+          عبّي نموذج طلب الخدمة
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUEST FORM -->
+  <section class="section request" id="request" aria-labelledby="requestTitle">
+    <div class="container request-inner">
+      <div class="request-copy reveal">
+        <span class="eyebrow"><i></i> اطلب خدمتك</span>
+        <h2 id="requestTitle">احكيلنا شو بدك…<br><span class="marker-soft">وبنرد عليك عالواتساب.</span></h2>
+        <p>عبّي التفاصيل هون — اسمك، تخصصك، نوع الخدمة، والموعد — وبتفتحلك رسالة واتساب جاهزة بكل معلوماتك. اضغط «إرسال» وبتوصلنا مباشرة، وبنرجعلك بالسعر والمدة قبل ما نبدأ.</p>
+        <ul class="request-points">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> لكل التخصصات الجامعية — مش بس الهندسة أو البرمجة</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> طلبك بيوصلك عالواتساب فوراً كرسالة جاهزة بكل تفاصيله</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> ما في تسجيل ولا بيانات بتنحفظ — الطلب بينبعت من واتسابك مباشرة</li>
+        </ul>
+        <div class="request-mascot" aria-hidden="true">
+          <div class="rm-pose"></div>
+          <p class="rm-bubble">ابعتلي التفاصيل وبس 👌</p>
+        </div>
+      </div>
+
+      <form class="req-form reveal" id="requestForm" novalidate>
+        <div class="rf-head">
+          <span class="rf-ic"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+          <div><b>نموذج طلب خدمة</b><small>عبّي الحقول وبتفتحلك رسالة واتساب جاهزة — تراجعها وتضغط «إرسال».</small></div>
+        </div>
+        <div class="rf-row">
+          <label class="rf-field">
+            <span>الاسم <i>*</i></span>
+            <input type="text" id="reqName" name="name" autocomplete="name" placeholder="مثلاً: سارة" maxlength="60" required>
+          </label>
+          <label class="rf-field">
+            <span>التخصص الجامعي <i>*</i></span>
+            <input type="text" id="reqMajor" name="major" list="majorsList" placeholder="مثلاً: هندسة، قانون، إدارة أعمال…" maxlength="60" required>
+          </label>
+        </div>
+        <div class="rf-row">
+          <label class="rf-field">
+            <span>نوع الخدمة <i>*</i></span>
+            <select id="reqType" name="type" required>
+              <option value="">اختار نوع الخدمة…</option>
+              <option>حل واجب</option>
+              <option>كويز قصير</option>
+              <option>واجب بخط اليد</option>
+              <option>تقرير وتوثيق</option>
+              <option>مشروع برمجي</option>
+              <option>تعديلات ومتابعة</option>
+              <option>خدمة أخرى</option>
+            </select>
+          </label>
+          <label class="rf-field">
+            <span>المادة / اسم المساق <em>(اختياري)</em></span>
+            <input type="text" id="reqSubject" name="subject" placeholder="مثلاً: رياضيات 2، محاسبة مالية…" maxlength="80">
+          </label>
+        </div>
+        <div class="rf-row">
+          <label class="rf-field">
+            <span>موعد التسليم <em>(اختياري)</em></span>
+            <input type="date" id="reqDue" name="due">
+          </label>
+          <label class="rf-field">
+            <span>من وين عرفت عنّا؟ <em>(اختياري)</em></span>
+            <select id="reqSource" name="source">
+              <option value="">اختار…</option>
+              <option>إنستغرام</option>
+              <option>فيسبوك</option>
+              <option>من صاحب/ة بيعرفني</option>
+              <option>بحث على جوجل</option>
+              <option>غير ذلك</option>
+            </select>
+          </label>
+        </div>
+        <label class="rf-field">
+          <span>تفاصيل الخدمة <i>*</i></span>
+          <textarea id="reqDetails" name="details" rows="4" minlength="10" maxlength="900" placeholder="اكتب وصف الواجب أو المشروع: عدد الأسئلة أو الصفحات، اللغة، وأي ملاحظات من الدكتور…" required></textarea>
+        </label>
+        <button class="btn btn-primary btn-lg btn-block rf-submit" type="submit">
+          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          أرسل الطلب عبر واتساب
+        </button>
+        <p class="rf-hint">بالضغط بفتحلك واتساب برسالة جاهزة فيها تفاصيلك — راجعها واضغط «إرسال». بدك ترفق صورة الواجب؟ ابعتها بنفس المحادثة.</p>
+        <div class="rf-status" id="reqStatus" role="status" aria-live="polite" hidden></div>
+        <datalist id="majorsList">
+          <option value="هندسة"></option>
+          <option value="طب"></option>
+          <option value="طب أسنان"></option>
+          <option value="تمريض"></option>
+          <option value="صيدلة"></option>
+          <option value="قانون"></option>
+          <option value="إدارة أعمال"></option>
+          <option value="محاسبة"></option>
+          <option value="مالية واقتصاد"></option>
+          <option value="تربية"></option>
+          <option value="آداب وعلوم إنسانية"></option>
+          <option value="إعلام"></option>
+          <option value="تصميم وفنون"></option>
+          <option value="علوم"></option>
+          <option value="رياضيات وإحصاء"></option>
+          <option value="تكنولوجيا معلومات"></option>
+        </datalist>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq" aria-labelledby="faqTitle">
+    <div class="container faq-grid">
+      <div class="faq-intro reveal">
+        <span class="eyebrow"><i></i> أسئلة شائعة</span>
+        <h2 id="faqTitle">عندك سؤال؟<br><span class="marker-soft">الجواب هون.</span></h2>
+        <p>ما لقيت جوابك؟ راسلنا مباشرة وبنرد عليك بأسرع وقت.</p>
+        <a class="btn btn-primary" href="#contact" data-wa data-wa-msg="مرحباً حلّها 👋 عندي سؤال.">
+          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          اسأل مباشرة
+        </a>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq1" id="faq1-btn">
+            <span>كيف أطلب واجب أو مشروع؟</span>
+            <i class="faq-ic"><svg class="icon"><use href="#i-plus"/></svg></i>
+          </button>
+          <div class="faq-a" id="faq1" role="region" aria-labelledby="faq1-btn"><div><p>ابعت لنا رسالة على واتساب أو عبّي نموذج «اطلب خدمتك» بالموقع. حط صورة الواجب أو ملف المشروع، المادة، التخصص، والموعد اللي بدك التسليم فيه. بنراجع الطلب، نخبرك بالسعر والمدة، وبنبدأ بعد موافقتك.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq2" id="faq2-btn">
+            <span>كم بيستغرق حل الواجب؟</span>
+            <i class="faq-ic"><svg class="icon"><use href="#i-plus"/></svg></i>
+          </button>
+          <div class="faq-a" id="faq2" role="region" aria-labelledby="faq2-btn"><div><p>يعتمد على نوع الواجب: الكويزات القصيرة غالباً بنفس اليوم، الواجبات العادية خلال يوم أو يومين، والمشاريع والتقارير حسب حجمها. دايماً بنتفق معك على موعد واضح قبل ما نبدأ.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq3" id="faq3-btn">
+            <span>هل الخدمة لكل التخصصات ولا للهندسة بس؟</span>
+            <i class="faq-ic"><svg class="icon"><use href="#i-plus"/></svg></i>
+          </button>
+          <div class="faq-a" id="faq3" role="region" aria-labelledby="faq3-btn"><div><p>لكل التخصصات الجامعية بدون استثناء! هندسة، طب، تمريض، صيدلة، قانون، إدارة أعمال، محاسبة، تربية، آداب، إعلام، تصميم، تكنولوجيا معلومات، برمجة — وأي تخصص ثاني. المشاريع البرمجية إلنا فيها خبرة خاصة، بس الواجبات والكويزات والتقارير وبخط اليد منحلّها لكل المواد.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq4" id="faq4-btn">
+            <span>هل في واجبات بخط اليد؟</span>
+            <i class="faq-ic"><svg class="icon"><use href="#i-plus"/></svg></i>
+          </button>
+          <div class="faq-a" id="faq4" role="region" aria-labelledby="faq4-btn"><div><p>أكيد. بنجهزلك الواجب بخط واضح ومرتب على شكل ورقة دفتر، وبتستلمه PDF أو صور جاهزة للطباعة والتسليم. شوف نموذج «البحث الثنائي» في قسم أعمالنا.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq5" id="faq5-btn">
+            <span>كيف يتم تحديد السعر؟</span>
+            <i class="faq-ic"><svg class="icon"><use href="#i-plus"/></svg></i>
+          </button>
+          <div class="faq-a" id="faq5" role="region" aria-labelledby="faq5-btn"><div><p>الأسعار من 5 إلى 50 شيكل حسب نوع الواجب وحجمه والوقت المطلوب — ونفس الأسعار الرمزية لكل التخصصات. بعد ما نشوف تفاصيل الواجب أو المشروع بنخبرك بالسعر النهائي قبل البدء — بدون أي مفاجآت أو التزام.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq6" id="faq6-btn">
+            <span>هل في تعديلات بعد التسليم؟</span>
+            <i class="faq-ic"><svg class="icon"><use href="#i-plus"/></svg></i>
+          </button>
+          <div class="faq-a" id="faq6" role="region" aria-labelledby="faq6-btn"><div><p>نعم، التعديلات البسيطة وملاحظات الدكتور ضمن الاتفاق بنعملها بدون تكلفة إضافية. إذا كان التعديل تغييراً جوهرياً في المتطلبات، بنتفق معك على السعر الإضافي قبل التنفيذ.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <div class="contact-bg" aria-hidden="true"><span class="c-blob c-blob-lime"></span><span class="c-blob c-blob-coral"></span><span class="contact-dots"></span></div>
+    <div class="container contact-inner">
+      <div class="contact-copy reveal">
+        <span class="eyebrow eyebrow-dark"><i></i> تواصل معنا</span>
+        <h2 id="contactTitle">جاهز تخلص واجبك<br>وترتاح؟ <span class="marker-lime">ابعتلنا.</span></h2>
+        <p>ابعت صورة الواجب + المادة + الموعد المطلوب — مهما كان تخصصك — وهنرجعلك بالسعر والمدة في أسرع وقت.</p>
+        <div class="contact-actions">
+          <a class="btn btn-lime btn-lg" href="#contact" data-wa data-wa-msg="مرحباً حلّها 👋 بدي أطلب حل واجب/مشروع. التفاصيل:">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            راسلنا على واتساب
+          </a>
+          <a class="btn btn-dark-ghost btn-lg" href="#request">
+            عبّي طلب خدمة
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+          </a>
+        </div>
+        <p class="config-notice" id="configNotice" hidden>
+          <span>وضع المعاينة: أضف رقم واتساب في ملف <code>assets/js/config.js</code> لتشغيل الأزرار والنموذج.</span>
+        </p>
+      </div>
+
+      <div class="contact-cards reveal">
+        <a class="contact-card" href="#contact" data-wa data-contact="whatsapp" data-wa-msg="مرحباً حلّها 👋 بدي أطلب حل واجب/مشروع.">
+          <span class="cc-ic cc-wa"><svg class="icon"><use href="#i-whatsapp"/></svg></span>
+          <span class="cc-text"><small>واتساب — الأسرع</small><b id="ccWaText">اطلب واجبك</b></span>
+          <svg class="icon cc-arrow" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        </a>
+        <a class="contact-card" href="#contact" data-contact="instagram" target="_blank" rel="noopener">
+          <span class="cc-ic cc-ig"><svg class="icon"><use href="#i-instagram"/></svg></span>
+          <span class="cc-text"><small>إنستغرام</small><b id="ccIgText">تابعنا وشوف النماذج</b></span>
+          <svg class="icon cc-arrow" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        </a>
+        <a class="contact-card" href="#contact" data-contact="facebook" target="_blank" rel="noopener">
+          <span class="cc-ic cc-fb"><svg class="icon"><use href="#i-facebook"/></svg></span>
+          <span class="cc-text"><small>فيسبوك</small><b id="ccFbText">صفحتنا على فيسبوك</b></span>
+          <svg class="icon cc-arrow" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand brand-dark" href="#top" aria-label="حلّها — للأعلى">
+        <img src="assets/img/logo-mark.svg" alt="" width="46" height="46">
+        <span class="brand-text"><b>حلّ<span>ها</span></b><small>HALLHA</small></span>
+      </a>
+      <p>واجبات، كويزات، واجبات بخط اليد، تقارير ومشاريع — لكل التخصصات الجامعية، مرتّبة وبالوقت وبأسعار رمزية للطلاب.</p>
+    </div>
+    <nav class="footer-links" aria-label="روابط الصفحة">
+      <h4>روابط سريعة</h4>
+      <a href="#services">الخدمات</a>
+      <a href="#works">أعمالنا</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#process">طريقة الطلب</a>
+      <a href="#request">اطلب خدمتك</a>
+      <a href="#faq">أسئلة شائعة</a>
+    </nav>
+    <nav class="footer-links" aria-label="نماذج من أعمالنا">
+      <h4>نماذج مميزة</h4>
+      <a href="#works" data-work-open="gym">نظام إدارة الصالة الرياضية</a>
+      <a href="#works" data-work-open="currency">نظام تحويل العملات</a>
+      <a href="#works" data-work-open="java-library">نظام إدارة المكتبة — Java</a>
+      <a href="#works" data-work-open="taskflow">TaskFlow — مهام الطلاب</a>
+      <a href="#works" data-work-open="handwritten">واجب بخط اليد</a>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year">2026</span> حلّها — جميع الحقوق محفوظة.</span>
+    <span>صُنع بحب للطلاب <svg class="icon icon-heart" aria-hidden="true"><use href="#i-heart"/></svg></span>
+  </div>
+</footer>
+
+<button class="to-top" type="button" id="toTop" aria-label="العودة للأعلى">
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+</button>
+
+<!-- WORK MODAL -->
+<div class="modal" id="workModal" aria-hidden="true">
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" type="button" data-modal-close aria-label="إغلاق النافذة">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <div class="modal-scroll" id="modalContent"></div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

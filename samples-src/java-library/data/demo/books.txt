@@ -1,0 +1,4 @@
+B-001|Clean Code|Robert C. Martin|برمجة|2|1
+B-002|Introduction to Algorithms|Cormen et al.|خوارزميات|1|1
+B-003|Database System Concepts|Silberschatz|قواعد بيانات|2|1
+B-004|Effective Java|Joshua Bloch|برمجة|1|1

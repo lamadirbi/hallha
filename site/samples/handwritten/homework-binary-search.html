@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>واجب بخط اليد — البحث الثنائي | نموذج حلّها</title>
+<meta name="description" content="نموذج واجب محلول بخط اليد لمادة تحليل الخوارزميات — البحث الثنائي وتحليل التعقيد.">
+<link rel="icon" href="../../assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #DCD6C8; }
+  body { font-family: 'Aref Ruqaa', 'IBM Plex Sans Arabic', serif; display: flex; flex-direction: column; align-items: center; padding: 18px 10px 40px; -webkit-font-smoothing: antialiased; }
+  .toolbar { width: 210mm; max-width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; font-family: 'IBM Plex Sans Arabic', sans-serif; }
+  .toolbar a, .toolbar button { font: inherit; font-weight: 700; font-size: 13.5px; text-decoration: none; border-radius: 999px; padding: 9px 16px; border: 0; cursor: pointer; }
+  .toolbar a { background: #FFFCF6; color: #10162F; border: 1.5px solid rgba(16,22,47,.15); }
+  .toolbar button { background: #10162F; color: #C9F254; }
+  .toolbar span { font-size: 12.5px; color: #5F6684; font-weight: 600; }
+
+  .paper {
+    width: 210mm; height: 297mm; position: relative; overflow: hidden;
+    background-color: #FFFCF2;
+    background-image:
+      linear-gradient(to left, transparent 12.5mm, rgba(214, 78, 62, .55) 12.5mm, rgba(214, 78, 62, .55) 12.9mm, transparent 12.9mm),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 8.49mm, rgba(118, 164, 208, .42) 8.49mm, rgba(118, 164, 208, .42) 8.58mm);
+    background-position: 0 0, 0 22mm;
+    box-shadow: 0 26px 60px rgba(30, 34, 54, .28), 0 2px 0 rgba(255,255,255,.6) inset;
+    color: #17377F;
+  }
+  .holes { position: absolute; left: 5.2mm; top: 0; bottom: 0; width: 5mm; display: flex; flex-direction: column; justify-content: space-around; padding: 34mm 0; pointer-events: none; z-index: 3; }
+  .holes i { display: block; width: 5mm; height: 5mm; border-radius: 50%; background: #DCD6C8; box-shadow: inset 1px 1px 2px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.7); }
+  .ink { position: relative; z-index: 2; padding: 10mm 19mm 7mm 15mm; height: 100%; display: flex; flex-direction: column; }
+
+  .top { display: flex; justify-content: space-between; align-items: flex-start; font-size: 11.2pt; line-height: 1.45; padding-bottom: 1mm; }
+  .top .meta { display: flex; flex-direction: column; gap: .5mm; }
+  .top .meta b { font-weight: 400; }
+  .top .meta .fill { display: inline-block; min-width: 30mm; border-bottom: 1.5px dotted rgba(23,55,127,.55); }
+  .top .page-tag { font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; font-size: 8.5pt; color: #B83A26; border: 1.4px solid #B83A26; border-radius: 6px; padding: 1.2mm 2.6mm; transform: rotate(2deg); letter-spacing: .02em; }
+
+  h1 { font-weight: 400; font-size: 16pt; line-height: 1.45; margin-top: 0; position: relative; display: inline-block; align-self: flex-start; }
+  h1::after { content: ""; position: absolute; right: 0; left: 0; bottom: 1mm; height: 1.2mm; background: #D64E3E; border-radius: 99px; opacity: .85; transform: rotate(-.6deg); }
+
+  .qbox { margin-top: 1.4mm; font-size: 11.8pt; line-height: 1.62; }
+  .qbox .lbl { color: #B83A26; font-size: 12pt; }
+  .hl { background: linear-gradient(transparent 52%, rgba(255, 221, 84, .8) 52%, rgba(255, 221, 84, .8) 94%, transparent 94%); padding: 0 .8mm; }
+
+  .block { margin-top: .8mm; font-size: 11.8pt; line-height: 1.62; }
+  .block .lbl { color: #B83A26; font-size: 12.1pt; }
+  .block p { margin-bottom: .4mm; }
+  .steps { list-style: none; margin-top: .4mm; }
+  .steps li { display: flex; gap: 2.2mm; align-items: baseline; }
+  .steps .n { font-family: 'Caveat', cursive; font-size: 14.5pt; color: #B83A26; min-width: 5.5mm; text-align: center; font-weight: 700; }
+
+  .code-wrap { margin-top: 1.4mm; position: relative; direction: ltr; text-align: left; background: rgba(23, 55, 127, .055); border: 1.4px solid rgba(23, 55, 127, .22); border-radius: 3.2mm; padding: 1.8mm 3.6mm 1.6mm 4mm; transform: rotate(-.35deg); }
+  .code-wrap::before { content: "Java"; position: absolute; top: -3mm; left: 5mm; background: #FFFCF2; padding: 0 2mm; font-family: 'Caveat', cursive; font-weight: 700; font-size: 14pt; color: #B83A26; direction: ltr; }
+  pre { font-family: 'Caveat', cursive; font-size: 12.8pt; line-height: 1.2; color: #17377F; white-space: pre; font-weight: 500; }
+  pre .cm { color: #2D6C5A; }
+
+  .formula { display: inline-block; direction: ltr; unicode-bidi: isolate; font-family: 'Caveat', cursive; font-size: 14pt; font-weight: 700; padding: 0 1.5mm; }
+  .result { display: inline-block; background: linear-gradient(transparent 40%, rgba(255, 221, 84, .85) 40%, rgba(255, 221, 84, .85) 95%, transparent 95%); padding: 0 1.2mm; font-size: 12.6pt; }
+
+  .bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 2mm; }
+  .teacher { color: #C63D2F; font-size: 12pt; line-height: 1.5; transform: rotate(-4deg); text-align: center; }
+  .teacher .score { font-family: 'Caveat', cursive; font-size: 21pt; font-weight: 700; border: 2.4px solid #C63D2F; border-radius: 50%; width: 17mm; height: 17mm; display: grid; place-items: center; margin: 0 auto .8mm; transform: rotate(6deg); }
+  .teacher .note { display: flex; align-items: center; gap: 1.2mm; justify-content: center; }
+  .teacher svg { width: 5mm; height: 5mm; }
+  .stamp { font-family: 'Alexandria', sans-serif; font-weight: 900; font-size: 9pt; color: #B83A26; border: 2px solid #B83A26; border-radius: 2.4mm; padding: 1.6mm 3mm; transform: rotate(-3deg); opacity: .82; text-align: center; line-height: 1.5; }
+  .stamp small { display: block; font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; font-size: 7pt; letter-spacing: .04em; }
+
+  @media (max-width: 820px) {
+    body { padding: 10px 4px 28px; }
+    .paper { zoom: .46; }
+    .toolbar { width: 100%; padding: 0 6px; }
+    .toolbar span { display: none; }
+  }
+  @media print {
+    @page { size: A4; margin: 0; }
+    html, body { background: #fff !important; padding: 0 !important; display: block; }
+    .toolbar { display: none !important; }
+    .paper { box-shadow: none !important; margin: 0; width: 210mm; height: 297mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a href="../../index.html#works">→ الرجوع للبرتفوليو</a>
+  <span>نموذج واجب بخط اليد — جاهز للطباعة PDF</span>
+  <button type="button" onclick="window.print()">طباعة / حفظ PDF</button>
+</div>
+
+<main class="paper" aria-label="ورقة واجب بخط اليد — البحث الثنائي">
+  <div class="holes"><i></i><i></i><i></i></div>
+  <div class="ink">
+    <div class="top">
+      <div class="meta">
+        <b>الاسم: <span class="fill">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></b>
+        <b>المادة: تحليل الخوارزميات</b>
+      </div>
+      <div class="meta" style="text-align:left;align-items:flex-end">
+        <b>التاريخ: 21 / 12 / 2026</b>
+        <b>واجب رقم (4)</b>
+      </div>
+    </div>
+    <span class="page-tag" style="align-self:flex-start;margin-top:1mm">نموذج توضيحي — حلّها</span>
+
+    <h1>البحث الثنائي (Binary Search)</h1>
+
+    <div class="qbox">
+      <span class="lbl">السؤال:</span> اكتب خوارزمية البحث الثنائي عن عنصر داخل مصفوفة مرتبة، ثم اشرح <span class="hl">تعقيدها الزمني</span> مع مثال.
+    </div>
+
+    <div class="block">
+      <span class="lbl">الحل — الفكرة:</span>
+      <p>نقارن العنصر المطلوب بالعنصر الأوسط في المصفوفة؛ إذا تطابقا انتهى البحث، وإلا نستبعد النصف الذي لا يمكن أن يحتوي العنصر ونكرر العملية على النصف الآخر.</p>
+    </div>
+
+    <div class="block">
+      <span class="lbl">الشرط الأساسي:</span> المصفوفة يجب أن تكون <span class="hl">مرتبة تصاعدياً</span>.
+    </div>
+
+    <div class="block">
+      <span class="lbl">الخطوات:</span>
+      <ol class="steps">
+        <li><span class="n">1</span><span>نحدد بداية المصفوفة <span class="formula">low = 0</span> ونهايتها <span class="formula">high = n - 1</span>.</span></li>
+        <li><span class="n">2</span><span>نحسب الفهرس الأوسط <span class="formula">mid = (low + high) / 2</span>.</span></li>
+        <li><span class="n">3</span><span>إذا كان <span class="formula">a[mid] == target</span> نُعيد <span class="formula">mid</span>، وإذا كان أصغر نبحث يميناً، وإلا نبحث يساراً.</span></li>
+        <li><span class="n">4</span><span>نكرر حتى <span class="formula">low &gt; high</span>، وعندها نُعيد <span class="formula">-1</span> (غير موجود).</span></li>
+      </ol>
+    </div>
+
+    <div class="code-wrap">
+<pre>int binarySearch(int[] a, int target) {
+    int low = 0, high = a.length - 1;
+    while (low &lt;= high) {
+        int mid = low + (high - low) / 2;   <span class="cm">// تجنّب تجاوز الحد</span>
+        if (a[mid] == target) return mid;
+        if (a[mid] &lt; target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}</pre>
+    </div>
+
+    <div class="block">
+      <span class="lbl">تحليل التعقيد:</span> في كل خطوة يتقلّص حجم مجال البحث إلى النصف، إذاً:
+      <span class="formula">T(n) = T(n/2) + O(1)  ⇒  T(n) = O(log n)</span>.
+    </div>
+
+    <div class="block">
+      <span class="lbl">مثال:</span> المصفوفة <span class="formula">[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]</span> والهدف <span class="formula">23</span>:
+      <br>mid = 16 ← نبحث يميناً ← mid = 56 ← نبحث يساراً ← mid = 23 ← <span class="hl">وُجد في الموضع 5</span>.
+    </div>
+
+    <div class="block">
+      <span class="result">النتيجة: البحث الثنائي أسرع بكثير من البحث الخطي O(n) في المصفوفات الكبيرة.</span>
+    </div>
+
+    <div class="bottom">
+      <div class="teacher">
+        <div class="score">10/10</div>
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+          شرح مرتّب وواضح
+        </div>
+      </div>
+      <div class="stamp">حلّها<small>نموذج بخط اليد</small></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
