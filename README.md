@@ -3,8 +3,9 @@
 موقع تعريفي ثابت (Static) بالعربي واتجاه RTL، بدون أي framework أو build step — HTML + CSS + JS فقط، وخطوط محلية. مستوحى من شخصية البراند الرسمية «رفيقة حلّها».
 
 - **الشعار والهوية:** «حلّها» / HALLHA — «حلّها… وارتاح بالك.» — لكل التخصصات الجامعية، من 5 لـ 50 ₪.
-- **🔗 الموقع المرفوع:** https://hallha.169.58.236.15.nip.nu
-- **مستودع GitHub:** https://github.com/lamadirbi/hallha (نسخة Pages: https://lamadirbi.github.io/hallha/)
+- **🔗 الرابط النظيف للمشاركة:** https://lamadirbi.github.io/hallha/ (GitHub Pages — بدون أي تحذيرات)
+- **الموقع على السيرفر:** https://hallha.169.58.236.15.nip.nu ⚠️ (شغّال، بس دومين `nip.nu` المشترك محظور عند Google Safe Browsing فكروم بيعرض «Dangerous site» لكل `*.nip.nu` — شوف قسم النشر)
+- **مستودع GitHub:** https://github.com/lamadirbi/hallha
 - **دليل الصفحة (بايو، هايلايت، بوستات، قوالب ردود):** [`brand/launch-kit.md`](brand/launch-kit.md)
 - **الشخصية الرسمية وقواعد استخدامها:** [`brand/character/README.md`](brand/character/README.md)
 - **الموقع الجاهز للرفع:** مجلد [`site/`](site) — أو المضغوط `hallha-site.zip` (بمحتويات `site` مباشرة، تفكّه جوّا web root).
@@ -98,8 +99,11 @@ window.HALLHA_CONFIG = {
 
 | الوجهة | الرابط | الملاحظات |
 |---|---|---|
-| السيرفر (أساسي) | **https://hallha.169.58.236.15.nip.nu** | Contabo `169.58.236.15` — aaPanel + Nginx + Let's Encrypt (تجديد تلقائي) |
-| GitHub Pages | https://lamadirbi.github.io/hallha/ | من فرع `gh-pages` |
+| GitHub Pages (للمشاركة) | **https://lamadirbi.github.io/hallha/** | من فرع `gh-pages` — نظيف بدون تحذيرات |
+| السيرفر (أساسي) | https://hallha.169.58.236.15.nip.nu | Contabo `169.58.236.15` — aaPanel + Nginx + Let's Encrypt. ⚠️ `nip.nu` محظور عند Google Safe Browsing (كل `*.nip.nu`)، فهاد الرابط بيطلع تحذير أحمر بكرووم لحد ما ننقل لسب-دومين نظيف |
+
+> **ليش التحذير؟** Google Safe Browsing حظر دومين `nip.nu` المشترك (wildcard DNS) كامل — مو الموقع تبعنا ولا الـ IP. تأكدنا: `hallha...nip.nu` و`zikra...nip.nu` و`farah...nip.nu` كلهم نفس النتيجة، بينما الـ IP `169.58.236.15` وحاله نظيف.
+> **الحل:** سب-دومين نظيف على نفس السيرفر — يا إما `*.duckdns.org` جديد (من حساب DuckDNS: أضف اسم جديد من موقعهم مثل `hallhastudy` وبعدها نربطه + شهادة SSL بخطوة)، أو دومين خاص إذا عندك واحد (`hallha.<دومينك>` → A record على `169.58.236.15`).
 
 **تفاصيل النشر عالسيرفر:**
 - Web root: `/www/wwwroot/hallha` (مالكه `www:www`).
@@ -128,11 +132,11 @@ git push -f origin gh-pages
 ```
 
 ### قاعدة رفع المشاريع الجاية على نفس السيرفر (سب-دومين لكل مشروع)
-1. سب-دومين جديد بصيغة `<اسم-المشروع>.169.58.236.15.nip.nu` (nip.nu بيوجّه directement لـ IP السيرفر، متل `zikra` و`farah`).
+1. سب-دومين نظيف لسه مش محظور: دومين خاص عندك (`<اسم>.<دومينك>` A → `169.58.236.15`) أو `*.duckdns.org` جديد (لازم يتضاف من موقع DuckDNS وأنت مسجّل دخول — الـ API ما بيعمل أسماء جديدة). ⚠️ **لا تستخدم `nip.nu`** — الدومين المشترك كامل محظور عند Google Safe Browsing وكروم بيعرض «Dangerous site» لكل `*.nip.nu`.
 2. Web root جديد `/www/wwwroot/<اسم-المشروع>` + ملف vhost جديد `/www/server/panel/vhost/nginx/<domain>.conf` — **بدون أي تعديل على vhosts ثانية**.
 3. `/www/server/nginx/sbin/nginx -t && /www/server/nginx/sbin/nginx -s reload`.
 4. شهادة SSL: `certbot certonly --webroot -w /www/wwwroot/<اسم> -d <domain>` ثم بلوك 443.
-> ملاحظة: `sslip.io` و`nip.io` صاروا يرجّعوا IP غلط مؤخراً، وحساب DuckDNS عالسيرفر وصل حدّه الأقصى — استخدم `nip.nu`.
+> ملاحظة: `sslip.io` و`nip.io` بيرجّعوا IP غلط، `traefik.me` محجوب، `is-a.dev` بده موقع غير تجاري. لحد ما يتوفر سب-دومين نظيف، رابط المشاركة النظيف هو GitHub Pages: `https://lamadirbi.github.io/hallha/`.
 
 ---
 
@@ -174,5 +178,5 @@ node render-samples.js           # إعادة توليد أغلفة النماذ
 - [x] الكود على GitHub + نسخة GitHub Pages.
 - [ ] **روابط انستغرام وفيسبوك** لما تفتح الصفحات → تنحط بـ `config.js` وتتفعّل البطاقات.
 - [ ] **تغيير باسوردات السيرفر** (root و aapanel) لأنها انبعتت بالشات — مستحسن تغييرها فوراً.
-- [ ] (اختياري) دومين خاص بدل `nip.nu` — لو حبيت، بتحوّل السب-دومين بس.
+- [ ] (اختياري) سب-دومين نظيف على السيرفر بدل `nip.nu` — يا إما `*.duckdns.org` جديد (يتضاف من حساب DuckDNS) أو دومين خاص (`hallha.<دومينك>` → A `169.58.236.15`)، وبعدها vhost + certbot بدقيقة. الرابط النظيف حالياً: `https://lamadirbi.github.io/hallha/`.
 - [ ] **فيديوهات الريلز** (صورة + صوت) — الخطوة الجاية.
