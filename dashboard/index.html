@@ -377,10 +377,10 @@
   const SUB_STATUS = { active: 'نشط', expired: 'منتهي' };
   const SERVICES = ['حل واجب', 'كويز / اختبار', 'واجب بخط اليد', 'مشروع برمجي', 'تقرير وتوثيق', 'تعديلات ومتابعة', 'أخرى'];
   const PACKAGES = [
-    { name: 'باقة الكويزات', price: 49 },
-    { name: 'باقة الطالب', price: 119 },
-    { name: 'باقة الترم الشاملة', price: 229 },
-    { name: 'تفصيل خاص', price: 0 }
+    { name: 'باقة الشهر', price: 150, months: 1 },
+    { name: 'باقة الشهرين', price: 180, months: 2 },
+    { name: 'باقة الفصل الدراسي', price: 230, months: 3 },
+    { name: 'تفصيل خاص', price: 0, months: 1 }
   ];
 
   const state = {
@@ -600,7 +600,7 @@
         <div class="stat green"><div class="lbl">طلبات مكتملة</div><div class="val">${o.done || 0}</div><div class="sub">إيرادها: ${fmtMoney(o.revenueDone)}</div></div>
         <div class="stat ink"><div class="lbl">إجمالي الطلبات</div><div class="val">${o.total || 0}</div><div class="sub">هذا الشهر: ${o.thisMonth || 0}</div></div>
         <div class="stat"><div class="lbl">اشتراكات نشطة</div><div class="val">${sub.active || 0}</div><div class="sub">تجديد خلال 7 أيام: ${sub.renewingSoon || 0}</div></div>
-        <div class="stat pink"><div class="lbl">إيراد شهري متوقع</div><div class="val">${fmtMoney(sub.monthlyRevenue)}</div><div class="sub">من الاشتراكات النشطة</div></div>
+        <div class="stat pink"><div class="lbl">قيمة الاشتراكات النشطة</div><div class="val">${fmtMoney(sub.monthlyRevenue)}</div><div class="sub">مجموع أسعار الباقات النشطة</div></div>
       </div>
 
       <div class="panels">
@@ -639,7 +639,7 @@
             <h2>كيف بتشتغل اللوحة؟</h2>
             <p class="hint">
               <b>الطلبات:</b> أي طالب يعبّي نموذج «اطلب خدمتك» بالموقع بتوصل طلبيته هون تلقائياً (وبيفتح واتساب كمان). كمان فيك تضيف طلبات جاية من الواتساب يدوياً وتغيّر حالة كل طلب.<br><br>
-              <b>الاشتراكات:</b> سجّل الطلاب المشتركين بباقات الاشتراك الشهرية (الكويزات 49 ₪ · باقة الطالب 119 ₪ · الترم الشاملة 229 ₪) مع تاريخ التجديد، وتابع مين لازم يتجدد قريب.
+              <b>الاشتراكات:</b> سجّل الطلاب المشتركين بباقات الاشتراك حسب المدة (الشهر 150 ₪ · الشهرين 180 ₪ · الفصل الدراسي 230 ₪ — دفعة وحدة أو دفعات شهرية) مع تاريخ التجديد، وتابع مين لازم يتجدد قريب.
             </p>
           </div>
         </div>
@@ -832,7 +832,7 @@
       <div class="page-head">
         <div>
           <h1>الاشتراكات</h1>
-          <p>طلاب الباقات الشهرية: الكويزات 49 ₪ · باقة الطالب 119 ₪ · الترم الشاملة 229 ₪ — وتفصيل خاص.</p>
+          <p>طلاب باقات الاشتراك حسب المدة: الشهر 150 ₪ (حتى 20 كويز/مشروع) · الشهرين 180 ₪ (حتى 30) · الفصل الدراسي 230 ₪ (حتى 40) — وتفصيل خاص، دفعة وحدة أو دفعات شهرية.</p>
         </div>
         <div class="page-actions">
           <a class="btn btn-ghost" href="/api/subscriptions.php?action=export">تصدير CSV</a>
@@ -842,7 +842,7 @@
 
       <div class="stats">
         <div class="stat green"><div class="lbl">اشتراكات نشطة</div><div class="val">${act.length}</div><div class="sub">من أصل ${state.subs.length}</div></div>
-        <div class="stat pink"><div class="lbl">إيراد شهري متوقع</div><div class="val">${fmtMoney(monthly)}</div><div class="sub">مجموع أسعار الاشتراكات النشطة</div></div>
+        <div class="stat pink"><div class="lbl">قيمة الاشتراكات النشطة</div><div class="val">${fmtMoney(monthly)}</div><div class="sub">مجموع أسعار الاشتراكات النشطة</div></div>
         <div class="stat"><div class="lbl">تجديد خلال 7 أيام</div><div class="val">${state.stats ? state.stats.subscriptions.renewingSoon : 0}</div><div class="sub">تابعهم عالواتساب</div></div>
       </div>
 
@@ -867,7 +867,7 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>#</th><th>الطالب</th><th>الباقة</th><th>السعر الشهري</th><th>البداية</th><th>التجديد</th><th>الحالة</th><th>إجراءات</th></tr>
+            <tr><th>#</th><th>الطالب</th><th>الباقة</th><th>السعر</th><th>البداية</th><th>التجديد</th><th>الحالة</th><th>إجراءات</th></tr>
           </thead>
           <tbody>
             ${rows.map((s) => {
@@ -1048,27 +1048,27 @@
     });
   }
 
-  function addMonth(dateStr) {
+  function addMonths(dateStr, months) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
     if (!m) return '';
     const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-    d.setMonth(d.getMonth() + 1);
+    d.setMonth(d.getMonth() + Math.max(1, Number(months) || 1));
     const y = d.getFullYear(), mo = String(d.getMonth() + 1).padStart(2, '0'), da = String(d.getDate()).padStart(2, '0');
     return `${y}-${mo}-${da}`;
   }
 
   function openSubModal(sub) {
-    const s = sub || { student: '', phone: '', package: PACKAGES[1].name, price: PACKAGES[1].price, start_date: '', renew_date: '', status: 'active', notes: '' };
-    const pkgList = PACKAGES.some((p) => p.name === s.package) || !s.package ? PACKAGES : [{ name: s.package, price: s.price }, ...PACKAGES];
+    const s = sub || { student: '', phone: '', package: PACKAGES[0].name, price: PACKAGES[0].price, start_date: '', renew_date: '', status: 'active', notes: '' };
+    const pkgList = PACKAGES.some((p) => p.name === s.package) || !s.package ? PACKAGES : [{ name: s.package, price: s.price, months: 1 }, ...PACKAGES];
     openModal(sub ? `تعديل الاشتراك #${s.id}` : 'اشتراك جديد', `
       <form id="subForm" novalidate>
         <div class="form-grid">
           <div class="field"><label>اسم الطالب *</label><input name="student" value="${esc(s.student)}" required maxlength="120"></div>
           <div class="field"><label>رقم الهاتف / واتساب</label><input name="phone" dir="ltr" value="${esc(s.phone)}" maxlength="40" placeholder="05xxxxxxxx"></div>
           <div class="field"><label>الباقة</label>
-            <select name="package">${pkgList.map((p) => `<option value="${esc(p.name)}" data-price="${p.price}" ${s.package === p.name ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+            <select name="package">${pkgList.map((p) => `<option value="${esc(p.name)}" data-price="${p.price}" data-months="${p.months || 1}" ${s.package === p.name ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
           </div>
-          <div class="field"><label>السعر الشهري (₪)</label><input name="price" type="number" min="0" step="0.5" value="${s.price ? esc(s.price) : ''}"></div>
+          <div class="field"><label>السعر الإجمالي (₪)</label><input name="price" type="number" min="0" step="0.5" value="${s.price ? esc(s.price) : ''}"></div>
           <div class="field"><label>تاريخ البداية</label><input name="start_date" type="date" value="${esc(s.start_date)}"></div>
           <div class="field"><label>تاريخ التجديد</label><input name="renew_date" type="date" value="${esc(s.renew_date)}"></div>
           <div class="field"><label>الحالة</label>
@@ -1087,13 +1087,18 @@
     const priceInp = form.querySelector('[name="price"]');
     const startInp = form.querySelector('[name="start_date"]');
     const renewInp = form.querySelector('[name="renew_date"]');
+    const pkgMonths = () => {
+      const opt = pkgSel.selectedOptions[0];
+      return Number(opt && opt.dataset.months) || 1;
+    };
     pkgSel.addEventListener('change', () => {
       const opt = pkgSel.selectedOptions[0];
       const p = Number(opt && opt.dataset.price) || 0;
       if (p > 0) priceInp.value = p;
+      if (startInp.value && (renewInp.value || pkgMonths() > 1)) renewInp.value = addMonths(startInp.value, pkgMonths());
     });
     startInp.addEventListener('change', () => {
-      if (startInp.value && !renewInp.value) renewInp.value = addMonth(startInp.value);
+      if (startInp.value) renewInp.value = addMonths(startInp.value, pkgMonths());
     });
     form.querySelector('[name="student"]').focus();
     form.addEventListener('submit', async (e) => {

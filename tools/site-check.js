@@ -139,17 +139,22 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   assert(contactState.waText.includes('970592533678'), `contact WhatsApp card shows number (${contactState.waText})`);
   assert(contactState.igHidden && contactState.fbHidden, 'empty Instagram/Facebook cards are hidden');
 
-  // Student subscription plans
+  // Student subscription plans (by duration: 1 month / 2 months / 3-month semester)
   const plansState = await page.evaluate(() => ({
     count: document.querySelectorAll('.plan-grid .plan-card').length,
     featured: document.querySelectorAll('.plan-grid .plan-card.price-featured').length,
     links: [...document.querySelectorAll('.plan-grid .plan-card [data-wa]')].map((a) => a.getAttribute('href') || ''),
-    hasPlansAnchor: !!document.getElementById('plans')
+    hasPlansAnchor: !!document.getElementById('plans'),
+    prices: [...document.querySelectorAll('.plan-grid .plan-card .pc-price b')].map((b) => b.textContent.trim()),
+    text: document.querySelector('.plan-grid').textContent
   }));
   assert(plansState.count === 3, `3 student subscription plans (got ${plansState.count})`);
   assert(plansState.featured === 1, `one featured plan (got ${plansState.featured})`);
   assert(plansState.hasPlansAnchor, '#plans anchor exists');
   assert(plansState.links.length === 3 && plansState.links.every((h) => h.startsWith('https://wa.me/970592533678?text=')), 'plan CTAs open WhatsApp with configured number');
+  assert(plansState.prices.join(',') === '150,180,230', `plan prices are 150/180/230 (got ${plansState.prices.join(',')})`);
+  assert(['حتى 20', 'حتى 30', 'حتى 40'].every((t) => plansState.text.includes(t)), 'plan caps 20/30/40 quizzes-or-projects present');
+  assert(plansState.text.includes('دفعة وحدة') || plansState.text.includes('دفعات شهرية'), 'monthly installment option mentioned');
 
   // Filters
   await page.evaluate(() => document.getElementById('works').scrollIntoView());
