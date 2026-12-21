@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="شعار حلّها">
+  <rect width="512" height="512" rx="128" fill="#232A54"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#48548F" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round"/>
+  <path d="M148 306 L148 388 Q148 407 165 397 L240 334 Z" fill="#F8A9CB"/>
+  <rect x="102" y="100" width="292" height="236" rx="80" fill="#F8A9CB"/>
+  <path d="M178 230 L234 288 L342 160" fill="none" stroke="#232A54" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="396" cy="110" r="42" fill="#86A9F4" stroke="#232A54" stroke-width="14"/>
+  <path d="M396 90 L403 103 L416 110 L403 117 L396 130 L389 117 L376 110 L389 103 Z" fill="#FFFFFF"/>
+  <circle cx="414" cy="414" r="6" fill="#FDF4F8" opacity=".4"/>
+  <circle cx="438" cy="386" r="4" fill="#FDF4F8" opacity=".3"/>
+  <circle cx="386" cy="440" r="4" fill="#FDF4F8" opacity=".3"/>
+  <path d="M76 410 L76 438 M62 424 L90 424" stroke="#86A9F4" stroke-width="8" stroke-linecap="round"/>
+</svg>

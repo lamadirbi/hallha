@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskFlow — منظّم مهام الطلاب | نموذج أعمال حلّها</title>
+<meta name="description" content="TaskFlow: نموذج مشروع ويب كامل لإدارة مهام الطلاب — إضافة، تصفية، إنجاز، وحفظ تلقائي في المتصفح.">
+<link rel="icon" href="../../assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+  :root {
+    --ink: #10162F; --ink-2: #1A2247; --paper: #F4EFE4; --card: #FFFCF6;
+    --lime: #C9F254; --coral: #FF6B4A; --amber: #F5A524; --teal: #0FA38F;
+    --muted: #666C87; --line: rgba(16, 22, 47, .12);
+    --shadow: 0 18px 40px rgba(16, 22, 47, .09);
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+    background:
+      radial-gradient(rgba(16,22,47,.07) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
+      var(--paper);
+    color: var(--ink); min-height: 100vh; -webkit-font-smoothing: antialiased;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  .latin { font-family: 'Space Grotesk', sans-serif; }
+
+  .topbar { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .topbar-inner { max-width: 1240px; margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .tf-brand { display: flex; align-items: center; gap: 12px; }
+  .tf-logo { width: 42px; height: 42px; border-radius: 13px; background: var(--lime); display: grid; place-items: center; color: var(--ink); flex: none; transform: rotate(-3deg); }
+  .tf-logo svg { width: 24px; height: 24px; }
+  .tf-brand .name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 23px; letter-spacing: -0.02em; line-height: 1; }
+  .tf-brand .name span { color: var(--lime); }
+  .tf-brand small { display: block; font-size: 12.5px; color: rgba(255,255,255,.6); margin-top: 4px; font-weight: 500; }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .sample-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); font-size: 13px; font-weight: 600; color: #DCE2F7; white-space: nowrap; }
+  .sample-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); display: block; box-shadow: 0 0 0 4px rgba(201,242,84,.2); }
+  .back-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 14px; transition: transform .2s, box-shadow .2s; }
+  .back-link:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+  .back-link svg { width: 16px; height: 16px; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 34px 22px 70px; }
+  .hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 24px; }
+  .hero-row h1 { font-family: 'Alexandria', sans-serif; font-weight: 900; font-size: clamp(30px, 4.4vw, 48px); letter-spacing: -0.04em; line-height: 1.25; }
+  .hero-row h1 em { font-style: normal; position: relative; z-index: 1; white-space: nowrap; }
+  .hero-row h1 em::after { content: ""; position: absolute; z-index: -1; right: -8px; left: -8px; bottom: 4px; height: 14px; border-radius: 6px; background: var(--lime); transform: rotate(-1deg); }
+  .hero-row p { color: var(--muted); font-size: 16px; margin-top: 10px; font-weight: 500; max-width: 560px; line-height: 1.7; }
+  .date-chip { display: inline-flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 11px 18px; font-weight: 600; font-size: 14px; color: var(--ink); box-shadow: 0 6px 16px rgba(16,22,47,.05); white-space: nowrap; }
+  .date-chip svg { width: 18px; height: 18px; color: var(--coral); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; display: flex; align-items: center; gap: 14px; box-shadow: 0 8px 22px rgba(16,22,47,.05); min-width: 0; }
+  .stat .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex: none; background: #EEF2FD; color: var(--ink); }
+  .stat .ic svg { width: 23px; height: 23px; }
+  .stat.done .ic { background: var(--lime); }
+  .stat.active .ic { background: #FFE4DC; color: #C23F20; }
+  .stat.progress { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .stat.progress .ic { background: rgba(201,242,84,.15); color: var(--lime); }
+  .stat .num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 1; }
+  .stat .lbl { font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 5px; }
+  .stat.progress .lbl { color: rgba(255,255,255,.65); }
+  .stat.progress .num { color: var(--lime); }
+  .stat.progress .bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.14); margin-top: 8px; overflow: hidden; }
+  .stat.progress .bar i { display: block; height: 100%; background: var(--lime); border-radius: inherit; width: 0; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+
+  .layout { display: grid; grid-template-columns: 350px 1fr; gap: 20px; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .add-panel { padding: 22px; position: sticky; top: 86px; }
+  .panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .panel-head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); flex: none; }
+  .panel-head h2 { font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 19px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 7px; color: #2B3357; }
+  .field input, .field select {
+    width: 100%; height: 46px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff;
+    padding: 0 14px; font-size: 14.5px; outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .field input:focus, .field select:focus { border-color: var(--ink); box-shadow: 0 0 0 4px rgba(16,22,47,.08); }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field-error { display: none; color: #C23F20; font-size: 13px; font-weight: 600; margin-top: 6px; }
+  .field-error.show { display: block; }
+  .btn-primary {
+    width: 100%; height: 50px; border: 0; border-radius: 15px; background: var(--ink); color: var(--lime);
+    font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    box-shadow: 0 6px 0 #050916; transition: transform .15s, box-shadow .15s, background .2s;
+  }
+  .btn-primary:hover { background: #18224B; }
+  .btn-primary:active { transform: translateY(4px); box-shadow: 0 2px 0 #050916; }
+  .btn-primary svg { width: 19px; height: 19px; }
+  .form-tip { margin-top: 16px; padding: 13px 14px; border-radius: 14px; background: #F3F6E4; border: 1px dashed rgba(16,22,47,.18); font-size: 12.8px; line-height: 1.7; color: #4B5270; font-weight: 500; }
+  .form-tip b { color: var(--ink); }
+
+  .list-panel { padding: 22px; min-height: 520px; }
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tabs { display: inline-flex; background: #EFEADC; border-radius: 14px; padding: 4px; gap: 2px; }
+  .tab { border: 0; background: transparent; padding: 9px 14px; border-radius: 11px; font-size: 13.5px; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; transition: background .2s, color .2s; white-space: nowrap; }
+  .tab .cnt { font-family: 'Space Grotesk', sans-serif; font-size: 12px; background: rgba(16,22,47,.08); padding: 1px 7px; border-radius: 99px; }
+  .tab[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .tab[aria-pressed="true"] .cnt { background: var(--lime); color: var(--ink); }
+  .search { position: relative; flex: 1; min-width: 190px; max-width: 280px; }
+  .search svg { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--muted); pointer-events: none; }
+  .search input { width: 100%; height: 42px; border-radius: 13px; border: 1.5px solid var(--line); background: #fff; padding: 0 38px 0 12px; font-size: 13.5px; outline: none; }
+  .search input:focus { border-color: var(--ink); box-shadow: 0 0 0 4px rgba(16,22,47,.07); }
+
+  .task-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .task {
+    display: flex; align-items: flex-start; gap: 13px; padding: 15px 16px; border-radius: 17px; background: #fff;
+    border: 1.5px solid var(--line); transition: transform .2s, box-shadow .2s, border-color .2s, opacity .2s;
+    animation: rise .28s ease both;
+  }
+  .task:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(16,22,47,.08); border-color: rgba(16,22,47,.2); }
+  .task.done { background: #F8F6EF; opacity: .78; }
+  .task.done .task-title { text-decoration: line-through; text-decoration-color: rgba(16,22,47,.45); color: var(--muted); }
+  .check {
+    flex: none; width: 26px; height: 26px; border-radius: 9px; border: 2px solid rgba(16,22,47,.3); background: #fff;
+    display: grid; place-items: center; color: transparent; margin-top: 2px; transition: all .18s;
+  }
+  .check:hover { border-color: var(--ink); transform: scale(1.06); }
+  .check svg { width: 15px; height: 15px; }
+  .task.done .check { background: var(--lime); border-color: var(--ink); color: var(--ink); }
+  .task-main { flex: 1; min-width: 0; }
+  .task-title { font-weight: 700; font-size: 15.5px; line-height: 1.55; word-break: break-word; }
+  .task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 8px; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; font-size: 11.8px; font-weight: 700; background: #F0EDE4; color: #414968; white-space: nowrap; }
+  .badge svg { width: 12px; height: 12px; }
+  .badge.subject { background: #EEF1FD; color: #33407A; }
+  .badge.due.overdue { background: #FFE2DA; color: #B93A1B; }
+  .badge.due.today { background: var(--lime); color: var(--ink); }
+  .badge.due.soon { background: #F0EDE4; color: #414968; }
+  .prio { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .prio.high { background: var(--coral); } .prio.medium { background: var(--amber); } .prio.low { background: var(--teal); }
+  .delete-btn { flex: none; width: 34px; height: 34px; border-radius: 11px; border: 0; background: transparent; color: #8A90A8; display: grid; place-items: center; transition: background .2s, color .2s; }
+  .delete-btn:hover { background: #FFE4DC; color: #C23F20; }
+  .delete-btn svg { width: 17px; height: 17px; }
+
+  .empty { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 52px 16px; color: var(--muted); }
+  .empty.show { display: flex; }
+  .empty .art { width: 92px; height: 92px; border-radius: 28px; background: #F0EDE4; display: grid; place-items: center; margin-bottom: 16px; transform: rotate(-4deg); }
+  .empty .art svg { width: 44px; height: 44px; color: var(--ink); }
+  .empty b { font-family: 'Alexandria', sans-serif; font-weight: 800; color: var(--ink); font-size: 18px; margin-bottom: 6px; }
+  .empty span { font-size: 14px; line-height: 1.7; }
+
+  .list-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 15px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); font-weight: 500; }
+  .link-btn { border: 0; background: transparent; color: #B93A1B; font-weight: 700; font-size: 13px; padding: 6px 10px; border-radius: 9px; transition: background .2s; }
+  .link-btn:hover { background: #FFE4DC; }
+  .link-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+  .toast { position: fixed; bottom: 24px; right: 50%; transform: translate(50%, 120px); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 14px; font-size: 14px; font-weight: 600; box-shadow: 0 18px 38px rgba(16,22,47,.3); display: flex; align-items: center; gap: 9px; z-index: 50; opacity: 0; transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s; pointer-events: none; white-space: nowrap; }
+  .toast.show { transform: translate(50%, 0); opacity: 1; }
+  .toast i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); flex: none; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+    .add-panel { position: static; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .topbar-inner { padding: 12px 16px; }
+    .sample-pill { display: none; }
+    .wrap { padding: 24px 16px 56px; }
+    .stats { gap: 10px; }
+    .stat { padding: 14px; gap: 10px; border-radius: 17px; }
+    .stat .ic { width: 38px; height: 38px; border-radius: 11px; }
+    .stat .num { font-size: 23px; }
+    .stat .lbl { font-size: 11.5px; }
+    .add-panel, .list-panel { padding: 16px; }
+    .search { max-width: none; flex-basis: 100%; }
+    .tabs { width: 100%; overflow-x: auto; }
+    .tab { flex: 1; justify-content: center; padding-inline: 10px; }
+    .task { padding: 13px; gap: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="tf-brand" href="#">
+      <span class="tf-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg>
+      </span>
+      <span>
+        <span class="name">Task<span>Flow</span></span>
+        <small>منظّم مهام الطلاب</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <span class="sample-pill"><i></i> نموذج مشروع ويب — HTML · CSS · JS</span>
+      <a class="back-link" href="../../index.html#works">
+        البرتفوليو
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero-row">
+    <div>
+      <h1>خلّص مهامك… <em>بهدوء.</em></h1>
+      <p>نموذج تطبيق ويب كامل لإدارة مهام الدراسة: أضف مهمة، رتّب أولوياتها، وعلّمها كمنجزة — وكل شيء محفوظ تلقائياً في متصفحك.</p>
+    </div>
+    <div class="date-chip" id="todayChip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg>
+      <span id="todayText"></span>
+    </div>
+  </div>
+
+  <section class="stats" aria-label="ملخص المهام">
+    <div class="stat">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>
+      <div><div class="num" id="statTotal">0</div><div class="lbl">إجمالي المهام</div></div>
+    </div>
+    <div class="stat active">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <div><div class="num" id="statActive">0</div><div class="lbl">قيد الإنجاز</div></div>
+    </div>
+    <div class="stat done">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+      <div><div class="num" id="statDone">0</div><div class="lbl">مكتملة</div></div>
+    </div>
+    <div class="stat progress">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+      <div style="flex:1;min-width:0">
+        <div class="num" id="statPct">0%</div>
+        <div class="lbl">نسبة الإنجاز</div>
+        <div class="bar"><i id="statBar"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="panel add-panel">
+      <div class="panel-head"><span class="dot"></span><h2>مهمة جديدة</h2></div>
+      <form id="taskForm" novalidate>
+        <div class="field">
+          <label for="taskTitle">عنوان المهمة</label>
+          <input id="taskTitle" name="title" type="text" maxlength="90" placeholder="مثال: حل شيت 5 — دوال" autocomplete="off" required>
+          <div class="field-error" id="titleError">اكتب عنواناً واضحاً للمهمة (حرفان على الأقل).</div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="taskSubject">المادة</label>
+            <select id="taskSubject" name="subject">
+              <option value="برمجة">برمجة</option>
+              <option value="قواعد بيانات">قواعد بيانات</option>
+              <option value="رياضيات">رياضيات</option>
+              <option value="شبكات">شبكات</option>
+              <option value="عام">عام</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="taskPriority">الأولوية</label>
+            <select id="taskPriority" name="priority">
+              <option value="high">عالية</option>
+              <option value="medium" selected>متوسطة</option>
+              <option value="low">منخفضة</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="taskDue">تاريخ التسليم</label>
+          <input id="taskDue" name="due" type="date" required>
+        </div>
+        <button class="btn-primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          إضافة المهمة
+        </button>
+      </form>
+      <div class="form-tip"><b>جرّب بنفسك:</b> أضف مهمة جديدة، بدّل بين التبويبات، أو ابحث عن مادة معينة. البيانات تُحفظ تلقائياً في هذا المتصفح فقط.</div>
+    </aside>
+
+    <section class="panel list-panel" aria-label="قائمة المهام">
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="تصفية المهام">
+          <button class="tab" type="button" data-filter="all" aria-pressed="true">الكل <span class="cnt" id="cntAll">0</span></button>
+          <button class="tab" type="button" data-filter="today" aria-pressed="false">اليوم <span class="cnt" id="cntToday">0</span></button>
+          <button class="tab" type="button" data-filter="active" aria-pressed="false">قيد الإنجاز <span class="cnt" id="cntActive">0</span></button>
+          <button class="tab" type="button" data-filter="done" aria-pressed="false">مكتملة <span class="cnt" id="cntDone">0</span></button>
+        </div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="searchInput" type="search" placeholder="ابحث في المهام…" aria-label="ابحث في المهام">
+        </div>
+      </div>
+
+      <ul class="task-list" id="taskList" aria-live="polite"></ul>
+
+      <div class="empty" id="emptyState">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5 11.5 14 15.5 9.5"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/></svg>
+        </div>
+        <b id="emptyTitle">ما في مهام هلق</b>
+        <span id="emptyText">أضف مهمة جديدة من النموذج، أو جرّب تبويباً ثانياً.</span>
+      </div>
+
+      <div class="list-foot">
+        <span id="footCount">0 مهمة معروضة</span>
+        <button class="link-btn" type="button" id="clearDone">حذف المهام المكتملة</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastText"></span></div>
+
+<script>
+(() => {
+  'use strict';
+  const STORAGE_KEY = 'taskflow.hallha.v1';
+  const $ = (sel) => document.querySelector(sel);
+  const listEl = $('#taskList');
+  const form = $('#taskForm');
+  const titleInput = $('#taskTitle');
+  const subjectInput = $('#taskSubject');
+  const priorityInput = $('#taskPriority');
+  const dueInput = $('#taskDue');
+  const titleError = $('#titleError');
+  const searchInput = $('#searchInput');
+  const emptyState = $('#emptyState');
+  const emptyTitle = $('#emptyTitle');
+  const emptyText = $('#emptyText');
+  const toast = $('#toast');
+  const toastText = $('#toastText');
+  const clearDoneBtn = $('#clearDone');
+
+  const PRIORITY = { high: { label: 'عالية', rank: 0 }, medium: { label: 'متوسطة', rank: 1 }, low: { label: 'منخفضة', rank: 2 } };
+  const ICONS = {
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg>'
+  };
+
+  const state = { tasks: [], filter: 'all', query: '' };
+  let toastTimer = null;
+
+  function toISO(date) {
+    const y = date.getFullYear(), m = String(date.getMonth() + 1).padStart(2, '0'), d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  function addDays(n) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return toISO(d); }
+  function parseISO(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+  function dayDiff(iso) { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((parseISO(iso) - t) / 86400000); }
+  function uid() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function seedTasks() {
+    return [
+      { id: uid(), title: 'حل شيت 4 — المصفوفات والدوال', subject: 'برمجة', priority: 'high', due: addDays(0), done: false, createdAt: Date.now() - 3000 },
+      { id: uid(), title: 'مراجعة محاضرة SQL Joins', subject: 'قواعد بيانات', priority: 'medium', due: addDays(1), done: false, createdAt: Date.now() - 2000 },
+      { id: uid(), title: 'تسليم مشروع المكتبة (Java)', subject: 'برمجة', priority: 'high', due: addDays(-1), done: false, createdAt: Date.now() - 1000 },
+      { id: uid(), title: 'قراءة الفصل الثالث — احتمالات', subject: 'رياضيات', priority: 'low', due: addDays(3), done: true, createdAt: Date.now() - 4000 }
+    ];
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) { state.tasks = parsed.filter(t => t && t.id && typeof t.title === 'string'); return; }
+      }
+    } catch (e) { /* ignore corrupted storage */ }
+    state.tasks = seedTasks();
+    save();
+  }
+  function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tasks)); } catch (e) { /* storage unavailable */ } }
+
+  function showToast(message) {
+    toastText.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  function dueInfo(task) {
+    const diff = dayDiff(task.due);
+    if (task.done) return { cls: 'soon', label: fmtDate(task.due) };
+    if (diff < 0) return { cls: 'overdue', label: diff === -1 ? 'متأخرة يوم' : `متأخرة ${Math.abs(diff)} أيام` };
+    if (diff === 0) return { cls: 'today', label: 'اليوم' };
+    if (diff === 1) return { cls: 'soon', label: 'بكرا' };
+    return { cls: 'soon', label: fmtDate(task.due) };
+  }
+  function fmtDate(iso) {
+    try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'short' }).format(parseISO(iso)); }
+    catch (e) { return iso.slice(5).replace('-', '/'); }
+  }
+
+  function filteredTasks() {
+    const q = state.query.trim().toLowerCase();
+    return state.tasks
+      .filter(t => {
+        if (state.filter === 'today') return t.due === addDays(0);
+        if (state.filter === 'active') return !t.done;
+        if (state.filter === 'done') return t.done;
+        return true;
+      })
+      .filter(t => !q || t.title.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q))
+      .sort((a, b) => {
+        if (a.done !== b.done) return a.done ? 1 : -1;
+        if (a.due !== b.due) return a.due.localeCompare(b.due);
+        return PRIORITY[a.priority].rank - PRIORITY[b.priority].rank;
+      });
+  }
+
+  function render() {
+    const total = state.tasks.length;
+    const done = state.tasks.filter(t => t.done).length;
+    const active = total - done;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    $('#statTotal').textContent = total;
+    $('#statActive').textContent = active;
+    $('#statDone').textContent = done;
+    $('#statPct').textContent = pct + '%';
+    $('#statBar').style.width = pct + '%';
+    $('#cntAll').textContent = total;
+    $('#cntToday').textContent = state.tasks.filter(t => t.due === addDays(0)).length;
+    $('#cntActive').textContent = active;
+    $('#cntDone').textContent = done;
+
+    document.querySelectorAll('.tab').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === state.filter)));
+
+    const items = filteredTasks();
+    listEl.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    items.forEach(task => {
+      const li = document.createElement('li');
+      li.className = 'task' + (task.done ? ' done' : '');
+      li.dataset.id = task.id;
+      const due = dueInfo(task);
+      const pr = PRIORITY[task.priority] || PRIORITY.medium;
+      li.innerHTML = `
+        <button class="check" type="button" role="checkbox" aria-checked="${task.done}" aria-label="${task.done ? 'إعادة المهمة لقيد الإنجاز' : 'تعليم المهمة كمكتملة'}: ${escapeHtml(task.title)}" data-action="toggle">${ICONS.check}</button>
+        <div class="task-main">
+          <div class="task-title">${escapeHtml(task.title)}</div>
+          <div class="task-meta">
+            <span class="badge subject">${ICONS.book}${escapeHtml(task.subject)}</span>
+            <span class="badge">${pr.label} <i class="prio ${task.priority}"></i></span>
+            <span class="badge due ${due.cls}">${ICONS.calendar}${due.label}</span>
+          </div>
+        </div>
+        <button class="delete-btn" type="button" aria-label="حذف المهمة: ${escapeHtml(task.title)}" data-action="delete">${ICONS.trash}</button>`;
+      frag.appendChild(li);
+    });
+    listEl.appendChild(frag);
+
+    const isEmpty = items.length === 0;
+    emptyState.classList.toggle('show', isEmpty);
+    listEl.style.display = isEmpty ? 'none' : 'flex';
+    if (isEmpty) {
+      if (state.query.trim()) { emptyTitle.textContent = 'ما في نتائج مطابقة'; emptyText.textContent = 'جرّب كلمة بحث ثانية أو امسح البحث.'; }
+      else if (state.filter === 'done') { emptyTitle.textContent = 'ما في مهام مكتملة بعد'; emptyText.textContent = 'علّم أي مهمة كمنجزة ورح تظهر هون.'; }
+      else if (state.filter === 'today') { emptyTitle.textContent = 'ما في مهام مستحقة اليوم'; emptyText.textContent = 'يومك مرتّب! أضف مهمة بتاريخ اليوم إذا بدك.'; }
+      else if (state.filter === 'active') { emptyTitle.textContent = 'ولا مهمة قيد الإنجاز'; emptyText.textContent = 'أضف مهمة جديدة من النموذج.'; }
+      else { emptyTitle.textContent = 'ما في مهام هلق'; emptyText.textContent = 'أضف مهمة جديدة من النموذج.'; }
+    }
+    $('#footCount').textContent = `${items.length} ${items.length === 1 ? 'مهمة معروضة' : 'مهام معروضة'}`;
+    clearDoneBtn.disabled = done === 0;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = titleInput.value.trim();
+    if (title.length < 2) {
+      titleError.classList.add('show');
+      titleInput.focus();
+      return;
+    }
+    titleError.classList.remove('show');
+    const due = dueInput.value || addDays(1);
+    state.tasks.unshift({
+      id: uid(), title, subject: subjectInput.value, priority: priorityInput.value,
+      due, done: false, createdAt: Date.now()
+    });
+    save();
+    if (state.filter === 'done') state.filter = 'all';
+    if (state.query) { state.query = ''; searchInput.value = ''; }
+    render();
+    form.reset();
+    dueInput.value = addDays(1);
+    subjectInput.focus();
+    showToast('تمت إضافة المهمة');
+  });
+  titleInput.addEventListener('input', () => titleError.classList.remove('show'));
+
+  listEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    const li = btn.closest('.task');
+    const task = state.tasks.find(t => t.id === li.dataset.id);
+    if (!task) return;
+    if (btn.dataset.action === 'toggle') {
+      task.done = !task.done;
+      save(); render();
+      showToast(task.done ? 'علامة كاملة — عمل رائع' : 'رجعت لقيد الإنجاز');
+    } else if (btn.dataset.action === 'delete') {
+      state.tasks = state.tasks.filter(t => t.id !== task.id);
+      save(); render();
+      showToast('تم حذف المهمة');
+    }
+  });
+
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => { state.filter = btn.dataset.filter; render(); });
+  });
+
+  searchInput.addEventListener('input', () => { state.query = searchInput.value; render(); });
+
+  clearDoneBtn.addEventListener('click', () => {
+    const n = state.tasks.filter(t => t.done).length;
+    if (!n) return;
+    state.tasks = state.tasks.filter(t => !t.done);
+    save(); render();
+    showToast('تم حذف المهام المكتملة');
+  });
+
+  function initDates() {
+    const now = new Date();
+    try {
+      $('#todayText').textContent = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
+    } catch (e) { $('#todayText').textContent = toISO(now); }
+    dueInput.value = addDays(1);
+    dueInput.min = addDays(0);
+  }
+
+  initDates();
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
