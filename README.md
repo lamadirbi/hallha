@@ -119,7 +119,12 @@ unzip -oq /tmp/hallha-site.zip -d /www/wwwroot/hallha && chown -R www:www /www/w
 **تحديث GitHub:**
 ```bash
 git add -A && git commit -m "..." && git push origin main
-# تحديث نسخة gh-pages من محتويات site/ (شوف tools أو README الجذر)
+# تحديث نسخة gh-pages من محتويات site/ (من جذر hallha):
+export GIT_INDEX_FILE=.git/idx-pages
+(cd site && git --work-tree=. add -A .)
+COMMIT=$(git commit-tree "$(git write-tree)" -m "Deploy HALLHA site (gh-pages)")
+git branch -f gh-pages "$COMMIT" && rm -f .git/idx-pages
+git push -f origin gh-pages
 ```
 
 ### قاعدة رفع المشاريع الجاية على نفس السيرفر (سب-دومين لكل مشروع)
