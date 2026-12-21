@@ -125,11 +125,12 @@ unzip -oq /tmp/hallha-site.zip -d /www/wwwroot/hallha && chown -R www:www /www/w
 **تحديث GitHub:**
 ```bash
 git add -A && git commit -m "..." && git push origin main
-# تحديث نسخة gh-pages من محتويات site/ (من جذر hallha):
-export GIT_INDEX_FILE=.git/idx-pages
-(cd site && git --work-tree=. add -A .)
-COMMIT=$(git commit-tree "$(git write-tree)" -m "Deploy HALLHA site (gh-pages)")
-git branch -f gh-pages "$COMMIT" && rm -f .git/idx-pages
+# تحديث نسخة gh-pages من محتويات site/ (من جذر hallha) — مرّر GIT_INDEX_FILE لكل أمر لحاله (لا تعمله export وإلا رح يخرب commit الـ main!)
+IDX="$PWD/.git/idx-pages"; rm -f "$IDX"
+(cd site && GIT_INDEX_FILE="$IDX" git --work-tree=. add -A .)
+TREE=$(cd site && GIT_INDEX_FILE="$IDX" git --work-tree=. write-tree)
+COMMIT=$(git commit-tree "$TREE" -m "Deploy HALLHA site (gh-pages)")
+git branch -f gh-pages "$COMMIT" && rm -f "$IDX"
 git push -f origin gh-pages
 ```
 
