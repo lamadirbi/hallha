@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حلّها — Highlight Stories</title>
+<link rel="stylesheet" href="../../site/assets/fonts/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0E1229; font-family: 'IBM Plex Sans Arabic', sans-serif; -webkit-font-smoothing: antialiased; }
+  .latin { font-family: 'Space Grotesk', sans-serif; }
+  .wordmark { font-family: 'Alexandria', sans-serif; font-weight: 900; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+  .mark { display: block; flex: none; }
+
+  #story { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: #232A54; color: #FDF4F8; }
+  .bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 24%, #33407E 0%, #232A54 52%, #191F42 100%); }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.09) 1.5px, transparent 1.5px); background-size: 30px 30px; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.28) 55%, rgba(0,0,0,.55)); mask-image: linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.28) 55%, rgba(0,0,0,.55)); }
+  .ring { position: absolute; border-radius: 50%; border: 3px dashed; pointer-events: none; }
+  .ring.a { width: 980px; height: 980px; border-color: rgba(248,169,203,.24); top: -360px; left: -380px; }
+  .ring.b { width: 880px; height: 880px; border-color: rgba(134,169,244,.24); bottom: -320px; right: -360px; }
+  .glow { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; }
+  .glow.a { width: 520px; height: 520px; background: rgba(248,169,203,.26); top: 40px; right: -190px; }
+  .glow.b { width: 520px; height: 520px; background: rgba(134,169,244,.28); bottom: 240px; left: -210px; }
+
+  .content { position: relative; z-index: 2; padding: 262px 64px 0; display: flex; flex-direction: column; }
+
+  /* header */
+  .shead { display: flex; align-items: center; justify-content: space-between; }
+  .brandrow { display: flex; align-items: center; gap: 16px; }
+  .brandrow .mark { width: 76px; height: 76px; border-radius: 22px; box-shadow: 0 12px 26px rgba(8,10,26,.45); }
+  .brandrow .wordmark { font-size: 52px; color: #FDF4F8; }
+  .brandrow .wordmark span { color: #F8A9CB; }
+  .hleft { display: flex; align-items: center; gap: 12px; }
+  .hpill { background: #F8A9CB; color: #232A54; border: 2.5px solid #151A36; box-shadow: 4px 5px 0 #151A36; border-radius: 999px; padding: 10px 26px 12px; font-family: 'Alexandria'; font-weight: 800; font-size: 27px; line-height: 1.2; white-space: nowrap; }
+  .hcount { border: 2px solid rgba(253,244,248,.35); color: #D7DDF4; border-radius: 999px; padding: 9px 18px 10px; font-weight: 700; font-size: 24px; line-height: 1.2; white-space: nowrap; }
+
+  /* title */
+  h1 { margin-top: 38px; font-family: 'Alexandria'; font-weight: 900; font-size: 88px; line-height: 1.24; letter-spacing: -0.04em; color: #FDF4F8; }
+  h1 .hl { position: relative; display: inline-block; z-index: 0; }
+  h1 .hl::after { content: ""; position: absolute; z-index: -1; right: -8px; left: -8px; bottom: 10px; height: 36px; background: #F8A9CB; border-radius: 10px; transform: rotate(-1.2deg); }
+  .lead { margin-top: 20px; font-size: 31px; line-height: 1.68; color: #C7CEEE; font-weight: 500; }
+  .lead b { color: #FDF4F8; font-weight: 700; }
+
+  .body { margin-top: 34px; display: flex; flex-direction: column; gap: 16px; }
+  .body.tight { gap: 13px; }
+
+  /* cards */
+  .card { background: #FDF4F8; color: #232A54; border: 2.5px solid #151A36; border-radius: 30px; box-shadow: 8px 9px 0 rgba(11,14,34,.55); padding: 22px 24px; position: relative; }
+  .card.pink { background: #F8A9CB; }
+  .card.blue { background: #86A9F4; }
+  .card.ink { background: rgba(253,244,248,.075); border: 2px solid rgba(253,244,248,.2); color: #FDF4F8; box-shadow: none; }
+  .row { display: flex; align-items: center; gap: 18px; }
+  .grow { flex: 1; min-width: 0; }
+  .ic { flex: none; width: 62px; height: 62px; border-radius: 18px; background: #232A54; color: #F8A9CB; display: grid; place-items: center; }
+  .ic svg { width: 32px; height: 32px; }
+  .ic.pink { background: #F8A9CB; color: #232A54; border: 2px solid #232A54; }
+  .ic.blue { background: #86A9F4; color: #232A54; border: 2px solid #232A54; }
+  .ic.sm { width: 50px; height: 50px; border-radius: 14px; }
+  .ic.sm svg { width: 25px; height: 25px; }
+  .t { font-family: 'Alexandria'; font-weight: 800; font-size: 30px; line-height: 1.35; }
+  .d { margin-top: 3px; font-size: 22px; line-height: 1.5; color: #5C6288; font-weight: 500; }
+  .card.ink .d { color: #C7CEEE; }
+  .tag { display: inline-flex; align-items: center; background: rgba(35,42,84,.08); color: #3B4370; font-weight: 700; font-size: 19px; border-radius: 999px; padding: 5px 14px 6px; white-space: nowrap; }
+  .badge { position: absolute; top: -19px; right: 22px; background: #232A54; color: #F8A9CB; border: 2.5px solid #151A36; border-radius: 999px; padding: 6px 18px 8px; font-family: 'Alexandria'; font-weight: 800; font-size: 20px; line-height: 1.2; white-space: nowrap; }
+  .badge-line { flex: none; background: #232A54; color: #F8A9CB; border-radius: 999px; padding: 8px 18px 10px; font-family: 'Alexandria'; font-weight: 800; font-size: 21px; white-space: nowrap; }
+
+  /* checks */
+  .checks { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 11px; }
+  .checks li { display: flex; align-items: center; gap: 12px; font-size: 24.5px; font-weight: 600; line-height: 1.45; }
+  .checks li i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #232A54; color: #F8A9CB; display: grid; place-items: center; }
+  .checks li i svg { width: 18px; height: 18px; }
+  .checks.sm { margin-top: 13px; gap: 9px; }
+  .checks.sm li { font-size: 21.5px; gap: 10px; }
+  .checks.sm li i { width: 29px; height: 29px; }
+  .checks.sm li i svg { width: 15px; height: 15px; }
+
+  /* services */
+  .srow { display: flex; align-items: center; gap: 18px; padding: 16px 20px; }
+  .srow .d { font-size: 21.5px; margin-top: 1px; }
+  .panel { padding: 22px 24px; }
+  .pt { font-family: 'Alexandria'; font-weight: 800; font-size: 29px; display: flex; align-items: center; gap: 12px; }
+  .pt svg { width: 32px; height: 32px; color: #F8A9CB; flex: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .chips span { background: #FDF4F8; color: #232A54; font-weight: 800; font-size: 23px; border-radius: 999px; padding: 8px 18px 10px; border: 2px solid #151A36; line-height: 1.4; }
+  .chips span.pink { background: #F8A9CB; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .why { display: flex; align-items: center; gap: 15px; padding: 18px 18px; }
+  .why .ic { width: 56px; height: 56px; border-radius: 16px; }
+  .why .ic svg { width: 28px; height: 28px; }
+  .why .t { font-size: 27px; }
+  .why .d { font-size: 20px; }
+
+  /* works */
+  .wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .wcard { background: #FDF4F8; color: #232A54; border: 2.5px solid #151A36; border-radius: 26px; box-shadow: 8px 9px 0 rgba(11,14,34,.55); padding: 12px 12px 16px; }
+  .wcard .shot { height: 256px; border-radius: 16px; border: 2px solid #232A54; overflow: hidden; background: #E9EFFD; }
+  .wcard .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
+  .wcard .t { font-size: 26px; margin: 12px 6px 0; }
+  .wcard .d { font-size: 19.5px; margin: 3px 6px 0; }
+  .qrow { display: flex; align-items: center; gap: 20px; padding: 12px 16px; }
+  .qrow .thumb { flex: none; width: 170px; height: 112px; border-radius: 16px; border: 2px solid #232A54; overflow: hidden; background: #fff; }
+  .qrow .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
+  .qrow .t { font-size: 28px; }
+  .qrow .d { font-size: 19.5px; margin-top: 3px; }
+  .note { display: flex; align-items: center; gap: 16px; padding: 18px 22px; }
+  .lnk { display: inline-block; margin-top: 3px; font-family: 'Space Grotesk'; font-weight: 700; font-size: 24px; color: #86A9F4; direction: ltr; unicode-bidi: isolate; }
+
+  /* quiz / price hero */
+  .hero { padding: 26px 28px; }
+  .hero .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .hero .t { font-weight: 900; font-size: 42px; }
+  .hero .sub { font-size: 22px; font-weight: 600; color: rgba(35,42,84,.72); margin-top: 2px; }
+  .price { font-family: 'Alexandria'; font-weight: 900; font-size: 58px; line-height: 1; color: #232A54; white-space: nowrap; direction: ltr; }
+  .price small { font-family: 'IBM Plex Sans Arabic'; font-size: 24px; font-weight: 700; }
+  .samples { padding: 20px 22px; }
+  .samples .st { font-family: 'Alexandria'; font-weight: 800; font-size: 29px; margin-bottom: 14px; }
+  .sgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .qcard { border: 2px solid #232A54; border-radius: 18px; overflow: hidden; background: #fff; }
+  .qcard .shot { height: 196px; }
+  .qcard img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
+  .qcard .cap { padding: 9px 12px 11px; border-top: 2px solid #232A54; background: #FDF4F8; }
+  .qcard .cap b { display: block; font-family: 'Alexandria'; font-weight: 800; font-size: 21px; line-height: 1.35; }
+  .qcard .cap span { display: block; font-size: 17.5px; font-weight: 600; color: #5C6288; margin-top: 1px; }
+
+  /* handwritten */
+  .hw { display: flex; gap: 28px; align-items: flex-start; }
+  .paper { flex: none; width: 396px; background: #FFFFFF; padding: 11px 11px 13px; border-radius: 16px; border: 2.5px solid #151A36; box-shadow: 10px 11px 0 rgba(11,14,34,.55); transform: rotate(-2.2deg); position: relative; margin-top: 6px; }
+  .paper img { width: 100%; display: block; border-radius: 8px; }
+  .paper .sticker { position: absolute; bottom: -18px; right: 16px; background: #86A9F4; color: #232A54; border: 2.5px solid #151A36; border-radius: 12px; padding: 7px 14px 9px; font-family: 'Alexandria'; font-weight: 800; font-size: 20px; box-shadow: 4px 5px 0 #151A36; white-space: nowrap; }
+  .hcol { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .note2 { padding: 18px 20px; }
+  .note2 .t { font-size: 26px; }
+  .note2 .d { font-size: 20px; }
+
+  /* pricing */
+  .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+  .pcard { padding: 22px 22px 24px; }
+  .phead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pcard .t { font-size: 30px; font-weight: 900; }
+  .price.sm { font-size: 44px; }
+  .psub { margin-top: 2px; font-size: 20.5px; font-weight: 600; color: #6C7298; line-height: 1.45; }
+  .card.pink .psub { color: rgba(35,42,84,.75); }
+
+  /* plans */
+  .plans { display: flex; flex-direction: column; gap: 14px; }
+  .plan { display: flex; align-items: center; gap: 18px; padding: 18px 24px; }
+  .plan .t { font-size: 33px; font-weight: 900; }
+  .plan .d { font-size: 21.5px; margin-top: 1px; }
+  .plan .d.extra { color: #232A54; font-weight: 700; margin-top: 3px; }
+  .plan .side { flex: none; text-align: left; }
+  .plan .price { font-size: 54px; }
+  .plan .per { font-size: 20px; font-weight: 700; color: #3E5FC4; margin-top: 3px; white-space: nowrap; }
+  .card.pink .per { color: #232A54; }
+
+  /* steps */
+  .step { display: flex; align-items: center; gap: 18px; padding: 17px 22px; }
+  .num { flex: none; width: 62px; height: 62px; border-radius: 50%; background: #232A54; color: #F8A9CB; display: grid; place-items: center; font-family: 'Alexandria'; font-weight: 900; font-size: 30px; line-height: 1; }
+  .step .t { font-size: 31px; font-weight: 900; }
+  .step .d { font-size: 22px; margin-top: 1px; }
+  .time { display: flex; align-items: center; gap: 18px; padding: 18px 22px; }
+  .time .t { font-size: 32px; font-weight: 900; }
+  .time .d { font-size: 21.5px; margin-top: 1px; }
+  .when { flex: none; background: #232A54; color: #F8A9CB; border-radius: 16px; padding: 12px 20px 14px; font-family: 'Alexandria'; font-weight: 800; font-size: 26px; white-space: nowrap; }
+  .editc { padding: 20px 22px; }
+  .editc .d b { color: #232A54; font-weight: 700; }
+  .stripe { display: flex; align-items: center; gap: 14px; background: #F8A9CB; color: #232A54; border: 2.5px solid #151A36; border-radius: 24px; padding: 19px 26px; font-family: 'Alexandria'; font-weight: 800; font-size: 31px; box-shadow: 8px 9px 0 rgba(11,14,34,.55); }
+  .stripe svg { width: 36px; height: 36px; flex: none; fill: currentColor; }
+
+  /* request */
+  .chan { padding: 22px 24px; }
+  .linkchip { display: inline-flex; margin-top: 10px; background: #232A54; color: #FDF4F8; border-radius: 12px; padding: 7px 16px 9px; font-weight: 700; font-size: 21px; letter-spacing: .01em; direction: ltr; unicode-bidi: isolate; }
+  .tel.wanum { display: block; direction: ltr; unicode-bidi: isolate; text-align: right; font-family: 'Space Grotesk'; font-weight: 700; font-size: 32px; color: #232A54; margin-top: 4px; }
+  .need { display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+  .need .t { font-size: 26px; }
+  .need .d { font-size: 20px; margin-top: 1px; }
+  .after { padding: 22px 24px; }
+  .alist { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .arow { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 600; line-height: 1.45; }
+  .arow .n { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #232A54; color: #F8A9CB; display: grid; place-items: center; font-family: 'Alexandria'; font-weight: 900; font-size: 21px; line-height: 1; }
+
+  /* faq */
+  .qa { padding: 20px 24px; }
+  .qa .q { display: flex; align-items: center; gap: 14px; font-family: 'Alexandria'; font-weight: 800; font-size: 29px; line-height: 1.35; }
+  .qa .q i { flex: none; width: 46px; height: 46px; border-radius: 14px; background: #F8A9CB; color: #232A54; border: 2px solid #232A54; display: grid; place-items: center; font-style: normal; font-family: 'Alexandria'; font-weight: 900; font-size: 28px; line-height: 1; padding-bottom: 3px; }
+  .qa .a { margin-top: 10px; font-size: 22.5px; line-height: 1.6; color: #4C5380; font-weight: 500; }
+  .tip { padding: 22px 24px; }
+  .tip .t { font-size: 31px; font-weight: 900; }
+  .tip .d { font-size: 22px; color: rgba(35,42,84,.82); font-weight: 600; }
+
+  /* CTA bar */
+  .cta { position: absolute; z-index: 3; left: 64px; right: 64px; bottom: 250px; display: flex; align-items: center; gap: 16px; background: #F8A9CB; color: #232A54; border: 2.5px solid #151A36; border-radius: 28px; padding: 16px 22px; box-shadow: 8px 9px 0 #151A36; }
+  .cta .wac { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #232A54; color: #F8A9CB; display: grid; place-items: center; }
+  .cta .wac svg { width: 32px; height: 32px; }
+  .cta b { display: block; font-family: 'Alexandria'; font-weight: 900; font-size: 31px; line-height: 1.25; white-space: nowrap; }
+  .cta .tel { display: block; direction: ltr; unicode-bidi: isolate; text-align: right; font-family: 'Space Grotesk'; font-weight: 700; font-size: 25px; line-height: 1.3; margin-top: 2px; letter-spacing: .02em; color: rgba(35,42,84,.85); white-space: nowrap; }
+  .cta .site { margin-inline-start: auto; flex: none; background: #232A54; color: #FDF4F8; border-radius: 12px; padding: 9px 14px 11px; font-family: 'Space Grotesk'; font-weight: 700; font-size: 20px; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const markBadge = (size = 512) => `
+<svg class="mark" viewBox="0 0 512 512" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" aria-label="حلّها">
+  <rect width="512" height="512" rx="128" fill="#232A54"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#48548F" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round"/>
+  <path d="M148 306 L148 388 Q148 407 165 397 L240 334 Z" fill="#F8A9CB"/>
+  <rect x="102" y="100" width="292" height="236" rx="80" fill="#F8A9CB"/>
+  <path d="M178 230 L234 288 L342 160" fill="none" stroke="#232A54" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="396" cy="110" r="42" fill="#86A9F4" stroke="#232A54" stroke-width="14"/>
+  <path d="M396 90 L403 103 L416 110 L403 117 L396 130 L389 117 L376 110 L389 103 Z" fill="#FFFFFF"/>
+  <circle cx="414" cy="414" r="6" fill="#FDF4F8" opacity=".4"/>
+  <circle cx="438" cy="386" r="4" fill="#FDF4F8" opacity=".3"/>
+  <circle cx="386" cy="440" r="4" fill="#FDF4F8" opacity=".3"/>
+  <path d="M76 410 L76 438 M62 424 L90 424" stroke="#86A9F4" stroke-width="8" stroke-linecap="round"/>
+</svg>`;
+
+const icons = {
+  book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>`,
+  code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>`,
+  folder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m10 13-2 2 2 2M14 13l2 2-2 2"/></svg>`,
+  tag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/></svg>`,
+  steps: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h4v4M4 13h8v8M4 9h12v12M4 5h16v16" opacity=".95"/></svg>`,
+  chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a9 9 0 0 1 9-9h1a8 8 0 0 1 8 8z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></svg>`,
+  pen: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,
+  spark: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 4.7 2.6 7.4 8 8-5.4.6-7.4 3.3-8 8-.6-4.7-2.6-7.4-8-8 5.4-.6 7.4-3.3 8-8z"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+  clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  zap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>`,
+  file: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>`,
+  globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>`,
+  user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>`,
+  send: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>`,
+  edit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>`,
+  star: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>`
+};
+
+const IMG = '../../site/assets/img/works/';
+
+const header = (label, idx, total) => `
+  <div class="shead">
+    <div class="brandrow">${markBadge(76)}<div class="wordmark">حلّ<span>ها</span></div></div>
+    <div class="hleft">
+      <span class="hpill">${label}</span>
+      <span class="hcount latin" dir="ltr">${idx} / ${total}</span>
+    </div>
+  </div>`;
+
+const ctaBar = () => `
+  <div class="cta">
+    <span class="wac">${icons.chat}</span>
+    <div><b>راسلنا عالواتساب</b><span class="tel">+970 592 533 678</span></div>
+    <span class="site">hallha.abrdns.com</span>
+  </div>`;
+
+const shell = (m, inner) => `
+  <div id="story">
+    <div class="bg"></div>
+    <div class="dots"></div>
+    <div class="ring a"></div><div class="ring b"></div>
+    <div class="glow a"></div><div class="glow b"></div>
+    <div class="content">
+      ${header(m.label, m.idx, m.total)}
+      ${inner}
+    </div>
+    ${ctaBar()}
+  </div>`;
+
+const chk = (t) => `<li><i>${icons.check}</i>${t}</li>`;
+const svc = (c, ic, t, d) => `<div class="card srow"><span class="ic ${c}">${ic}</span><div class="grow"><div class="t">${t}</div><div class="d">${d}</div></div></div>`;
+const why = (c, ic, t, d) => `<div class="card why"><span class="ic ${c}">${ic}</span><div class="grow"><div class="t">${t}</div><div class="d">${d}</div></div></div>`;
+const wcard = (img, t, d) => `<div class="wcard"><div class="shot"><img src="${IMG}${img}" alt=""></div><div class="t">${t}</div><div class="d">${d}</div></div>`;
+const qrow = (src, c, ic, t, d) => `<div class="card qrow"><div class="thumb"><img src="${src}" alt=""></div><div class="grow"><div class="t">${t}</div><div class="d">${d}</div></div><span class="ic ${c} sm">${ic}</span></div>`;
+const qcard = (img, t, d) => `<div class="qcard"><div class="shot"><img src="${IMG}${img}" alt=""></div><div class="cap"><b>${t}</b><span>${d}</span></div></div>`;
+const pcard = (cls, t, price, sub, items, badge) => `
+  <div class="card pcard ${cls}">
+    ${badge ? `<span class="badge">${badge}</span>` : ''}
+    <div class="phead"><div class="t">${t}</div><div class="price sm">${price} <small>₪</small></div></div>
+    <div class="psub">${sub}</div>
+    <ul class="checks sm">${items.map(chk).join('')}</ul>
+  </div>`;
+const plan = (cls, t, price, per, d, extra, badge) => `
+  <div class="card plan ${cls}">
+    ${badge ? `<span class="badge">${badge}</span>` : ''}
+    <div class="grow"><div class="t">${t}</div><div class="d">${d}</div>${extra ? `<div class="d extra">${extra}</div>` : ''}</div>
+    <div class="side"><div class="price">${price} <small>₪</small></div>${per ? `<div class="per">${per}</div>` : ''}</div>
+  </div>`;
+const step = (n, c, ic, t, d) => `<div class="card step"><span class="num">${n}</span><div class="grow"><div class="t">${t}</div><div class="d">${d}</div></div><span class="ic ${c} sm">${ic}</span></div>`;
+const time = (c, ic, t, d, when) => `<div class="card time"><span class="ic ${c}">${ic}</span><div class="grow"><div class="t">${t}</div><div class="d">${d}</div></div><span class="when">${when}</span></div>`;
+const need = (ic, c, t, d) => `<div class="card need"><span class="ic ${c} sm">${ic}</span><div class="grow"><div class="t">${t}</div><div class="d">${d}</div></div></div>`;
+const qa = (q, a) => `<div class="card qa"><div class="q"><i>؟</i><span>${q}</span></div><div class="a">${a}</div></div>`;
+
+const STORIES = {
+  services: {
+    label: 'الخدمات',
+    slides: [
+      (m) => shell(m, `
+        <h1>خدماتك الجامعية… <span class="hl">بمكان واحد.</span></h1>
+        <div class="lead">6 خدمات لكل التخصصات — <b>وأسعار من 5 لـ 50 شيكل.</b></div>
+        <div class="body tight">
+          ${svc('pink', icons.book, 'حل واجبات', 'شيتات، تمارين، مسائل وتقارير — مرتبة وواضحة مع خطوات الحل.')}
+          ${svc('blue', icons.check, 'كويزات واختبارات قصيرة', 'حل دقيق مع مفتاح إجابات وشرح مختصر لكل سؤال.')}
+          ${svc('', icons.pen, 'واجبات بخط اليد', 'نسخة بخط واضح ومرتب على ورقة دفتر — PDF أو صور للطباعة.')}
+          ${svc('pink', icons.code, 'مشاريع برمجية', 'Console، Desktop أو ويب — C#، Java، Python، PHP، JavaScript.')}
+          ${svc('blue', icons.file, 'تقارير وتوثيق', 'توثيق المشروع وشرح الكود وتنسيق التقرير — Word / PDF لأي تخصص.')}
+          ${svc('', icons.edit, 'تعديلات ومتابعة', 'في ملاحظات من الدكتور؟ منعدّل الحل حسب الاتفاق لحد ما يوصل المطلوب.')}
+        </div>`),
+      (m) => shell(m, `
+        <h1>مش بس هندسة… <span class="hl">لكل التخصصات!</span></h1>
+        <div class="lead">هندسة، طب، قانون، إدارة أعمال، IT… <b>وأي تخصص ثاني — اسأل!</b></div>
+        <div class="body">
+          <div class="card ink panel">
+            <div class="pt">${icons.spark} التخصصات اللي منخدمها</div>
+            <div class="chips">
+              <span>هندسة</span><span>طب وتمريض</span><span>صيدلة</span><span>قانون</span>
+              <span>إدارة أعمال ومحاسبة</span><span>تربية وآداب</span><span>إعلام وتصميم</span>
+              <span>علوم ورياضيات</span><span>تكنولوجيا معلومات</span><span class="pink">وأكثر — اسأل!</span>
+            </div>
+          </div>
+          <div class="grid2">
+            ${why('pink', icons.clock, 'تسليم بالوقت', 'الموعد المتفق عليه خط أحمر.')}
+            ${why('blue', icons.book, 'أي تخصص ومادة', 'مش بس هندسة أو برمجة.')}
+            ${why('', icons.shield, 'خصوصية تامة', 'بياناتك وواجباتك بينك وبيننا.')}
+            ${why('pink', icons.spark, 'شرح مع الحل', 'تفهم الحل مش بس تسلّمه.')}
+          </div>
+          <div class="card note">
+            <span class="ic blue">${icons.code}</span>
+            <div class="grow"><div class="t" style="font-size:27px">خبرة خاصة بالمشاريع البرمجية</div><div class="d">وواجبات وكويزات وتقارير وبخط اليد — لكل المواد ولكل التخصصات.</div></div>
+          </div>
+        </div>`),
+    ],
+  },
+
+  works: {
+    label: 'أعمالنا',
+    slides: [
+      (m) => shell(m, `
+        <h1>شغل حقيقي… <span class="hl">مش مجرد كلام.</span></h1>
+        <div class="lead">مشاريع برمجية اشتغلنا عليها من الصفر — <b>كود نظيف + شرح.</b></div>
+        <div class="body">
+          <div class="wgrid">
+            ${wcard('gym-main.png', 'نظام إدارة الصالة الرياضية', 'C# · WinForms · Access')}
+            ${wcard('currency-converter.png', 'نظام تحويل العملات', 'C# · WinForms · JSON · GDI Plus')}
+            ${wcard('java-library.png', 'نظام إدارة المكتبة — Java', 'Java 17 · OOP · اختبارات آلية')}
+            ${wcard('taskflow.png', 'TaskFlow — منظّم مهام الطلاب', 'HTML5 · CSS3 · JavaScript · LocalStorage')}
+          </div>
+        </div>`),
+      (m) => shell(m, `
+        <h1>كويزات… وبخط اليد <span class="hl">جاهزين للتسليم.</span></h1>
+        <div class="lead">نماذج حقيقية من شغلنا — <b>PDF وصور جاهزة للتسليم.</b></div>
+        <div class="body">
+          ${qrow(IMG + 'quiz-python.png', 'blue', icons.code, 'كويز أساسيات Python', 'Python · 10 أسئلة · مفتاح إجابات وشرح')}
+          ${qrow(IMG + 'quiz-sql.png', 'pink', icons.folder, 'كويز قواعد البيانات — SQL', 'SQL · 10 أسئلة · مفتاح إجابات · PDF')}
+          ${qrow(IMG + 'quiz-java.png', 'blue', icons.code, 'كويز Java — البرمجة كائنية التوجه', 'Java · OOP · 10 أسئلة · PDF')}
+          ${qrow('../../site/samples/handwritten/homework-binary-search.png', 'pink', icons.pen, 'واجب بخط اليد — البحث الثنائي', 'تحليل خوارزميات · صفحة A4 · PDF + PNG')}
+          <div class="card ink note">
+            <span class="ic blue">${icons.globe}</span>
+            <div class="grow"><div class="t" style="font-size:26px">النماذج كاملة على الموقع</div><div class="lnk">hallha.abrdns.com/#works</div></div>
+          </div>
+        </div>`),
+    ],
+  },
+
+  quiz: {
+    label: 'كويزات',
+    slides: [
+      (m) => shell(m, `
+        <h1>كويزك… <span class="hl">محلول وجاهز.</span></h1>
+        <div class="lead">حل دقيق مع <b>مفتاح إجابات وشرح مختصر</b> لكل سؤال.</div>
+        <div class="body">
+          <div class="card pink hero">
+            <div class="top">
+              <div><div class="t">كويز قصير</div><div class="sub">حسب عدد الأسئلة</div></div>
+              <div class="price">5–10 <small>₪</small></div>
+            </div>
+            <ul class="checks">
+              ${chk('حل نموذج كويز كامل')}
+              ${chk('مفتاح إجابات مختصر لكل سؤال')}
+              ${chk('تسليم PDF أو صورة جاهزة')}
+            </ul>
+          </div>
+          <div class="card samples">
+            <div class="st">نماذج كويزات جاهزة</div>
+            <div class="sgrid">
+              ${qcard('quiz-python.png', 'كويز Python', 'أساسيات اللغة · 10 أسئلة')}
+              ${qcard('quiz-sql.png', 'كويز SQL', 'قواعد البيانات · 10 أسئلة')}
+              ${qcard('quiz-java.png', 'كويز Java', 'OOP · 10 أسئلة')}
+            </div>
+          </div>
+          <div class="card ink note">
+            <span class="ic pink">${icons.clock}</span>
+            <div class="grow"><div class="t" style="font-size:27px">غالباً بنفس اليوم</div><div class="d">ودايماً بنتفق معك على موعد واضح قبل ما نبدأ.</div></div>
+          </div>
+        </div>`),
+    ],
+  },
+
+  handwritten: {
+    label: 'بخط اليد',
+    slides: [
+      (m) => shell(m, `
+        <h1>واجب بخط اليد… <span class="hl">مرتّب وجاهز.</span></h1>
+        <div class="lead">بخط واضح على شكل ورقة دفتر — <b>PDF أو صور PNG جاهزة للطباعة.</b></div>
+        <div class="body">
+          <div class="hw">
+            <div class="paper">
+              <img src="../../site/samples/handwritten/homework-binary-search.png" alt="">
+              <span class="sticker">نموذج حقيقي — البحث الثنائي</span>
+            </div>
+            <div class="hcol">
+              <div class="card pink hero">
+                <div class="top">
+                  <div><div class="t" style="font-size:34px">واجب بخط اليد</div><div class="sub">بخط واضح ومرتّب</div></div>
+                  <div class="price" style="font-size:46px">15–25 <small>₪</small></div>
+                </div>
+                <ul class="checks" style="font-size:23px">
+                  ${chk('ورقة دفتر A4 بخط عربي مرتّب')}
+                  ${chk('تسليم PDF أو صور PNG عالية الدقة')}
+                  ${chk('مناسب للطباعة والتسليم الجامعي')}
+                  ${chk('تعديل الملاحظات ضمن الاتفاق')}
+                </ul>
+              </div>
+              <div class="card note2">
+                <div class="row">
+                  <span class="ic blue">${icons.globe}</span>
+                  <div class="grow"><div class="t">شوف النموذج كامل</div><div class="d">«البحث الثنائي» — صفحة A4 وحدة</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`),
+    ],
+  },
+
+  price: {
+    label: 'الأسعار',
+    slides: [
+      (m) => shell(m, `
+        <h1>أسعار رمزية… <span class="hl">قد ما بنقدر.</span></h1>
+        <div class="lead">من <b>5 لـ 50 شيكل</b> حسب الواجب وحجمه والمدة — لكل التخصصات.</div>
+        <div class="body">
+          <div class="pgrid">
+            ${pcard('', 'كويز قصير', '5–10', 'حسب عدد الأسئلة', ['حل نموذج كويز كامل', 'مفتاح إجابات مختصر', 'تسليم PDF أو صورة'])}
+            ${pcard('', 'واجب عادي', '10–20', 'شيتات وتمارين وتقارير قصيرة', ['حل خطوة بخطوة', 'تنسيق مرتّب وواضح', 'تسليم Word أو PDF'])}
+            ${pcard('pink', 'واجب بخط اليد', '15–25', 'بخط واضح ومرتّب', ['PDF أو صور جاهزة', 'مناسب للطباعة والتسليم', 'تعديل الملاحظات ضمن الاتفاق'], 'الأكثر طلباً')}
+            ${pcard('', 'مشروع برمجي', '25–50', 'حسب الحجم واللغة', ['كود نظيف + شرح', 'توثيق وتقرير عند الطلب', 'متابعة بعد التسليم'])}
+          </div>
+          <div class="card ink note">
+            <span class="ic blue">${icons.tag}</span>
+            <div class="grow"><div class="t" style="font-size:26px">مش متأكد كم السعر؟</div><div class="d">ابعت صورة الواجب أو وصف المشروع — وبنرجعلك بالسعر النهائي والمدة قبل البدء، بدون أي التزام.</div></div>
+          </div>
+        </div>`),
+      (m) => shell(m, `
+        <h1>طالب مشغول؟ <span class="hl">في باقات اشتراك.</span></h1>
+        <div class="lead">3 باقات حسب المدة لكل التخصصات — <b>أوفر، دفعة وحدة أو دفعات شهرية.</b></div>
+        <div class="body">
+          <div class="plans">
+            ${plan('', 'باقة الشهر', '150', '', 'شهر واحد · حتى 20 كويز أو مشروع', 'دفعة وحدة')}
+            ${plan('', 'باقة الشهرين', '180', '≈ 90 ₪ بالشهر', 'شهران · حتى 30 كويز أو مشروع', 'دفعة وحدة أو دفعتين شهريتين')}
+            ${plan('pink', 'باقة الفصل الدراسي', '230', '≈ 77 ₪ بالشهر', '3 أشهر كاملة · حتى 40 كويز أو مشروع', '+ تسليم Word أو PDF وأولوية قصوى ومتابعة شخصية', 'الأكثر اشتراكاً')}
+          </div>
+          <div class="card ink note">
+            <span class="ic pink">${icons.star}</span>
+            <div class="grow"><div class="d" style="font-size:23px;margin-top:0">أي واجب زيادة عن الباقة بسعره العادي (من 5 لـ 50 ₪) · الباقات لكل التخصصات · الاشتراك بيبدأ بعد تأكيد الاتفاق عالواتساب.</div></div>
+          </div>
+        </div>`),
+    ],
+  },
+
+  steps: {
+    label: 'طريقة الطلب',
+    slides: [
+      (m) => shell(m, `
+        <h1>أربع خطوات… <span class="hl">وواجبك خلص.</span></h1>
+        <div class="lead">بدون تعقيد وبدون تسجيل — <b>اتفاق واضح وتسليم في الموعد.</b></div>
+        <div class="body tight">
+          ${step('1', 'pink', icons.chat, 'ابعت التفاصيل', 'صورة الواجب أو الملف + المادة + التخصص + الموعد.')}
+          ${step('2', 'blue', icons.tag, 'استلم السعر والمدة', 'نراجع الطلب ونخبرك بالسعر النهائي ومدة التسليم قبل ما نبدأ.')}
+          ${step('3', '', icons.zap, 'نبدأ الحل', 'نشتغل على الواجب أو المشروع حسب المتطلبات بالضبط.')}
+          ${step('4', 'pink', icons.check, 'استلم وسلّم', 'تستلم الملف مرتّب، وإذا في ملاحظات منعدّل ضمن الاتفاق.')}
+          <div class="card ink note">
+            <span class="ic blue">${icons.shield}</span>
+            <div class="grow"><div class="t" style="font-size:26px">ما في تسجيل ولا حساب</div><div class="d">الطلب بينبعت من واتسابك مباشرة.</div></div>
+          </div>
+        </div>`),
+      (m) => shell(m, `
+        <h1>قديش بتستنى؟ <span class="hl">حسب الواجب.</span></h1>
+        <div class="lead">دايماً بنتفق معك على <b>موعد واضح قبل ما نبدأ.</b></div>
+        <div class="body">
+          ${time('pink', icons.zap, 'كويزات قصيرة', 'حل دقيق مع مفتاح إجابات', 'بنفس اليوم')}
+          ${time('blue', icons.book, 'واجبات عادية', 'شيتات وتمارين وتقارير قصيرة', 'يوم أو يومين')}
+          ${time('', icons.folder, 'مشاريع وتقارير', 'حسب حجم المشروع والمتطلبات', 'حسب الحجم')}
+          <div class="card editc">
+            <div class="row">
+              <span class="ic pink">${icons.edit}</span>
+              <div class="grow"><div class="t" style="font-size:28px">في ملاحظات من الدكتور بعد التسليم؟</div><div class="d">التعديلات البسيطة وملاحظات الدكتور <b>ضمن الاتفاق</b> — بدون تكلفة إضافية. التعديل الجوهري بنتفق على سعره قبل التنفيذ.</div></div>
+            </div>
+          </div>
+          <div class="stripe">${icons.spark} الموعد المتفق عليه <b>خط أحمر.</b></div>
+        </div>`),
+    ],
+  },
+
+  request: {
+    label: 'اطلب خدمتك',
+    slides: [
+      (m) => shell(m, `
+        <h1>احكيلنا شو بدك… <span class="hl">وبنرد عليك.</span></h1>
+        <div class="lead">عبّي النموذج أو راسلنا على واتساب — <b>بنرجعلك بالسعر والمدة قبل ما نبدأ.</b></div>
+        <div class="body">
+          <div class="card chan">
+            <div class="row">
+              <span class="ic pink">${icons.spark}</span>
+              <div class="grow">
+                <div class="t">نموذج «اطلب خدمتك» على الموقع</div>
+                <div class="d">بتفتحلك رسالة واتساب جاهزة بكل معلوماتك — راجعها واضغط «إرسال».</div>
+                <span class="linkchip latin">hallha.abrdns.com/#request</span>
+              </div>
+            </div>
+          </div>
+          <div class="card chan">
+            <div class="row">
+              <span class="ic blue">${icons.chat}</span>
+              <div class="grow">
+                <div class="t">واتساب مباشرة</div>
+                <div class="tel wanum">+970 592 533 678</div>
+              </div>
+              <span class="badge-line">الأسرع</span>
+            </div>
+          </div>
+          <div class="card chan">
+            <div class="row">
+              <span class="ic">${icons.send}</span>
+              <div class="grow">
+                <div class="t">رسالة على الخاص</div>
+                <div class="d">من صفحتنا على إنستغرام أو فيسبوك — ابعت صورة الواجب والمادة والموعد.</div>
+              </div>
+            </div>
+          </div>
+          <div class="card ink note">
+            <span class="ic blue">${icons.shield}</span>
+            <div class="grow"><div class="t" style="font-size:26px">ما في تسجيل ولا حساب</div><div class="d">الطلب بينبعت من واتسابك مباشرة — ولكل التخصصات الجامعية، مش بس الهندسة أو البرمجة.</div></div>
+          </div>
+        </div>`),
+      (m) => shell(m, `
+        <h1>شو تحط بالرسالة؟ <span class="hl">أربع أشياء.</span></h1>
+        <div class="lead">بس تبعت هدول — <b>بنرجعلك بالسعر النهائي والمدة قبل ما نبدأ.</b></div>
+        <div class="body">
+          <div class="grid2">
+            ${need(icons.file, 'pink', 'صورة الواجب أو الملف', 'أو وصف واضح للمشروع')}
+            ${need(icons.book, 'blue', 'المادة / اسم المساق', 'عشان نفهم المطلوب بسرعة')}
+            ${need(icons.user, '', 'التخصص الجامعي', 'حتى لو مش هندسة أو برمجة')}
+            ${need(icons.clock, 'pink', 'موعد التسليم', 'اليوم والوقت اللي يناسبك')}
+          </div>
+          <div class="card after">
+            <div class="pt">${icons.steps} وبعدها؟</div>
+            <div class="alist">
+              <div class="arow"><span class="n">1</span> بنراجع الطلب وتفاصيله</div>
+              <div class="arow"><span class="n">2</span> منخبرك بالسعر النهائي ومدة التسليم</div>
+              <div class="arow"><span class="n">3</span> بنبدأ الحل بعد موافقتك</div>
+            </div>
+          </div>
+          <div class="stripe" style="font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:25px">${icons.chat} النموذج بيفتح واتساب برسالة جاهزة — راجعها واضغط <b>«إرسال»</b></div>
+        </div>`),
+    ],
+  },
+
+  faq: {
+    label: 'أسئلة شائعة',
+    slides: [
+      (m) => shell(m, `
+        <h1>عندك سؤال؟ <span class="hl">الجواب هون.</span></h1>
+        <div class="lead">أكتر الأسئلة اللي بتوصلنا — <b>وإذا ما لقيت جوابك، اسألنا!</b></div>
+        <div class="body tight">
+          ${qa('كيف أطلب واجب أو مشروع؟', 'ابعت عالواتساب أو عبّي نموذج «اطلب خدمتك» بالموقع: صورة الواجب، المادة، التخصص والموعد — وبنرجعلك بالسعر والمدة قبل ما نبدأ.')}
+          ${qa('كم بيستغرق حل الواجب؟', 'الكويزات القصيرة غالباً بنفس اليوم، الواجبات العادية خلال يوم أو يومين، والمشاريع والتقارير حسب حجمها — ودايماً بنتفق على موعد واضح.')}
+          ${qa('هل الخدمة لكل التخصصات ولا للهندسة بس؟', 'لكل التخصصات الجامعية بدون استثناء! هندسة، طب، تمريض، صيدلة، قانون، إدارة أعمال، تربية، آداب، إعلام، تصميم، IT وبرمجة — وأي تخصص ثاني.')}
+          ${qa('هل في واجبات بخط اليد؟', 'أكيد — بخط واضح ومرتب على ورقة دفتر، بتستلمه PDF أو صور جاهزة للطباعة والتسليم. شوف نموذج «البحث الثنائي» بأعمالنا.')}
+        </div>`),
+      (m) => shell(m, `
+        <h1>أسعار، تعديلات… <span class="hl">وباقات!</span></h1>
+        <div class="lead">وباقي الأسئلة اللي بتوصلنا كتير — <b>بجواب مختصر ومباشر.</b></div>
+        <div class="body tight">
+          ${qa('كيف يتم تحديد السعر؟', 'الأسعار من 5 لـ 50 شيكل حسب نوع الواجب وحجمه والوقت المطلوب — ونفس الأسعار لكل التخصصات. بنخبرك بالسعر النهائي قبل البدء بدون مفاجآت.')}
+          ${qa('هل في تعديلات بعد التسليم؟', 'نعم — التعديلات البسيطة وملاحظات الدكتور ضمن الاتفاق بدون تكلفة إضافية. وإذا كان التعديل تغييراً جوهرياً بالمتطلبات، بنتفق على السعر الإضافي قبل التنفيذ.')}
+          ${qa('هل في باقات اشتراك للطلبة؟', 'نعم! 3 باقات حسب المدة لكل التخصصات: الشهر 150 ₪ (حتى 20 كويز أو مشروع)، الشهرين 180 ₪ (حتى 30)، والفصل الدراسي 230 ₪ (حتى 40) — دفعة وحدة أو دفعات شهرية.')}
+          <div class="card pink tip">
+            <div class="row">
+              <span class="ic">${icons.chat}</span>
+              <div class="grow"><div class="t">ما لقيت جوابك؟</div><div class="d">راسلنا عالواتساب وبنرد عليك بأسرع وقت.</div></div>
+            </div>
+          </div>
+        </div>`),
+    ],
+  },
+};
+
+const params = new URLSearchParams(location.search);
+const key = STORIES[params.get('h')] ? params.get('h') : 'services';
+const st = STORIES[key];
+const total = st.slides.length;
+let idx = parseInt(params.get('i') || '1', 10);
+if (!(idx >= 1 && idx <= total)) idx = 1;
+window.__storyCount = total;
+document.getElementById('root').innerHTML = st.slides[idx - 1]({ label: st.label, idx, total });
+const imgs = [...document.images];
+Promise.all([document.fonts.ready, ...imgs.map((im) => im.complete ? Promise.resolve() : new Promise((res) => { im.onload = im.onerror = res; }))])
+  .then(() => { document.documentElement.dataset.ready = '1'; });
+</script>
+</body>
+</html>

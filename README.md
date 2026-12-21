@@ -62,7 +62,8 @@ hallha/
 ├─ brand/
 │  ├─ character/                  ← صور الشخصية (hero, poses, expressions, angles, turnaround) + README
 │  ├─ source/brand.html           ← مصدر تصاميم الهوية (بروفايل، غلاف، بوست، هايلايت)
-│  ├─ exports/                    ← المخرجات الجاهزة PNG
+│  ├─ source/stories.html         ← مصدر صور الستوري للهايلايتات (14 سلايد: ?h=<key>&i=<n>)
+│  ├─ exports/                    ← المخرجات الجاهزة PNG (منها highlight-<key>-story-<n>-1080x1920.png)
 │  └─ launch-kit.md               ← بايو + بوستات + هايلايت + قوالب ردود
 ├─ samples-src/                   ← مصادر تصاميم/أغلفة النماذج
 ├─ tools/                         ← سكربتات التطوير والفحص (مش جزء من الموقع)
@@ -188,10 +189,11 @@ git push -f origin gh-pages
 
 **إعادة توليد تصاميم الهوية:**
 ```bash
-cd tools && node render-brand.js      # يحدّث brand/exports/*.png من brand/source/brand.html
+cd tools && node render-brand.js      # يحدّث brand/exports/*.png من brand/source/brand.html + stories.html (الأغلفة + 14 صورة ستوري للهايلايتات)
 # وبعدها انسخ الغلاف للموقع:
 cp ../brand/exports/cover-1640x856.png ../site/assets/img/og-cover.png
 ```
+صور الستوري للهايلايتات (1080×1920) موجودة بـ `brand/exports/` باسم `highlight-<key>-story-<n>-1080x1920.png` — التفاصيل والترتيب في `brand/launch-kit.md` (قسم 4 و5).
 
 ---
 

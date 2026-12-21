@@ -5,3 +5,5 @@ tools/*.log
 
 # deployment archive (rebuilt from site/)
 hallha-site.zip
+# story slides bundle for Instagram upload (rebuilt from brand/exports/)
+hallha-highlights-stories.zip
