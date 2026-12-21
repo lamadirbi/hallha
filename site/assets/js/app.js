@@ -183,6 +183,24 @@
       if (fSource.value) lines.push(`• عرفت عنكم من: ${fSource.value}`);
       lines.push('', `• تفاصيل الخدمة: ${fDetails.value.trim()}`);
 
+      // Mirror the request to the dashboard API when hosted with PHP; harmless when unavailable.
+      try {
+        fetch('/api/public-request.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            name: fName.value.trim(),
+            major: fMajor.value.trim(),
+            service: fType.value,
+            subject: fSubject.value.trim(),
+            due: fDue.value,
+            source: fSource.value,
+            details: fDetails.value.trim()
+          })
+        }).catch(() => {});
+      } catch (err) { /* noop */ }
+
       const url = `${waBase}?text=${encodeURIComponent(lines.join('\n'))}`;
       const win = window.open(url, '_blank');
       if (win) {

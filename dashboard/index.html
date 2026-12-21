@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحكم حلّها</title>
+<link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root {
+    --ink: #232A54;
+    --ink-2: #2D3667;
+    --ink-3: #48548F;
+    --paper: #FDF4F8;
+    --paper-2: #F7E8F1;
+    --card: #FFFFFF;
+    --pink: #F8A9CB;
+    --pink-soft: #FBE0EC;
+    --blue: #86A9F4;
+    --blue-dark: #3E5FC4;
+    --indigo: #4E74D8;
+    --rose-dark: #C63F75;
+    --green: #2E9E6B;
+    --red: #D4494F;
+    --muted: #5C6288;
+    --muted-2: #858AAF;
+    --line: rgba(35, 42, 84, .1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  input, select, textarea { font-family: inherit; font-size: 14.5px; color: var(--ink); }
+  a { color: inherit; }
+  .num { font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif; direction: ltr; unicode-bidi: isolate; }
+  [hidden] { display: none !important; }
+
+  /* ---------- login ---------- */
+  .login {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+      radial-gradient(700px 420px at 85% 8%, var(--pink-soft), transparent 65%),
+      radial-gradient(620px 420px at 8% 95%, #E5ECFD, transparent 65%),
+      var(--paper);
+  }
+  .login-card {
+    width: min(100%, 400px);
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 26px;
+    padding: 34px 30px 30px;
+    text-align: center;
+    box-shadow: 0 26px 60px rgba(35, 42, 84, .12);
+  }
+  .login-card img { width: 64px; height: 64px; border-radius: 18px; box-shadow: 0 10px 22px rgba(35, 42, 84, .16); }
+  .login-card h1 { font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 24px; margin-top: 14px; letter-spacing: -.02em; }
+  .login-card > p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .login-card label { display: block; text-align: right; margin-top: 22px; font-weight: 700; font-size: 13.5px; }
+  .login-card input {
+    width: 100%;
+    margin-top: 7px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    outline: none;
+  }
+  .login-card input:focus { border-color: var(--blue-dark); background: #fff; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--ink);
+    color: #fff;
+    transition: transform .15s ease, background .15s ease, border-color .15s;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-pink { background: var(--pink); color: var(--ink); border-color: var(--ink); }
+  .btn-pink:hover { background: #FBC2DA; }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-danger { background: #fff; color: var(--red); border-color: rgba(212, 73, 79, .35); }
+  .btn-block { width: 100%; margin-top: 18px; padding: 12px 20px; }
+  .login-err { margin-top: 14px; color: var(--red); font-weight: 600; font-size: 13.5px; }
+  .login-hint { margin-top: 16px; color: var(--muted-2); font-size: 12.5px; }
+
+  /* ---------- shell ---------- */
+  .shell { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; }
+  .side {
+    background: var(--ink);
+    color: #fff;
+    padding: 22px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .side-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 0 6px; }
+  .side-brand img { width: 42px; height: 42px; border-radius: 12px; }
+  .side-brand b { font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 20px; display: block; line-height: 1.2; }
+  .side-brand b span { color: var(--pink); }
+  .side-brand small { color: #B9C1DF; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; }
+  .side-nav { display: flex; flex-direction: column; gap: 5px; }
+  .side-nav button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: right;
+    background: transparent;
+    border: 0;
+    color: #C9D0EA;
+    font-weight: 700;
+    font-size: 14.5px;
+    padding: 11px 12px;
+    border-radius: 13px;
+    transition: background .15s, color .15s;
+  }
+  .side-nav button svg { width: 18px; height: 18px; flex: none; }
+  .side-nav button:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+  .side-nav button.active { background: var(--pink); color: var(--ink); }
+  .side-nav .count {
+    margin-inline-start: auto;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11.5px;
+    background: rgba(255, 255, 255, .14);
+    padding: 1px 8px;
+    border-radius: 999px;
+  }
+  .side-nav button.active .count { background: rgba(35, 42, 84, .14); }
+  .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 7px; }
+  .side-btn {
+    background: rgba(255, 255, 255, .07);
+    border: 0;
+    color: #DCE1F5;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    text-align: right;
+  }
+  .side-btn:hover { background: rgba(255, 255, 255, .13); }
+  .side-btn.danger { color: #FFB4B8; }
+  .side-link { display: block; padding: 7px 12px; color: var(--pink); font-size: 12.5px; font-weight: 700; text-decoration: none; }
+  .side-link:hover { text-decoration: underline; }
+
+  .main { padding: 28px 30px 50px; min-width: 0; }
+  .page-head { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .page-head h1 { font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.02em; }
+  .page-head p { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  .page-actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* ---------- stat cards ---------- */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .stat {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 16px 16px 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat::before { content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 5px; background: var(--blue); }
+  .stat.pink::before { background: var(--pink); }
+  .stat.ink::before { background: var(--ink); }
+  .stat.green::before { background: var(--green); }
+  .stat .lbl { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .stat .val { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; margin-top: 4px; direction: ltr; text-align: right; }
+  .stat .sub { font-size: 12px; color: var(--muted-2); font-weight: 600; margin-top: 3px; }
+
+  .panels { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
+  .panel {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 18px 18px 14px;
+    margin-bottom: 16px;
+    min-width: 0;
+  }
+  .panel h2 { font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 17px; margin-bottom: 10px; }
+  .panel .hint { color: var(--muted); font-size: 13px; line-height: 1.75; }
+  .panel .hint b { color: var(--ink); }
+  .quick-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  /* ---------- toolbar ---------- */
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 14px; }
+  .search {
+    flex: 1 1 210px;
+    max-width: 320px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    outline: none;
+  }
+  .search:focus { border-color: var(--blue-dark); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 7px 13px;
+    border-radius: 999px;
+  }
+  .chip:hover { border-color: var(--ink); color: var(--ink); }
+  .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .toolbar .spacer { flex: 1; }
+
+  /* ---------- tables ---------- */
+  .table-wrap { background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; }
+  th {
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 12px 12px;
+    border-bottom: 1.5px solid var(--line);
+    white-space: nowrap;
+    background: #FBF6F9;
+  }
+  td { padding: 11px 12px; border-bottom: 1px solid rgba(35, 42, 84, .06); vertical-align: middle; font-size: 13.5px; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: #FEFAFD; }
+  td.id { font-family: 'Space Grotesk', sans-serif; color: var(--muted-2); font-size: 12.5px; direction: ltr; text-align: right; }
+  td .name { font-weight: 700; }
+  td .sub-line { display: block; font-size: 12px; color: var(--muted-2); font-weight: 500; }
+  td.muted { color: var(--muted); }
+  td.details-cell { max-width: 260px; }
+  .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; color: var(--muted); }
+  .empty { padding: 34px 16px; text-align: center; color: var(--muted); font-weight: 600; }
+
+  .st { border-radius: 999px; padding: 6px 10px; font-weight: 700; font-size: 12.5px; border: 1.5px solid transparent; outline: none; cursor: pointer; }
+  .st-new { background: var(--pink-soft); color: var(--rose-dark); border-color: rgba(198, 63, 117, .25); }
+  .st-progress { background: #E4ECFD; color: var(--blue-dark); border-color: rgba(62, 95, 196, .25); }
+  .st-done { background: #DFF3E8; color: #1F7A51; border-color: rgba(46, 158, 107, .3); }
+  .st-cancelled { background: #EEF0F7; color: var(--muted); border-color: var(--line); }
+  .st-active { background: #DFF3E8; color: #1F7A51; border-color: rgba(46, 158, 107, .3); }
+  .st-expired { background: #EEF0F7; color: var(--muted); border-color: var(--line); }
+  .row-actions { display: flex; gap: 6px; white-space: nowrap; }
+  .icon-btn {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .icon-btn:hover { border-color: var(--ink); }
+  .icon-btn.del { color: var(--red); }
+  .icon-btn.del:hover { border-color: var(--red); }
+  .wa-link { color: var(--green); font-weight: 700; text-decoration: none; direction: ltr; display: inline-block; }
+  .wa-link:hover { text-decoration: underline; }
+
+  /* ---------- modal ---------- */
+  .modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 18px; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(35, 42, 84, .5); backdrop-filter: blur(3px); }
+  .modal-card {
+    position: relative;
+    width: min(100%, 640px);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--card);
+    border-radius: 24px;
+    padding: 22px 22px 20px;
+    box-shadow: 0 30px 70px rgba(35, 42, 84, .3);
+  }
+  .modal-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .modal-head h3 { font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 19px; }
+  .modal-close { margin-inline-start: auto; border: 0; background: var(--paper-2); width: 34px; height: 34px; border-radius: 50%; font-size: 17px; font-weight: 700; color: var(--ink); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue-dark); background: #fff; }
+  .field textarea { resize: vertical; min-height: 72px; }
+  .field input[dir="ltr"] { text-align: right; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 18px; }
+  .modal-err { margin-top: 12px; color: var(--red); font-weight: 700; font-size: 13px; }
+
+  /* ---------- toast ---------- */
+  #toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 90; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+  .toast {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 14px 30px rgba(35, 42, 84, .3);
+    animation: toast-in .2s ease;
+  }
+  .toast.err { background: var(--red); }
+  @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .loading-wrap { padding: 60px 0; text-align: center; color: var(--muted); font-weight: 600; }
+
+  @media (max-width: 980px) {
+    .panels { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; }
+    .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 12px 14px; gap: 10px; }
+    .side-brand { padding: 0; }
+    .side-brand img { width: 36px; height: 36px; }
+    .side-nav { flex-direction: row; flex-wrap: wrap; order: 3; width: 100%; }
+    .side-nav button { width: auto; padding: 8px 12px; }
+    .side-foot { margin: 0 0 0 auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .side-btn { padding: 7px 10px; }
+    .side-link { display: none; }
+    .main { padding: 18px 14px 40px; }
+  }
+  @media (max-width: 560px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .page-actions { margin-inline-start: 0; width: 100%; }
+    .stat .val { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div id="app"><div class="loading-wrap">جاري التحميل…</div></div>
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="modal-close" type="button" data-modal-close aria-label="إغلاق">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const ORDER_STATUS = { new: 'جديد', progress: 'قيد التنفيذ', done: 'مكتمل', cancelled: 'ملغي' };
+  const SUB_STATUS = { active: 'نشط', expired: 'منتهي' };
+  const SERVICES = ['حل واجب', 'كويز / اختبار', 'واجب بخط اليد', 'مشروع برمجي', 'تقرير وتوثيق', 'تعديلات ومتابعة', 'أخرى'];
+  const PACKAGES = [
+    { name: 'باقة الكويزات', price: 49 },
+    { name: 'باقة الطالب', price: 119 },
+    { name: 'باقة الترم الشاملة', price: 229 },
+    { name: 'تفصيل خاص', price: 0 }
+  ];
+
+  const state = {
+    authed: false,
+    ready: false,
+    view: 'overview',
+    orders: [],
+    subs: [],
+    stats: null,
+    orderQ: '',
+    orderStatus: '',
+    subQ: '',
+    subStatus: '',
+    busy: false
+  };
+
+  /* ---------- API ---------- */
+  async function api(path, payload) {
+    const opts = { credentials: 'same-origin', headers: {} };
+    if (payload !== undefined) {
+      opts.method = 'POST';
+      opts.headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(payload);
+    }
+    let res;
+    try {
+      res = await fetch('/api/' + path, opts);
+    } catch (err) {
+      throw new Error('تعذّر الاتصال بالسيرفر.');
+    }
+    let data = null;
+    try { data = await res.json(); } catch (err) { data = null; }
+    if (res.status === 401 && state.authed) {
+      state.authed = false;
+      render();
+      throw new Error('انتهت الجلسة — سجّل دخول من جديد.');
+    }
+    if (!res.ok || !data || !data.ok) {
+      throw new Error((data && data.error) || 'صار خطأ غير متوقع.');
+    }
+    return data;
+  }
+
+  /* ---------- helpers ---------- */
+  function toast(msg, isErr) {
+    const el = document.createElement('div');
+    el.className = 'toast' + (isErr ? ' err' : '');
+    el.textContent = msg;
+    $('#toast').appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+
+  function fmtMoney(n) {
+    const v = Number(n) || 0;
+    return '₪ ' + v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
+
+  function fmtDate(s) {
+    if (!s) return '—';
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    if (!m) return s;
+    return `${m[3]}/${m[2]}/${m[1]}`;
+  }
+
+  function fmtDateTime(s) {
+    if (!s) return '—';
+    const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s);
+    if (!m) return s;
+    return `${m[3]}/${m[2]} ${m[4]}:${m[5]}`;
+  }
+
+  function waHref(phone) {
+    let digits = String(phone || '').replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('0')) digits = '970' + digits.slice(1);
+    return 'https://wa.me/' + digits;
+  }
+
+  const ICONS = {
+    overview: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>',
+    orders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h8L19 8v13.2H6z"/><path d="M14 2.8V8h5M9.2 12.5h6M9.2 16h4.5"/></svg>',
+    subs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.2L4 8.5"/><path d="M4 4v4.5h4.5M4 13a8 8 0 0 0 14.6 4.2L20 15.5"/><path d="M20 20v-4.5h-4.5"/></svg>'
+  };
+
+  /* ---------- data loading ---------- */
+  async function loadAll() {
+    const [o, s, st] = await Promise.all([
+      api('orders.php'),
+      api('subscriptions.php'),
+      api('stats.php')
+    ]);
+    state.orders = o.orders || [];
+    state.subs = s.subscriptions || [];
+    state.stats = st.stats || null;
+  }
+
+  async function refresh() {
+    try {
+      await loadAll();
+      render();
+    } catch (err) {
+      toast(err.message, true);
+    }
+  }
+
+  /* ---------- views ---------- */
+  function render() {
+    const app = $('#app');
+    if (!state.ready) return;
+    if (!state.authed) {
+      document.title = 'دخول — لوحة تحكم حلّها';
+      app.innerHTML = loginHTML();
+      bindLogin();
+      return;
+    }
+    document.title = 'لوحة تحكم حلّها';
+    app.innerHTML = shellHTML();
+    renderView();
+  }
+
+  function loginHTML() {
+    return `
+      <div class="login">
+        <form class="login-card" id="loginForm" novalidate>
+          <img src="../assets/img/logo-mark.svg" alt="حلّها">
+          <h1>لوحة تحكم حلّها</h1>
+          <p>إدارة الطلبات والاشتراكات — خاصة بصاحب الحساب.</p>
+          <label for="loginPw">كلمة المرور
+            <input type="password" id="loginPw" autocomplete="current-password" required>
+          </label>
+          <button class="btn btn-pink btn-block" type="submit">دخول</button>
+          <p class="login-err" id="loginErr" hidden></p>
+        </form>
+      </div>`;
+  }
+
+  function bindLogin() {
+    const form = $('#loginForm');
+    const pw = $('#loginPw');
+    const err = $('#loginErr');
+    pw.focus();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      if (!pw.value) { err.textContent = 'اكتب كلمة المرور.'; err.hidden = false; return; }
+      const btn = form.querySelector('button');
+      btn.disabled = true;
+      btn.textContent = 'جاري الدخول…';
+      try {
+        await api('auth.php', { action: 'login', password: pw.value });
+        state.authed = true;
+        await loadAll();
+        render();
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.hidden = false;
+        btn.disabled = false;
+        btn.textContent = 'دخول';
+        pw.select();
+      }
+    });
+  }
+
+  function shellHTML() {
+    const newCount = state.stats ? state.stats.orders.new : 0;
+    const activeSubs = state.stats ? state.stats.subscriptions.active : 0;
+    return `
+      <div class="shell">
+        <aside class="side">
+          <a class="side-brand" href="/" target="_blank" rel="noopener">
+            <img src="../assets/img/logo-mark.svg" alt="">
+            <div><b>حلّ<span>ها</span></b><small>لوحة التحكم</small></div>
+          </a>
+          <nav class="side-nav" aria-label="أقسام اللوحة">
+            <button type="button" data-view="overview" class="${state.view === 'overview' ? 'active' : ''}">${ICONS.overview} نظرة عامة</button>
+            <button type="button" data-view="orders" class="${state.view === 'orders' ? 'active' : ''}">${ICONS.orders} الطلبات ${newCount ? `<span class="count">${newCount} جديد</span>` : ''}</button>
+            <button type="button" data-view="subs" class="${state.view === 'subs' ? 'active' : ''}">${ICONS.subs} الاشتراكات ${activeSubs ? `<span class="count">${activeSubs} نشط</span>` : ''}</button>
+          </nav>
+          <div class="side-foot">
+            <button class="side-btn" type="button" data-act="pw">تغيير كلمة المرور</button>
+            <button class="side-btn danger" type="button" data-act="logout">تسجيل خروج</button>
+            <a class="side-link" href="/" target="_blank" rel="noopener">← الموقع الرئيسي</a>
+          </div>
+        </aside>
+        <main class="main" id="view"></main>
+      </div>`;
+  }
+
+  function renderView() {
+    const v = $('#view');
+    if (!v) return;
+    if (state.view === 'orders') { v.innerHTML = ordersHTML(); bindOrders(); }
+    else if (state.view === 'subs') { v.innerHTML = subsHTML(); bindSubs(); }
+    else { v.innerHTML = overviewHTML(); bindOverview(); }
+  }
+
+  /* ---------- overview ---------- */
+  function overviewHTML() {
+    const s = state.stats || { orders: {}, subscriptions: {}, recentOrders: [] };
+    const o = s.orders || {};
+    const sub = s.subscriptions || {};
+    const recent = s.recentOrders || [];
+    return `
+      <div class="page-head">
+        <div>
+          <h1>نظرة عامة</h1>
+          <p>ملخص سريع لشغل «حلّها» — الطلبات والاشتراكات.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-ghost" type="button" data-act="refresh">تحديث</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat pink"><div class="lbl">طلبات جديدة</div><div class="val">${o.new || 0}</div><div class="sub">بدها متابعة</div></div>
+        <div class="stat"><div class="lbl">قيد التنفيذ</div><div class="val">${o.progress || 0}</div><div class="sub">شغّالين عليها</div></div>
+        <div class="stat green"><div class="lbl">طلبات مكتملة</div><div class="val">${o.done || 0}</div><div class="sub">إيرادها: ${fmtMoney(o.revenueDone)}</div></div>
+        <div class="stat ink"><div class="lbl">إجمالي الطلبات</div><div class="val">${o.total || 0}</div><div class="sub">هذا الشهر: ${o.thisMonth || 0}</div></div>
+        <div class="stat"><div class="lbl">اشتراكات نشطة</div><div class="val">${sub.active || 0}</div><div class="sub">تجديد خلال 7 أيام: ${sub.renewingSoon || 0}</div></div>
+        <div class="stat pink"><div class="lbl">إيراد شهري متوقع</div><div class="val">${fmtMoney(sub.monthlyRevenue)}</div><div class="sub">من الاشتراكات النشطة</div></div>
+      </div>
+
+      <div class="panels">
+        <div class="panel">
+          <h2>آخر الطلبات</h2>
+          ${recent.length ? `
+            <div class="table-wrap" style="border:0;border-radius:0">
+              <table style="min-width:520px">
+                <thead><tr><th>#</th><th>التاريخ</th><th>الاسم</th><th>الخدمة</th><th>السعر</th><th>الحالة</th></tr></thead>
+                <tbody>
+                  ${recent.map((r) => `
+                    <tr>
+                      <td class="id">${r.id}</td>
+                      <td class="muted">${esc(fmtDateTime(r.created_at))}</td>
+                      <td><span class="name">${esc(r.name)}</span></td>
+                      <td class="muted">${esc(r.service || '—')}</td>
+                      <td class="num">${r.price > 0 ? esc(fmtMoney(r.price)) : '—'}</td>
+                      <td><span class="st st-${esc(r.status)}">${esc(ORDER_STATUS[r.status] || r.status)}</span></td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>` : '<div class="empty">ما في طلبات بعد — أول ما توصل طلبية من الموقع أو تضيف وحدة، بتظهر هون.</div>'}
+        </div>
+
+        <div>
+          <div class="panel">
+            <h2>إجراءات سريعة</h2>
+            <div class="quick-actions">
+              <button class="btn btn-pink" type="button" data-act="new-order">+ طلب جديد</button>
+              <button class="btn btn-ghost" type="button" data-act="new-sub">+ اشتراك جديد</button>
+              <button class="btn btn-ghost" type="button" data-view="orders">كل الطلبات</button>
+              <button class="btn btn-ghost" type="button" data-view="subs">كل الاشتراكات</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>كيف بتشتغل اللوحة؟</h2>
+            <p class="hint">
+              <b>الطلبات:</b> أي طالب يعبّي نموذج «اطلب خدمتك» بالموقع بتوصل طلبيته هون تلقائياً (وبيفتح واتساب كمان). كمان فيك تضيف طلبات جاية من الواتساب يدوياً وتغيّر حالة كل طلب.<br><br>
+              <b>الاشتراكات:</b> سجّل الطلاب المشتركين بباقات الاشتراك الشهرية (الكويزات 49 ₪ · باقة الطالب 119 ₪ · الترم الشاملة 229 ₪) مع تاريخ التجديد، وتابع مين لازم يتجدد قريب.
+            </p>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function bindOverview() {
+    const v = $('#view');
+    v.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { state.view = b.dataset.view; render(); }));
+    const rf = v.querySelector('[data-act="refresh"]');
+    if (rf) rf.addEventListener('click', refresh);
+    const no = v.querySelector('[data-act="new-order"]');
+    if (no) no.addEventListener('click', () => openOrderModal(null));
+    const ns = v.querySelector('[data-act="new-sub"]');
+    if (ns) ns.addEventListener('click', () => openSubModal(null));
+  }
+
+  /* ---------- orders ---------- */
+  function filteredOrders() {
+    const q = state.orderQ.trim().toLowerCase();
+    return state.orders.filter((o) => {
+      if (state.orderStatus && o.status !== state.orderStatus) return false;
+      if (!q) return true;
+      return [o.name, o.phone, o.major, o.service, o.subject, o.details, o.notes, o.source]
+        .some((f) => String(f || '').toLowerCase().includes(q));
+    });
+  }
+
+  function ordersHTML() {
+    return `
+      <div class="page-head">
+        <div>
+          <h1>الطلبات</h1>
+          <p>طلبات «اطلب خدمتك» الجاية من الموقع + الطلبات اللي بتضيفها يدوياً.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-ghost" href="/api/orders.php?action=export">تصدير CSV</a>
+          <button class="btn btn-pink" type="button" data-act="new-order">+ طلب جديد</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input class="search" id="oQ" type="search" placeholder="ابحث بالاسم، الهاتف، المادة، الخدمة…" value="${esc(state.orderQ)}">
+        <div class="chips" id="oChips">
+          ${chipBtn('orders', '', 'الكل')}
+          ${Object.entries(ORDER_STATUS).map(([k, l]) => chipBtn('orders', k, l)).join('')}
+        </div>
+        <div class="spacer"></div>
+        <span class="muted" id="oCount" style="font-size:12.5px;color:var(--muted);font-weight:700"></span>
+      </div>
+      <div id="oTable"></div>`;
+  }
+
+  function chipBtn(kind, val, label) {
+    const active = kind === 'orders' ? state.orderStatus === val : state.subStatus === val;
+    if (kind === 'orders') return `<button type="button" class="chip ${active ? 'active' : ''}" data-ostatus="${esc(val)}">${esc(label)}</button>`;
+    return `<button type="button" class="chip ${active ? 'active' : ''}" data-sstatus="${esc(val)}">${esc(label)}</button>`;
+  }
+
+  function ordersTableHTML() {
+    const rows = filteredOrders();
+    if (!rows.length) {
+      return `<div class="table-wrap"><div class="empty">${state.orders.length ? 'ما في نتائج مطابقة للفلتر.' : 'ما في طلبات بعد — أول طلب من الموقع أو «+ طلب جديد» بيظهر هون.'}</div></div>`;
+    }
+    return `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>التاريخ</th><th>الطالب</th><th>الخدمة</th><th>المادة / التفاصيل</th><th>التسليم</th><th>السعر</th><th>الحالة</th><th>إجراءات</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map((o) => {
+              const wa = waHref(o.phone);
+              return `
+              <tr data-id="${o.id}">
+                <td class="id">${o.id}</td>
+                <td class="muted">${esc(fmtDateTime(o.created_at))}</td>
+                <td>
+                  <span class="name">${esc(o.name)}</span>
+                  <span class="sub-line">${esc(o.major || '—')}${o.phone ? ' · ' + (wa ? `<a class="wa-link" href="${wa}" target="_blank" rel="noopener">${esc(o.phone)}</a>` : esc(o.phone)) : ''}</span>
+                </td>
+                <td class="muted">${esc(o.service || '—')}${o.source ? `<span class="sub-line">${esc(o.source)}</span>` : ''}</td>
+                <td class="details-cell">
+                  ${o.subject ? `<span class="name" style="font-size:13px">${esc(o.subject)}</span>` : ''}
+                  ${o.details ? `<span class="clamp" title="${esc(o.details)}">${esc(o.details)}</span>` : ''}
+                  ${o.notes ? `<span class="sub-line">📝 ${esc(o.notes)}</span>` : ''}
+                </td>
+                <td class="muted">${esc(fmtDate(o.due))}</td>
+                <td class="num">${o.price > 0 ? esc(fmtMoney(o.price)) : '—'}</td>
+                <td>
+                  <select class="st st-${esc(o.status)}" data-status-select="${o.id}" aria-label="حالة الطلب">
+                    ${Object.entries(ORDER_STATUS).map(([k, l]) => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${l}</option>`).join('')}
+                  </select>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" class="icon-btn" data-edit-order="${o.id}">تعديل</button>
+                    <button type="button" class="icon-btn del" data-del-order="${o.id}">حذف</button>
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function paintOrders() {
+    const wrap = $('#oTable');
+    if (!wrap) return;
+    wrap.innerHTML = ordersTableHTML();
+    const cnt = $('#oCount');
+    if (cnt) cnt.textContent = `${filteredOrders().length} من ${state.orders.length}`;
+  }
+
+  function bindOrders() {
+    const v = $('#view');
+    paintOrders();
+
+    v.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { state.view = b.dataset.view; render(); }));
+    v.querySelector('[data-act="new-order"]').addEventListener('click', () => openOrderModal(null));
+
+    const q = $('#oQ');
+    q.addEventListener('input', () => { state.orderQ = q.value; paintOrders(); });
+
+    v.querySelectorAll('[data-ostatus]').forEach((b) => b.addEventListener('click', () => {
+      state.orderStatus = b.dataset.ostatus;
+      v.querySelectorAll('[data-ostatus]').forEach((x) => x.classList.toggle('active', x.dataset.ostatus === state.orderStatus));
+      paintOrders();
+    }));
+
+    bindOrderTableEvents();
+  }
+
+  function bindOrderTableEvents() {
+    const wrap = $('#oTable');
+    wrap.addEventListener('change', async (e) => {
+      const sel = e.target.closest('[data-status-select]');
+      if (!sel) return;
+      const id = Number(sel.dataset.statusSelect);
+      try {
+        await api('orders.php', { action: 'status', id, status: sel.value });
+        const o = state.orders.find((x) => x.id === id);
+        if (o) o.status = sel.value;
+        sel.className = 'st st-' + sel.value;
+        toast('تحدّثت حالة الطلب ✓');
+        const st = await api('stats.php');
+        state.stats = st.stats;
+        const shellCounts = $('#view');
+        render(); // refresh sidebar counters + list
+      } catch (err) {
+        toast(err.message, true);
+        await refresh();
+      }
+    });
+    wrap.addEventListener('click', async (e) => {
+      const editBtn = e.target.closest('[data-edit-order]');
+      if (editBtn) {
+        const o = state.orders.find((x) => x.id === Number(editBtn.dataset.editOrder));
+        if (o) openOrderModal(o);
+        return;
+      }
+      const delBtn = e.target.closest('[data-del-order]');
+      if (delBtn) {
+        const id = Number(delBtn.dataset.delOrder);
+        if (!confirm('متأكد بدك تحذف هاد الطلب؟')) return;
+        try {
+          await api('orders.php', { action: 'delete', id });
+          toast('انحذف الطلب');
+          await refresh();
+        } catch (err) { toast(err.message, true); }
+      }
+    });
+  }
+
+  /* ---------- subscriptions ---------- */
+  function filteredSubs() {
+    const q = state.subQ.trim().toLowerCase();
+    return state.subs.filter((s) => {
+      if (state.subStatus && s.status !== state.subStatus) return false;
+      if (!q) return true;
+      return [s.student, s.phone, s.package, s.notes].some((f) => String(f || '').toLowerCase().includes(q));
+    });
+  }
+
+  function subsHTML() {
+    const act = state.subs.filter((s) => s.status === 'active');
+    const monthly = act.reduce((a, s) => a + (Number(s.price) || 0), 0);
+    return `
+      <div class="page-head">
+        <div>
+          <h1>الاشتراكات</h1>
+          <p>طلاب الباقات الشهرية: الكويزات 49 ₪ · باقة الطالب 119 ₪ · الترم الشاملة 229 ₪ — وتفصيل خاص.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-ghost" href="/api/subscriptions.php?action=export">تصدير CSV</a>
+          <button class="btn btn-pink" type="button" data-act="new-sub">+ اشتراك جديد</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat green"><div class="lbl">اشتراكات نشطة</div><div class="val">${act.length}</div><div class="sub">من أصل ${state.subs.length}</div></div>
+        <div class="stat pink"><div class="lbl">إيراد شهري متوقع</div><div class="val">${fmtMoney(monthly)}</div><div class="sub">مجموع أسعار الاشتراكات النشطة</div></div>
+        <div class="stat"><div class="lbl">تجديد خلال 7 أيام</div><div class="val">${state.stats ? state.stats.subscriptions.renewingSoon : 0}</div><div class="sub">تابعهم عالواتساب</div></div>
+      </div>
+
+      <div class="toolbar">
+        <input class="search" id="sQ" type="search" placeholder="ابحث بالاسم، الهاتف، الباقة…" value="${esc(state.subQ)}">
+        <div class="chips" id="sChips">
+          ${chipBtn('subs', '', 'الكل')}
+          ${Object.entries(SUB_STATUS).map(([k, l]) => chipBtn('subs', k, l)).join('')}
+        </div>
+        <div class="spacer"></div>
+        <span id="sCount" style="font-size:12.5px;color:var(--muted);font-weight:700"></span>
+      </div>
+      <div id="sTable"></div>`;
+  }
+
+  function subsTableHTML() {
+    const rows = filteredSubs();
+    if (!rows.length) {
+      return `<div class="table-wrap"><div class="empty">${state.subs.length ? 'ما في نتائج مطابقة للفلتر.' : 'ما في اشتراكات مسجّلة بعد — اضغط «+ اشتراك جديد» وسجّل أول طالب.'}</div></div>`;
+    }
+    return `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>الطالب</th><th>الباقة</th><th>السعر الشهري</th><th>البداية</th><th>التجديد</th><th>الحالة</th><th>إجراءات</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map((s) => {
+              const wa = waHref(s.phone);
+              return `
+              <tr data-id="${s.id}">
+                <td class="id">${s.id}</td>
+                <td>
+                  <span class="name">${esc(s.student)}</span>
+                  <span class="sub-line">${s.phone ? (wa ? `<a class="wa-link" href="${wa}" target="_blank" rel="noopener">${esc(s.phone)}</a>` : esc(s.phone)) : '—'}${s.notes ? ' · 📝 ' + esc(s.notes) : ''}</span>
+                </td>
+                <td class="muted">${esc(s.package)}</td>
+                <td class="num">${fmtMoney(s.price)}</td>
+                <td class="muted">${esc(fmtDate(s.start_date))}</td>
+                <td class="num">${esc(fmtDate(s.renew_date))}</td>
+                <td>
+                  <select class="st st-${esc(s.status)}" data-sub-status-select="${s.id}" aria-label="حالة الاشتراك">
+                    ${Object.entries(SUB_STATUS).map(([k, l]) => `<option value="${k}" ${s.status === k ? 'selected' : ''}>${l}</option>`).join('')}
+                  </select>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" class="icon-btn" data-edit-sub="${s.id}">تعديل</button>
+                    <button type="button" class="icon-btn del" data-del-sub="${s.id}">حذف</button>
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function paintSubs() {
+    const wrap = $('#sTable');
+    if (!wrap) return;
+    wrap.innerHTML = subsTableHTML();
+    const cnt = $('#sCount');
+    if (cnt) cnt.textContent = `${filteredSubs().length} من ${state.subs.length}`;
+  }
+
+  function bindSubs() {
+    const v = $('#view');
+    paintSubs();
+
+    v.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { state.view = b.dataset.view; render(); }));
+    v.querySelector('[data-act="new-sub"]').addEventListener('click', () => openSubModal(null));
+
+    const q = $('#sQ');
+    q.addEventListener('input', () => { state.subQ = q.value; paintSubs(); });
+
+    v.querySelectorAll('[data-sstatus]').forEach((b) => b.addEventListener('click', () => {
+      state.subStatus = b.dataset.sstatus;
+      v.querySelectorAll('[data-sstatus]').forEach((x) => x.classList.toggle('active', x.dataset.sstatus === state.subStatus));
+      paintSubs();
+    }));
+
+    const wrap = $('#sTable');
+    wrap.addEventListener('change', async (e) => {
+      const sel = e.target.closest('[data-sub-status-select]');
+      if (!sel) return;
+      const id = Number(sel.dataset.subStatusSelect);
+      try {
+        await api('subscriptions.php', { action: 'status', id, status: sel.value });
+        toast('تحدّثت حالة الاشتراك ✓');
+        await refresh();
+      } catch (err) {
+        toast(err.message, true);
+        await refresh();
+      }
+    });
+    wrap.addEventListener('click', async (e) => {
+      const editBtn = e.target.closest('[data-edit-sub]');
+      if (editBtn) {
+        const s = state.subs.find((x) => x.id === Number(editBtn.dataset.editSub));
+        if (s) openSubModal(s);
+        return;
+      }
+      const delBtn = e.target.closest('[data-del-sub]');
+      if (delBtn) {
+        const id = Number(delBtn.dataset.delSub);
+        if (!confirm('متأكد بدك تحذف هاد الاشتراك؟')) return;
+        try {
+          await api('subscriptions.php', { action: 'delete', id });
+          toast('انحذف الاشتراك');
+          await refresh();
+        } catch (err) { toast(err.message, true); }
+      }
+    });
+  }
+
+  /* ---------- modals ---------- */
+  const modal = $('#modal');
+
+  function openModal(title, html) {
+    $('#modalTitle').textContent = title;
+    $('#modalBody').innerHTML = html;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    $('#modalBody').innerHTML = '';
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target.closest('[data-modal-close]')) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  function openOrderModal(order) {
+    const o = order || { name: '', phone: '', major: '', service: SERVICES[0], subject: '', due: '', price: '', status: 'new', source: '', details: '', notes: '' };
+    const svcList = SERVICES.includes(o.service) || !o.service ? SERVICES : [o.service, ...SERVICES];
+    openModal(order ? `تعديل الطلب #${o.id}` : 'طلب جديد', `
+      <form id="orderForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label>الاسم *</label><input name="name" value="${esc(o.name)}" required maxlength="120"></div>
+          <div class="field"><label>رقم الهاتف / واتساب</label><input name="phone" dir="ltr" value="${esc(o.phone)}" maxlength="40" placeholder="05xxxxxxxx"></div>
+          <div class="field"><label>التخصص الجامعي</label><input name="major" value="${esc(o.major)}" maxlength="120"></div>
+          <div class="field"><label>الخدمة</label>
+            <select name="service">${svcList.map((s) => `<option ${o.service === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+          </div>
+          <div class="field"><label>المادة / المساق</label><input name="subject" value="${esc(o.subject)}" maxlength="160"></div>
+          <div class="field"><label>موعد التسليم</label><input name="due" type="date" value="${esc(o.due)}"></div>
+          <div class="field"><label>السعر (₪)</label><input name="price" type="number" min="0" step="0.5" value="${o.price ? esc(o.price) : ''}" placeholder="0"></div>
+          <div class="field"><label>الحالة</label>
+            <select name="status">${Object.entries(ORDER_STATUS).map(([k, l]) => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+          </div>
+          <div class="field full"><label>المصدر (واتساب، انستغرام، الموقع…)</label><input name="source" value="${esc(o.source)}" maxlength="80"></div>
+          <div class="field full"><label>التفاصيل</label><textarea name="details" maxlength="5000">${esc(o.details)}</textarea></div>
+          <div class="field full"><label>ملاحظات داخلية</label><textarea name="notes" maxlength="2000">${esc(o.notes)}</textarea></div>
+        </div>
+        <p class="modal-err" id="modalErr" hidden></p>
+        <div class="modal-actions">
+          <button class="btn btn-pink" type="submit">حفظ</button>
+          <button class="btn btn-ghost" type="button" data-modal-close>إلغاء</button>
+        </div>
+      </form>`);
+    const form = $('#orderForm');
+    form.querySelector('[name="name"]').focus();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $('#modalErr');
+      err.hidden = true;
+      const fd = new FormData(form);
+      const payload = {
+        action: 'save',
+        id: order ? order.id : 0,
+        name: (fd.get('name') || '').trim(),
+        phone: (fd.get('phone') || '').trim(),
+        major: (fd.get('major') || '').trim(),
+        service: fd.get('service') || '',
+        subject: (fd.get('subject') || '').trim(),
+        due: fd.get('due') || '',
+        price: fd.get('price') || 0,
+        status: fd.get('status') || 'new',
+        source: (fd.get('source') || '').trim(),
+        details: (fd.get('details') || '').trim(),
+        notes: (fd.get('notes') || '').trim()
+      };
+      if (!payload.name) { err.textContent = 'الاسم مطلوب.'; err.hidden = false; return; }
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      try {
+        await api('orders.php', payload);
+        closeModal();
+        toast(order ? 'انحفظ التعديل ✓' : 'انضاف الطلب ✓');
+        await refresh();
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.hidden = false;
+        btn.disabled = false;
+      }
+    });
+  }
+
+  function addMonth(dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
+    if (!m) return '';
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    d.setMonth(d.getMonth() + 1);
+    const y = d.getFullYear(), mo = String(d.getMonth() + 1).padStart(2, '0'), da = String(d.getDate()).padStart(2, '0');
+    return `${y}-${mo}-${da}`;
+  }
+
+  function openSubModal(sub) {
+    const s = sub || { student: '', phone: '', package: PACKAGES[1].name, price: PACKAGES[1].price, start_date: '', renew_date: '', status: 'active', notes: '' };
+    const pkgList = PACKAGES.some((p) => p.name === s.package) || !s.package ? PACKAGES : [{ name: s.package, price: s.price }, ...PACKAGES];
+    openModal(sub ? `تعديل الاشتراك #${s.id}` : 'اشتراك جديد', `
+      <form id="subForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label>اسم الطالب *</label><input name="student" value="${esc(s.student)}" required maxlength="120"></div>
+          <div class="field"><label>رقم الهاتف / واتساب</label><input name="phone" dir="ltr" value="${esc(s.phone)}" maxlength="40" placeholder="05xxxxxxxx"></div>
+          <div class="field"><label>الباقة</label>
+            <select name="package">${pkgList.map((p) => `<option value="${esc(p.name)}" data-price="${p.price}" ${s.package === p.name ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+          </div>
+          <div class="field"><label>السعر الشهري (₪)</label><input name="price" type="number" min="0" step="0.5" value="${s.price ? esc(s.price) : ''}"></div>
+          <div class="field"><label>تاريخ البداية</label><input name="start_date" type="date" value="${esc(s.start_date)}"></div>
+          <div class="field"><label>تاريخ التجديد</label><input name="renew_date" type="date" value="${esc(s.renew_date)}"></div>
+          <div class="field"><label>الحالة</label>
+            <select name="status">${Object.entries(SUB_STATUS).map(([k, l]) => `<option value="${k}" ${s.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+          </div>
+          <div class="field full"><label>ملاحظات</label><textarea name="notes" maxlength="2000">${esc(s.notes)}</textarea></div>
+        </div>
+        <p class="modal-err" id="modalErr" hidden></p>
+        <div class="modal-actions">
+          <button class="btn btn-pink" type="submit">حفظ</button>
+          <button class="btn btn-ghost" type="button" data-modal-close>إلغاء</button>
+        </div>
+      </form>`);
+    const form = $('#subForm');
+    const pkgSel = form.querySelector('[name="package"]');
+    const priceInp = form.querySelector('[name="price"]');
+    const startInp = form.querySelector('[name="start_date"]');
+    const renewInp = form.querySelector('[name="renew_date"]');
+    pkgSel.addEventListener('change', () => {
+      const opt = pkgSel.selectedOptions[0];
+      const p = Number(opt && opt.dataset.price) || 0;
+      if (p > 0) priceInp.value = p;
+    });
+    startInp.addEventListener('change', () => {
+      if (startInp.value && !renewInp.value) renewInp.value = addMonth(startInp.value);
+    });
+    form.querySelector('[name="student"]').focus();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $('#modalErr');
+      err.hidden = true;
+      const fd = new FormData(form);
+      const payload = {
+        action: 'save',
+        id: sub ? sub.id : 0,
+        student: (fd.get('student') || '').trim(),
+        phone: (fd.get('phone') || '').trim(),
+        package: fd.get('package') || '',
+        price: fd.get('price') || 0,
+        start_date: fd.get('start_date') || '',
+        renew_date: fd.get('renew_date') || '',
+        status: fd.get('status') || 'active',
+        notes: (fd.get('notes') || '').trim()
+      };
+      if (!payload.student) { err.textContent = 'اسم الطالب مطلوب.'; err.hidden = false; return; }
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      try {
+        await api('subscriptions.php', payload);
+        closeModal();
+        toast(sub ? 'انحفظ التعديل ✓' : 'انضاف الاشتراك ✓');
+        await refresh();
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.hidden = false;
+        btn.disabled = false;
+      }
+    });
+  }
+
+  function openPasswordModal() {
+    openModal('تغيير كلمة المرور', `
+      <form id="pwForm" novalidate>
+        <div class="form-grid">
+          <div class="field full"><label>كلمة المرور الحالية</label><input name="current" type="password" autocomplete="current-password" required></div>
+          <div class="field"><label>كلمة المرور الجديدة (8 أحرف عالأقل)</label><input name="new" type="password" autocomplete="new-password" required minlength="8"></div>
+          <div class="field"><label>تأكيد الجديدة</label><input name="confirm" type="password" autocomplete="new-password" required minlength="8"></div>
+        </div>
+        <p class="modal-err" id="modalErr" hidden></p>
+        <div class="modal-actions">
+          <button class="btn btn-pink" type="submit">حفظ</button>
+          <button class="btn btn-ghost" type="button" data-modal-close>إلغاء</button>
+        </div>
+      </form>`);
+    const form = $('#pwForm');
+    form.querySelector('[name="current"]').focus();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $('#modalErr');
+      err.hidden = true;
+      const fd = new FormData(form);
+      const cur = fd.get('current') || '', neu = fd.get('new') || '', conf = fd.get('confirm') || '';
+      if (neu !== conf) { err.textContent = 'تأكيد كلمة المرور مش مطابق.'; err.hidden = false; return; }
+      try {
+        await api('auth.php', { action: 'change_password', current: cur, new: neu });
+        closeModal();
+        toast('تغيّرت كلمة المرور ✓');
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.hidden = false;
+      }
+    });
+  }
+
+  /* ---------- global actions ---------- */
+  document.addEventListener('click', async (e) => {
+    const viewBtn = e.target.closest('.side-nav [data-view]');
+    if (viewBtn) {
+      state.view = viewBtn.dataset.view;
+      render();
+      return;
+    }
+    const pwBtn = e.target.closest('[data-act="pw"]');
+    if (pwBtn) { openPasswordModal(); return; }
+    const loBtn = e.target.closest('[data-act="logout"]');
+    if (loBtn) {
+      try { await api('auth.php', { action: 'logout' }); } catch (err) { /* ignore */ }
+      state.authed = false;
+      state.orders = [];
+      state.subs = [];
+      state.stats = null;
+      render();
+    }
+  });
+
+  /* ---------- boot ---------- */
+  async function boot() {
+    try {
+      const res = await api('auth.php');
+      state.authed = !!res.authed;
+      if (state.authed) await loadAll();
+    } catch (err) {
+      state.authed = false;
+    }
+    state.ready = true;
+    render();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

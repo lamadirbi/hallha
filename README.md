@@ -4,7 +4,8 @@
 
 - **الشعار والهوية:** «حلّها» / HALLHA — «حلّها… وارتاح بالك.» — لكل التخصصات الجامعية، من 5 لـ 50 ₪.
 - **🔗 رابط الموقع (نظيف):** **https://hallha.abrdns.com** (على سيرفرك، HTTPS + شهادة Let's Encrypt تلقائية، بدون أي تحذيرات)
-- **نسخة احتياطية:** https://lamadirbi.github.io/hallha/ (GitHub Pages)
+- **🔐 لوحة التحكم:** **https://hallha.abrdns.com/dashboard/** (محمية بكلمة مرور — الطلبات والاشتراكات والإحصائيات، تفاصيلها بقسم 5)
+- **نسخة احتياطية:** https://lamadirbi.github.io/hallha/ (GitHub Pages — الموقع الثابت بس، بدون لوحة التحكم)
 - **الرابط القديم:** `hallha.169.58.236.15.nip.nu` → بيعمل تحويل تلقائي لـ `hallha.abrdns.com` (دومين `nip.nu` المشترك محظور عند Google Safe Browsing)
 - **مستودع GitHub:** https://github.com/lamadirbi/hallha
 - **دليل الصفحة (بايو، هايلايت، بوستات، قوالب ردود):** [`brand/launch-kit.md`](brand/launch-kit.md)
@@ -24,7 +25,7 @@
 | أعمالنا | 8 نماذج مع فلاتر (الكل / مشاريع برمجية / كويزات / واجبات): نظام الصالة الرياضية (C# + فيديو)، تحويل العملات (C#)، نظام مكتبة Java (ZIP قابل للتحميل)، TaskFlow (تطبيق ويب حي)، 3 كويزات (PDF + HTML)، واجب بخط اليد A4 (PDF + PNG) |
 | الأسعار `#pricing` | 4 أسعار فردية: كويز 5–10 ₪، واجب عادي 10–20 ₪، بخط اليد 15–25 ₪، مشروع برمجي 25–50 ₪ + **باقات الاشتراك الطلابي `#plans`** (3 باقات شهرية): باقة الكويزات 49 ₪، باقة الطالب 119 ₪ (الأكثر اشتراكاً)، باقة الترم الشاملة 229 ₪ — كل باقة بزر واتساب برسالة جاهزة |
 | طريقة الطلب | 4 خطوات + 4 مميزات + زر «اطلب خدمتك» |
-| **اطلب خدمتك `#request`** | نموذج طلب: الاسم، التخصص الجامعي، نوع الخدمة، المادة/المساق، موعد التسليم، كيف عرفت عنا، تفاصيل الخدمة → بيجهّز رسالة واتساب كاملة عالرقم 970592533678 ويفتحها بتبويب جديد (+ رابط احتياطي) |
+| **اطلب خدمتك `#request`** | نموذج طلب: الاسم، التخصص الجامعي، نوع الخدمة، المادة/المساق، موعد التسليم، كيف عرفت عنا، تفاصيل الخدمة → بيجهّز رسالة واتساب كاملة عالرقم 970592533678 ويفتحها بتبويب جديد (+ رابط احتياطي) + **بيبعت نسخة تلقائياً للوحة التحكم** (`/api/public-request.php`) |
 | الأسئلة الشائعة | 7 أسئلة أكورديون (منها «هل الخدمة لكل التخصصات ولا للهندسة بس؟» و«هل في باقات اشتراك شهرية للطلبة؟») |
 | تواصل | أزرار واتساب + بطاقات (واتساب مفعّل / انستغرام وفيسبوك بيتفعّلوا أول ما تنحط روابطهم) |
 | إضافات | قائمة موبايل، شريط تقدّم القراءة، زر للأعلى، أنيميشن ظهور، modal لكل عمل مع رابط عميق `#work-<id>` |
@@ -37,18 +38,27 @@
 ### الملفات المهمة
 ```
 hallha/
-├─ site/                          ← هذا اللي بيروح عالسيرفر
+├─ site/                          ← الموقع الثابت (بيروح عالسيرفر + gh-pages)
 │  ├─ index.html
 │  ├─ robots.txt
 │  ├─ assets/
 │  │  ├─ css/styles.css
 │  │  ├─ js/config.js             ← ⚙️ روابط التواصل (واتساب مفعّل / انستغرام / فيسبوك)
-│  │  ├─ js/app.js                ← الأزرار + نموذج الطلب → واتساب + أعمالنا/المودال
+│  │  ├─ js/app.js                ← الأزرار + نموذج الطلب → واتساب + API + أعمالنا/المودال
 │  │  ├─ fonts/                   ← خطوط محلية (بدون Google Fonts)
 │  │  ├─ img/logo-mark.svg, mascot.jpg, mascot-poses.jpg, og-cover.png, works/*.png
 │  │  └─ video/gym-demo.mp4       ← فيديو عرض الصالة الرياضية
 │  ├─ samples/                    ← TaskFlow الحي + الكويزات + بخط اليد
 │  └─ downloads/java-library.zip
+├─ dashboard/                     ← 🔐 لوحة التحكم (بتنرفع مع السيرفر بس — مش جزء من gh-pages)
+│  ├─ index.html                  ← واجهة عربية RTL بكاملها (دخول + نظرة عامة + طلبات + اشتراكات + تغيير كلمة المرور)
+│  └─ api/                        ← PHP 8.4 + SQLite (بتنرفع لمجلد /api/ بالـ web root)
+│     ├─ _bootstrap.php           ← الإعدادات + مخطط قاعدة البيانات + الجلسات + JSON/CSV helpers
+│     ├─ auth.php                 ← login/logout/change_password + حماية من المحاولات (5 غلط → قفل 5 دقايق)
+│     ├─ orders.php               ← CRUD الطلبات + فلترة/بحث + تصدير CSV
+│     ├─ subscriptions.php        ← CRUD الاشتراكات + تصدير CSV
+│     ├─ stats.php                ← إحصائيات النظرة العامة
+│     └─ public-request.php       ← استقبال طلبات نموذج الموقع (بدون تسجيل دخول + rate limit 10/10د لكل IP)
 ├─ brand/
 │  ├─ character/                  ← صور الشخصية (hero, poses, expressions, angles, turnaround) + README
 │  ├─ source/brand.html           ← مصدر تصاميم الهوية (بروفايل، غلاف، بوست، هايلايت)
@@ -107,8 +117,11 @@ window.HALLHA_CONFIG = {
 > **ملاحظة عن `nip.nu`:** Google Safe Browsing حاظر دومين `nip.nu` المشترك كامل (كل `*.nip.nu` بيطلع عليه «Dangerous site» بكرووم — حتى zikra/farah/aboodi/radarbusiness)، بينما الـ IP `169.58.236.15` نظيف. لهدا نقلنا HALLHA على `hallha.abrdns.com` وخلّينا `nip.nu` يعمل تحويل إله.
 
 **تفاصيل النشر عالسيرفر:**
-- Web root: `/www/wwwroot/hallha` (مالكه `www:www`).
-- Vhost الجديد: `/www/server/panel/vhost/nginx/hallha.abrdns.com.conf` — HTTP (acme + redirect) + HTTPS، **منفصل تماماً عن باقي المواقع**.
+- Web root: `/www/wwwroot/hallha` (مالكه `www:www`) — فيه `site/` (الموقع) + `dashboard/index.html` + `api/*.php`.
+- **قاعدة البيانات:** SQLite بملف `/www/wwwroot/hallha-data/hallha.sqlite` (خارج الـ web root نهائياً، المجلد `www:www` بصلاحيات `750`، وبيتصنع تلقائياً أول مرة). **للنسخ الاحتياطي:** انسخ هاد الملف.
+- Vhost الجديد: `/www/server/panel/vhost/nginx/hallha.abrdns.com.conf` — HTTP (acme + redirect) + HTTPS، **منفصل تماماً عن باقي المواقع**. فيه ببلوك 443:
+  - `location ^~ /api/` → بس الملفات المسموحة (`auth|orders|subscriptions|stats|public-request).php` بتتنفّذ عـ PHP-FPM 8.4 (`unix:/tmp/php-cgi-84.sock`)، وأي شي تاني تحت `/api/` بيرجّع 404 (حتى `_bootstrap.php`).
+  - `location ^~ /dashboard/` → فيه هيدرات `X-Robots-Tag: noindex, nofollow` + `Cache-Control: no-store` + HSTS.
 - Vhost القديم: `/www/server/panel/vhost/nginx/hallha.169.58.236.15.nip.nu.conf` — صار redirect فقط لـ `hallha.abrdns.com` + acme-challenge (للشهادة القديمة).
 - الشهادة: `/etc/letsencrypt/live/hallha.abrdns.com/` — certbot webroot + `certbot.timer` + renew hook بيعمل nginx reload (dry-run نجح). شهادة `hallha.169.58.236.15.nip.nu` لسا موجودة للتجديد بس.
 - HTTP → HTTPS redirect تلقائي + HSTS.
@@ -120,7 +133,7 @@ powershell -NoProfile -Command "Compress-Archive -Path 'site\*' -DestinationPath
 # ارفع hallha-site.zip لـ /tmp على السيرفر (scp/sftp)، وبعدها:
 unzip -oq /tmp/hallha-site.zip -d /www/wwwroot/hallha && chown -R www:www /www/wwwroot/hallha
 ```
-> بديل سريع لملف أو ملفين: `scp` مباشرة لـ `/www/wwwroot/hallha/...`.
+**بعد تعديل لوحة التحكم أو الـ API:** ارفع `dashboard/index.html` → `/www/wwwroot/hallha/dashboard/` وملفات `dashboard/api/*.php` → `/www/wwwroot/hallha/api/` ثم `chown -R www:www /www/wwwroot/hallha`. (مجلد `dashboard/` مش جوّا `site/` وما بينرفع على gh-pages أبداً.)
 
 **تحديث GitHub:**
 ```bash
@@ -143,7 +156,30 @@ git push -f origin gh-pages
 
 ---
 
-## 5) كيف تضيف شغل/نموذج جديد مستقبلاً؟
+## 5) 🔐 لوحة التحكم — https://hallha.abrdns.com/dashboard/
+
+واجهة عربية RTL بكاملها (ملف واحد `dashboard/index.html` + API PHP 8.4 + SQLite) بنفس هوية البراند.
+
+| القسم | شو بيعمل |
+|---|---|
+| تسجيل الدخول | كلمة مرور واحدة (`admin_password_hash` بجدول `settings`) — بعد 5 محاولات غلط بيتقفل الدخول 5 دقايق. الجلسة كوكي `hallha_dash` (HttpOnly + Secure + SameSite=Lax) |
+| نظرة عامة | بطاقات: طلبات جديدة / قيد التنفيذ / مكتملة (+إيرادها) / إجمالي (+هذا الشهر) / اشتراكات نشطة (+تجديد خلال 7 أيام) / إيراد شهري متوقع + آخر الطلبات + إجراءات سريعة |
+| الطلبات | بحث + فلتر بالحالة + جدول (تاريخ، طالب/تخصص/هاتف برابط واتساب، خدمة/مصدر، مادة/تفاصيل/ملاحظات، تسليم، سعر، حالة) + إضافة/تعديل modal + تغيير الحالة مباشرة + حذف + **تصدير CSV** (`?action=export`) |
+| الاشتراكات | بطاقات (نشط، إيراد شهري متوقع، تجديد خلال 7 أيام) + بحث/فلتر + جدول (طالب، باقة، سعر، بداية، تجديد، حالة) + إضافة/تعديل مع **باقات جاهزة** (الكويزات 49 / الطالب 119 / الترم الشاملة 229 / تفصيل خاص) بتملى السعر تلقائياً والتجديد = البداية + شهر + حذف + **تصدير CSV** |
+| كلمة المرور | تغيير من داخل اللوحة (الحالية + الجديدة 8 أحرف عالأقل) |
+
+- **الطلبات من الموقع:** نموذج «اطلب خدمتك» بيبعت `POST /api/public-request.php` (JSON، بدون تسجيل دخول، rate limit 10 طلبات/10 دقايق لكل IP، ورفض أي Origin غير `https://hallha.abrdns.com`) وبيظهر الطلب باللوحة فوراً بحالة «جديد» ومصدره «… — الموقع». الإرسال fire-and-forget فما بيأخّر أو يمنع فتح واتساب، وعلى GitHub Pages (بدون PHP) الفشل صامت.
+- **الأمان:** كل الـ API (ما عدا `auth.php` GET و`public-request.php`) بتطلب جلسة مصرّح فيها (401 غير هيك)؛ كل POST بيتحقّق من `Origin`؛ كل النصوص بتتنظّف وبحد أقصى للطول؛ الواجهة بتعمل HTML-escape لكل البيانات؛ قاعدة البيانات برا الـ web root.
+- **إعادة تعيين كلمة المرور من السيرفر** (لو نسيتها):
+  ```bash
+  /www/server/php/84/bin/php -r 'require "/www/wwwroot/hallha/api/_bootstrap.php"; $pdo = db(); set_setting($pdo, "admin_password_hash", password_hash("باسورد-جديد-قوي", PASSWORD_DEFAULT)); echo "done\n";'
+  chown -R www:www /www/wwwroot/hallha-data
+  ```
+- **تشغيل محلي للاختبار:** `HALLHA_DATA_DIR=... HALLHA_ALLOWED_ORIGIN=http://127.0.0.1:8099 php -S 127.0.0.1:8099 -t <مجلد فيه site + dashboard + api>` (الـ env vars اختيارية للتطوير بس؛ الإنتاج بيستخدم `/www/wwwroot/hallha-data` و`https://hallha.abrdns.com`).
+
+---
+
+## 6) كيف تضيف شغل/نموذج جديد مستقبلاً؟
 
 1. حط الصور/الملفات الجديدة داخل `site/assets/img/works/` و/أو `site/samples/…`.
 2. بـ `site/assets/js/app.js`: ضيف كائن جديد داخل `WORKS` (نفس الشكل: `cat`, `tags`, `title`, `lead`, `cover`, `facts`, `features`, `gallery`, `actions`…).
@@ -159,7 +195,7 @@ cp ../brand/exports/cover-1640x856.png ../site/assets/img/og-cover.png
 
 ---
 
-## 6) أدوات التطوير والفحص (اختياري — للمطور)
+## 7) أدوات التطوير والفحص (اختياري — للمطور)
 
 داخل `tools/` (محتاجة Node + Chrome على `C:/Program Files/Google/Chrome/Application/chrome.exe`):
 
@@ -174,11 +210,13 @@ node render-samples.js           # إعادة توليد أغلفة النماذ
 
 ---
 
-## 7) شو ناقص لإكمال الإطلاق؟
+## 8) شو ناقص لإكمال الإطلاق؟
 
 - [x] رقم الواتساب → مفعّل (`970592533678`).
 - [x] الموقع منشور على السيرفر بسب-دومين خاص + HTTPS.
 - [x] الكود على GitHub + نسخة GitHub Pages.
+- [x] لوحة تحكم محمية على `https://hallha.abrdns.com/dashboard/` (طلبات + اشتراكات + إحصائيات + CSV) وطلبات الموقع بتوصلها تلقائياً.
+- [ ] **تغيير كلمة مرور لوحة التحكم** (الابتدائية انبعتت بالشات) من زر «تغيير كلمة المرور» جوّا اللوحة.
 - [ ] **روابط انستغرام وفيسبوك** لما تفتح الصفحات → تنحط بـ `config.js` وتتفعّل البطاقات.
 - [ ] **تغيير باسوردات السيرفر** (root و aapanel) لأنها انبعتت بالشات — مستحسن تغييرها فوراً.
 - [x] سب-دومين نظيف على السيرفر: `hallha.abrdns.com` (CloudDNS) + HTTPS + تلقائي التجديد، والقديم `nip.nu` صار تحويل إله.

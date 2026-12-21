@@ -62,7 +62,14 @@ function assert(cond, msg) {
   console.log((cond ? '  ok  ' : ' FAIL ') + msg);
 }
 function watch(page, label) {
-  page.on('console', (m) => { if (m.type() === 'error') failures.push(`[${label}] console: ${m.text()}`); });
+  // The local static test server has no PHP, so /api/* 404s are expected here only.
+  const isLocalApi = (url) => /\/api\//.test(url) && /^http:\/\/127\.0\.0\.1:/.test(url);
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    const loc = m.location() ? m.location().url : '';
+    if (isLocalApi(loc)) return;
+    failures.push(`[${label}] console: ${m.text()}`);
+  });
   page.on('pageerror', (e) => failures.push(`[${label}] pageerror: ${e.message}`));
   page.on('requestfailed', (r) => {
     const err = r.failure() ? r.failure().errorText : '';
@@ -70,7 +77,9 @@ function watch(page, label) {
     if (err === 'net::ERR_ABORTED' && /\/assets\/video\//.test(r.url())) return;
     failures.push(`[${label}] requestfailed: ${r.url()} ${err}`);
   });
-  page.on('response', (r) => { if (r.status() >= 400) failures.push(`[${label}] HTTP ${r.status()} ${r.url()}`); });
+  page.on('response', (r) => {
+    if (r.status() >= 400 && !isLocalApi(r.url())) failures.push(`[${label}] HTTP ${r.status()} ${r.url()}`);
+  });
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
