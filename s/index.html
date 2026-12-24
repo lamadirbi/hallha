@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FDF4F8">
+<title>بطاقة الطالب — حلّها</title>
+<link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root {
+    --ink: #232A54; --ink-2: #2D3667; --paper: #FDF4F8; --card: #fff;
+    --pink: #F8A9CB; --pink-deep: #E75C93; --pink-soft: #FBE0EC;
+    --blue: #86A9F4; --blue-dark: #3E5FC4; --muted: #5C6288; --muted-2: #858AAF;
+    --green: #2E9E6B; --red: #D4494F; --line: rgba(35, 42, 84, .1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    color: var(--ink); font-size: 15px; line-height: 1.65; min-height: 100vh;
+    background:
+      radial-gradient(700px 420px at 90% 0%, #FBE0EC 0%, transparent 62%),
+      radial-gradient(620px 420px at 5% 100%, #E5ECFD 0%, transparent 62%),
+      var(--paper);
+  }
+  a { color: inherit; }
+  .num { font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif; direction: ltr; unicode-bidi: isolate; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(100% - 28px, 560px); margin: 0 auto; padding: 14px 0 38px; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 2px 14px; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; border-radius: 12px; box-shadow: 0 6px 14px rgba(35, 42, 84, .18); }
+  .brand b { font-family: 'Alexandria', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: -.03em; display: block; line-height: 1.1; }
+  .brand small { font-size: 11.5px; color: var(--muted); font-weight: 700; display: block; margin-top: 2px; }
+  .top-link { font-size: 13px; font-weight: 700; color: var(--ink); text-decoration: none; border: 1.5px solid var(--line); background: #fff; padding: 6px 13px; border-radius: 999px; }
+  .top-link:hover { border-color: var(--ink); }
+
+  .panel { background: #fff; border: 1.5px solid var(--line); border-radius: 26px; padding: 24px 20px; box-shadow: 0 18px 44px rgba(35, 42, 84, .08); }
+  .panel h1 { font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 23px; line-height: 1.3; letter-spacing: -.01em; }
+  .panel p.lead { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .code-form { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .code-form label { font-weight: 700; font-size: 13px; color: var(--muted); }
+  .code-form input {
+    width: 100%; text-align: center; font-family: 'Space Grotesk', monospace; font-weight: 700;
+    font-size: 24px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+    padding: 13px 12px; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); outline: none;
+  }
+  .code-form input:focus { border-color: var(--pink-deep); background: #fff; }
+  .btn-main {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    padding: 13px 18px; border-radius: 999px; border: 1.8px solid var(--ink);
+    background: var(--pink); color: var(--ink); font-family: inherit; font-weight: 800; font-size: 15.5px;
+    cursor: pointer; text-decoration: none; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  .btn-main:hover { background: #FBC2DA; transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn-wa { background: #25D366; border-color: #128C4A; box-shadow: 3px 3px 0 #128C4A; color: #08311B; }
+  .btn-wa:hover { background: #3BE07A; }
+  .form-err { margin-top: 12px; color: var(--red); font-weight: 700; font-size: 13.5px; background: #FDECEC; border: 1.5px solid rgba(212, 73, 79, .25); border-radius: 14px; padding: 9px 13px; }
+
+  .loading { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 42px 10px; color: var(--muted); font-weight: 700; }
+  .spinner { width: 38px; height: 38px; border-radius: 50%; border: 4px solid var(--pink-soft); border-top-color: var(--pink-deep); animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- visa-like card ---------- */
+  .vcard { position: relative; border-radius: 26px; padding: 20px 20px 24px; color: #fff; overflow: hidden; box-shadow: 0 22px 46px rgba(13, 16, 40, .38); isolation: isolate; }
+  .vcard::before, .vcard::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; }
+  .vcard::before { width: 330px; height: 330px; top: -160px; left: -90px; background: radial-gradient(circle, rgba(255, 255, 255, .22), transparent 68%); }
+  .vcard::after { width: 300px; height: 300px; bottom: -170px; right: -80px; background: radial-gradient(circle, var(--glow, rgba(255, 255, 255, .2)), transparent 68%); }
+  .vcard-ring { position: absolute; width: 240px; height: 240px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .14); left: -70px; bottom: -110px; pointer-events: none; }
+  .theme-rose { background: linear-gradient(135deg, #2B0B1F 0%, #6B1745 55%, #A02A62 100%); --accent: #FFC9D9; --accent-2: #FFE4EC; --glow: rgba(248, 169, 203, .32); }
+  .theme-sapphire { background: linear-gradient(135deg, #0A163D 0%, #142C74 55%, #1F449F 100%); --accent: #9DBBFF; --accent-2: #DCE8FF; --glow: rgba(134, 169, 244, .34); }
+  .theme-gold { background: linear-gradient(135deg, #15151B 0%, #2A2214 55%, #4A3A1E 100%); --accent: #F3CF7F; --accent-2: #FFE7B0; --glow: rgba(243, 207, 127, .3); }
+  .theme-emerald { background: linear-gradient(135deg, #06241F 0%, #0B4034 55%, #136050 100%); --accent: #EAD9A8; --accent-2: #FFF3D2; --glow: rgba(234, 217, 168, .28); }
+  .vc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vc-brand { display: inline-flex; align-items: center; gap: 10px; }
+  .vc-brand img { width: 44px; height: 44px; border-radius: 13px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .22); }
+  .vc-brand b { font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 20px; display: block; line-height: 1.1; }
+  .vc-brand small { font-family: 'Space Grotesk', sans-serif; font-size: 9.5px; letter-spacing: .22em; opacity: .7; display: block; margin-top: 3px; }
+  .vc-chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 800; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); color: var(--accent-2); }
+  .vc-chip.off { background: rgba(255, 110, 110, .25); border-color: rgba(255, 150, 150, .5); color: #FFD5D5; }
+  .vc-cardno { margin-top: 16px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .16em; opacity: .85; }
+  .vc-pkg { font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 32px; line-height: 1.25; margin-top: 8px; color: #fff; }
+  .vc-sub { font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 2px; }
+  .vc-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 20px; }
+  .vc-label { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; opacity: .65; display: block; margin-bottom: 2px; }
+  .vc-name { font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.3; max-width: 290px; overflow-wrap: anywhere; }
+  .vc-until { text-align: left; flex: none; }
+  .vc-until b { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; display: block; direction: ltr; unicode-bidi: isolate; }
+
+  /* ---------- balance ---------- */
+  .balance { background: #fff; border: 1.5px solid var(--line); border-radius: 24px; padding: 18px 18px 16px; margin: -14px 10px 0; position: relative; box-shadow: 0 16px 34px rgba(35, 42, 84, .1); }
+  .balance-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .balance-head span { font-weight: 700; font-size: 13.5px; color: var(--muted); }
+  .balance-head small { font-size: 12.5px; color: var(--muted-2); font-weight: 700; }
+  .balance-num { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; }
+  .balance-num b { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.05; color: var(--ink); direction: ltr; unicode-bidi: isolate; }
+  .balance-num span { font-weight: 700; font-size: 15px; color: var(--muted); }
+  .balance-num.zero b { color: var(--red); }
+  .bar { height: 12px; border-radius: 999px; background: #F0ECF3; overflow: hidden; margin-top: 10px; direction: ltr; }
+  .bar i { display: block; height: 100%; margin-left: auto; border-radius: 999px; background: linear-gradient(90deg, var(--pink-deep), var(--blue-dark)); transition: width .5s ease; }
+  .balance.zero .bar i { background: var(--red); }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .tile { border-radius: 16px; background: var(--paper); border: 1.5px solid var(--line); padding: 10px 12px; }
+  .tile small { display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .tile b { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .tile.used b { color: var(--blue-dark); }
+  .tile.left b { color: var(--green); }
+  .tile.used.zero b { color: var(--muted-2); }
+  .tile.left.none b { color: var(--red); }
+  .notice { margin-top: 12px; border-radius: 14px; padding: 10px 13px; font-weight: 700; font-size: 13.5px; }
+  .notice.warn { background: #FDECEC; color: #A93036; border: 1.5px solid rgba(212, 73, 79, .25); }
+  .notice.info { background: #FFF6E3; color: #8A5A0B; border: 1.5px solid rgba(245, 165, 36, .35); }
+
+  /* ---------- meta ---------- */
+  .sec { background: #fff; border: 1.5px solid var(--line); border-radius: 24px; padding: 18px; margin-top: 14px; }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .sec-head h2 { font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 17px; }
+  .refresh { border: 1.5px solid var(--line); background: var(--paper); border-radius: 999px; padding: 5px 12px; font-family: inherit; font-weight: 700; font-size: 12.5px; color: var(--ink); cursor: pointer; }
+  .refresh:hover { border-color: var(--ink); }
+  .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+  .meta-row:last-child { border-bottom: 0; }
+  .meta-row span { color: var(--muted); font-weight: 700; font-size: 13px; }
+  .meta-row b { font-weight: 700; text-align: left; overflow-wrap: anywhere; }
+  .meta-row b.num { font-weight: 600; }
+
+  /* ---------- history ---------- */
+  .hist { list-style: none; }
+  .hist li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .hist li:last-child { border-bottom: 0; }
+  .h-delta { flex: none; min-width: 46px; text-align: center; border-radius: 999px; padding: 3px 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; direction: ltr; }
+  .h-delta.minus { background: var(--pink-soft); color: #B23468; }
+  .h-delta.plus { background: #DFF3E8; color: #1F7A51; }
+  .h-delta.zero { background: #E4ECFD; color: var(--blue-dark); font-size: 11.5px; font-family: 'IBM Plex Sans Arabic', sans-serif; }
+  .h-body { min-width: 0; flex: 1; }
+  .h-body b { display: block; font-size: 13.5px; font-weight: 700; }
+  .h-body small { display: block; font-size: 12px; color: var(--muted-2); font-weight: 600; }
+  .empty { color: var(--muted); font-size: 13.5px; font-weight: 600; padding: 8px 0 4px; }
+
+  /* ---------- CTA + footer ---------- */
+  .cta { margin-top: 14px; border-radius: 24px; padding: 20px 18px; background: linear-gradient(135deg, #232A54, #2D3667); color: #fff; position: relative; overflow: hidden; }
+  .cta::after { content: ''; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(248, 169, 203, .35), transparent 70%); top: -80px; left: -50px; }
+  .cta h2 { font-family: 'Alexandria', sans-serif; font-weight: 800; font-size: 18px; position: relative; z-index: 1; }
+  .cta p { color: #C9D0EA; font-size: 13.5px; margin-top: 4px; position: relative; z-index: 1; }
+  .cta .btn-main { margin-top: 14px; position: relative; z-index: 1; }
+  .scope { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 10px; }
+  .foot { text-align: center; color: var(--muted-2); font-size: 12.5px; font-weight: 600; margin-top: 18px; }
+  .foot a { color: var(--ink); font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      <img src="../assets/img/logo-mark.svg" alt="">
+      <span><b>حلّها</b><small>بطاقة الطالب</small></span>
+    </a>
+    <a class="top-link" href="../index.html">الموقع الرئيسي</a>
+  </header>
+  <main id="app"><div class="panel"><div class="loading"><span class="spinner"></span>عمّ نحمّل بطاقتك…</div></div></main>
+  <footer class="foot">© <span id="year"></span> حلّها — لكل التخصصات الجامعية · <a href="../index.html">hallha.abrdns.com</a></footer>
+</div>
+<script src="../assets/js/config.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const app = $('#app');
+  const cfg = window.HALLHA_CONFIG || {};
+  const waNum = String(cfg.whatsapp || '').replace(/\D/g, '');
+  const yearEl = $('#year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  function themeFor(pkg) {
+    const p = String(pkg || '');
+    if (/فصل/.test(p)) return 'theme-gold';
+    if (/شهرين/.test(p)) return 'theme-sapphire';
+    if (/شهر/.test(p)) return 'theme-rose';
+    if (/تفصيل|خاص/.test(p)) return 'theme-emerald';
+    return 'theme-gold';
+  }
+
+  function normCode(v) {
+    return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+  }
+
+  function cardCode(code) {
+    const c = normCode(code);
+    return 'HLH-' + (c.slice(0, 4) || '••••') + '-' + (c.slice(4, 8) || '••••');
+  }
+
+  function fmtDate(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : '—';
+  }
+
+  function fmtDateTime(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s || '');
+    return m ? `${m[3]}/${m[2]}/${m[1]} · ${m[4]}:${m[5]}` : (s || '—');
+  }
+
+  function pathCode() {
+    const m = /^\/s\/([A-Za-z0-9]{4,16})\/?$/.exec(location.pathname);
+    if (m) return normCode(m[1]);
+    return normCode(new URLSearchParams(location.search).get('code') || '');
+  }
+
+  function renderLookup(prefill, error) {
+    app.innerHTML = `
+      <div class="panel">
+        <h1>اعرض بطاقتك</h1>
+        <p class="lead">اكتب كود البطاقة الموجود تحت الباركود بصورة الفيزا كارد، أو امسح الباركود بكاميرا جوالك.</p>
+        <form class="code-form" id="codeForm" novalidate>
+          <label for="codeInput">كود البطاقة</label>
+          <input id="codeInput" name="code" dir="ltr" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="7K3M9QAX" value="${esc(prefill || '')}">
+          <button class="btn-main" type="submit">اعرض بطاقتي</button>
+        </form>
+        <p class="form-err" id="codeErr" ${error ? '' : 'hidden'}>${esc(error || '')}</p>
+      </div>`;
+    const form = $('#codeForm');
+    const input = $('#codeInput');
+    const err = $('#codeErr');
+    if (!prefill) input.focus();
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = normCode(input.value);
+      err.hidden = true;
+      if (code.length < 4) {
+        err.textContent = 'اكتب كود البطاقة كامل (8 أحرف وأرقام).';
+        err.hidden = false;
+        input.focus();
+        return;
+      }
+      input.value = code;
+      if (location.pathname.startsWith('/s/')) {
+        try { history.replaceState(null, '', '/s/' + code); } catch (ex) { /* noop */ }
+      }
+      load(code);
+    });
+  }
+
+  function renderLoadError(message, code) {
+    app.innerHTML = `
+      <div class="panel">
+        <h1>ما قدرنا نحمّل البطاقة</h1>
+        <p class="lead">${esc(message || 'صار خطأ غير متوقع.')}</p>
+        <button class="btn-main" type="button" id="retryBtn" style="margin-top:16px">جرّب مرة ثانية</button>
+        <button class="btn-main" type="button" id="backBtn" style="margin-top:10px;background:#fff;border-color:var(--line);box-shadow:none">اكتب كود ثاني</button>
+      </div>`;
+    $('#retryBtn').addEventListener('click', () => load(code));
+    $('#backBtn').addEventListener('click', () => renderLookup(code, ''));
+  }
+
+  function historyHTML(history) {
+    if (!history || !history.length) {
+      return '<p class="empty">ما في استخدامات بعد — رصيدك كامل!</p>';
+    }
+    return '<ul class="hist">' + history.map((h) => {
+      const d = Number(h.delta) || 0;
+      const cls = d < 0 ? 'minus' : (d > 0 ? 'plus' : 'zero');
+      const label = d < 0 ? ('−' + Math.abs(d)) : (d > 0 ? ('+' + d) : 'تجديد');
+      return `<li>
+        <span class="h-delta ${cls}">${esc(label)}</span>
+        <div class="h-body">
+          <b>${esc(h.reason || (d < 0 ? 'خصم كويز/مشروع' : d > 0 ? 'إرجاع رصيد' : 'تجديد الباقة'))}</b>
+          <small class="num">${esc(fmtDateTime(h.created_at))}</small>
+        </div>
+      </li>`;
+    }).join('') + '</ul>';
+  }
+
+  function renderStudent(s) {
+    const theme = themeFor(s.package);
+    const quota = Number(s.quota) || 0;
+    const used = Number(s.used) || 0;
+    const remaining = Number(s.remaining) || 0;
+    const pct = quota > 0 ? Math.max(0, Math.min(100, Math.round((remaining / quota) * 100))) : 0;
+    const active = !!s.active;
+    const zeroLeft = remaining <= 0;
+    const waMsg = `مرحباً حلّها 👋\nبدي أستخدم بطاقة باقتي — كود الطالب: ${s.code}\nالاسم: ${s.name}`;
+    const waLink = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}` : '../index.html#contact';
+
+    document.title = `بطاقة ${s.name} — حلّها`;
+
+    let notices = '';
+    if (!active) {
+      notices += `<div class="notice warn">البطاقة مش فعّالة حاليًا (الباقة منتهية أو موقوفة) — جدّد باقتك لتكمّل استخدام الرصيد.</div>`;
+    }
+    if (zeroLeft) {
+      notices += `<div class="notice info">خلص رصيدك من هالباقة — جدّدها أو اطلب كويز/واجب لحاله.</div>`;
+    } else if (active && remaining <= 3) {
+      notices += `<div class="notice info">رصيدك قرّب يخلص — ضلّك ${remaining} بس. جدّد باقتك قبل ما تخلص!</div>`;
+    }
+
+    app.innerHTML = `
+      <section class="vcard ${theme}" aria-label="بطاقة الطالب">
+        <span class="vcard-ring" aria-hidden="true"></span>
+        <div class="vc-top">
+          <div class="vc-brand">
+            <img src="../assets/img/logo-mark.svg" alt="">
+            <div><b>حلّها</b><small>HALLHA · STUDENT CARD</small></div>
+          </div>
+          <span class="vc-chip ${active ? '' : 'off'}">${active ? 'فعّالة' : 'منتهية'}</span>
+        </div>
+        <div class="vc-cardno">${esc(cardCode(s.code))}</div>
+        <div class="vc-pkg">${esc(s.package)}</div>
+        <div class="vc-sub">باقة طلابية · حتى ${esc(quota)} كويز / مشروع</div>
+        <div class="vc-foot">
+          <div>
+            <span class="vc-label">الطالب</span>
+            <div class="vc-name">${esc(s.name)}</div>
+          </div>
+          <div class="vc-until">
+            <span class="vc-label">صالحة حتى</span>
+            <b>${esc(fmtDate(s.renew_date))}</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="balance ${zeroLeft ? 'zero' : ''}" aria-label="الرصيد">
+        <div class="balance-head">
+          <span>الرصيد المتبقي</span>
+          <small>من أصل ${esc(quota)} كويز/مشروع</small>
+        </div>
+        <div class="balance-num ${zeroLeft ? 'zero' : ''}"><b>${esc(remaining)}</b><span>متبقي</span></div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${esc(quota)}" aria-valuenow="${esc(remaining)}" aria-label="نسبة الرصيد المتبقي"><i style="width:${pct}%"></i></div>
+        <div class="tiles">
+          <div class="tile used ${used === 0 ? 'zero' : ''}"><small>منفّذ</small><b>${esc(used)}</b></div>
+          <div class="tile left ${zeroLeft ? 'none' : ''}"><small>متبقي</small><b>${esc(remaining)}</b></div>
+        </div>
+        ${notices}
+      </section>
+
+      <section class="sec" aria-label="تفاصيل البطاقة">
+        <div class="sec-head"><h2>تفاصيل البطاقة</h2><button class="refresh" type="button" id="refreshBtn">تحديث الرصيد</button></div>
+        <div class="meta-row"><span>الطالب</span><b>${esc(s.name)}</b></div>
+        ${s.major ? `<div class="meta-row"><span>التخصص</span><b>${esc(s.major)}</b></div>` : ''}
+        <div class="meta-row"><span>الباقة</span><b>${esc(s.package)}</b></div>
+        <div class="meta-row"><span>الحصة الكاملة</span><b class="num">${esc(quota)} كويز / مشروع</b></div>
+        <div class="meta-row"><span>تاريخ البداية</span><b class="num">${esc(fmtDate(s.start_date))}</b></div>
+        <div class="meta-row"><span>صالحة حتى</span><b class="num">${esc(fmtDate(s.renew_date))}</b></div>
+        <div class="meta-row"><span>كود البطاقة</span><b class="num">${esc(cardCode(s.code))}</b></div>
+      </section>
+
+      <section class="sec" aria-label="سجل الاستخدام">
+        <div class="sec-head"><h2>سجل الاستخدام</h2></div>
+        ${historyHTML(s.history)}
+      </section>
+
+      <section class="cta" aria-label="تواصل معنا">
+        <h2>بدك كويز أو واجب جديد؟</h2>
+        <p>ابعثلنا كود بطاقتك مع طلبك عالواتساب ومنخصمه من رصيدك مباشرة.</p>
+        <a class="btn-main btn-wa" href="${esc(waLink)}" target="_blank" rel="noopener">راسلنا على واتساب</a>
+      </section>
+      <p class="scope">🎓 لكل التخصصات الجامعية</p>`;
+
+    $('#refreshBtn').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      btn.textContent = 'عمّ نحدّث…';
+      const ok = await load(s.code, true);
+      if (!ok) {
+        btn.disabled = false;
+        btn.textContent = 'تحديث الرصيد';
+      }
+    });
+  }
+
+  async function load(code, silent) {
+    const c = normCode(code);
+    if (!silent && !app.querySelector('.vcard')) {
+      app.innerHTML = '<div class="panel"><div class="loading"><span class="spinner"></span>عمّ نحمّل بطاقتك…</div></div>';
+    }
+    let res, data;
+    try {
+      res = await fetch('/api/student.php?code=' + encodeURIComponent(c), { cache: 'no-store' });
+      data = await res.json();
+    } catch (err) {
+      renderLoadError('تعذّر الاتصال بالسيرفر — تأكد من الإنترنت وجرّب مرة ثانية.', c);
+      return false;
+    }
+    if (!res.ok || !data || !data.ok) {
+      const msg = (data && data.error) || 'صار خطأ غير متوقع.';
+      if (res.status === 404 || res.status === 422) {
+        renderLookup(c, msg);
+      } else {
+        renderLoadError(msg, c);
+      }
+      return false;
+    }
+    renderStudent(data.student);
+    return true;
+  }
+
+  const initial = pathCode();
+  if (initial.length >= 4) {
+    load(initial);
+  } else {
+    renderLookup('', '');
+  }
+})();
+</script>
+</body>
+</html>

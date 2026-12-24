@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كويز أساسيات Python — نموذج حلّها</title>
+<meta name="description" content="نموذج كويز Python مع مفتاح الإجابات وشرح مختصر — من أعمال برتفوليو حلّها.">
+<link rel="icon" href="../../assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+<div class="screen-bar">
+  <a class="back-link" href="../../index.html#works">→ الرجوع للبرتفوليو</a>
+  <button class="print-btn" type="button" onclick="window.print()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1.5"/></svg>
+    طباعة / حفظ PDF
+  </button>
+</div>
+
+<main class="sheet">
+  <header class="quiz-head">
+    <a class="brand" href="../../index.html">
+      <img src="../../assets/img/logo-mark.svg" alt="شعار حلّها">
+      <span><b>حلّها</b><small>نماذج حلول وكويزات للطلاب</small></span>
+    </a>
+    <span class="head-tag"><i></i> نموذج من برتفوليو حلّها</span>
+  </header>
+
+  <section class="quiz-title">
+    <span class="kicker">Python · Quiz 01</span>
+    <h1>كويز أساسيات لغة Python</h1>
+    <p>عشرة أسئلة اختيار من متعدد تغطي أنواع البيانات، العمليات، الدوال، والتحكم بالمسار — مع مفتاح إجابات وشرح مختصر في نهاية الملف.</p>
+    <div class="meta-row">
+      <span class="meta">عدد الأسئلة: <b>10</b></span>
+      <span class="meta">الوقت المقترح: <b>20</b> دقيقة</span>
+      <span class="meta">الدرجة: <b>10</b> درجات</span>
+      <span class="meta">المستوى: مبتدئ</span>
+    </div>
+    <div class="instructions"><b>تعليمات:</b> اختر إجابة واحدة صحيحة لكل سؤال. لا تستخدم مترجم Python أثناء الحل — جرّب تتتبع الكود بنفسك أولاً، ثم راجع مفتاح الإجابات.</div>
+  </section>
+
+  <section class="q-list" aria-label="أسئلة الكويز">
+    <article class="q">
+      <div class="q-head"><span class="q-num">1</span><div class="q-text">ما ناتج تنفيذ الكود التالي؟ <code>print(7 // 2)</code></div></div>
+      <div class="options">
+        <div class="opt"><span class="letter">أ</span><code>3.5</code></div>
+        <div class="opt"><span class="letter">ب</span><code>3</code></div>
+        <div class="opt"><span class="letter">ج</span><code>4</code></div>
+        <div class="opt"><span class="letter">د</span><code>1</code></div>
+      </div>
+    </article>
+
+    <article class="q">
+      <div class="q-head"><span class="q-num">2</span><div class="q-text">أي مما يلي يُعدّ نوع بيانات قابلاً للتعديل (Mutable)؟</div></div>
+      <div class="options">
+        <div class="opt"><span class="letter">أ</span><code>tuple</code></div>
+        <div class="opt"><span class="letter">ب</span><code>str</code></div>
+        <div class="opt"><span class="letter">ج</span><code>list</code></div>
+        <div class="opt"><span class="letter">د</span><code>int</code></div>
+      </div>
+    </article>
+
+    <article class="q">
+      <div class="q-head"><span class="q-num">3</span><div class="q-text">ما ناتج تنفيذ الكود التالي؟ <code>print("Python"[0:3])</code></div></div>
+      <div class="options">
+        <div class="opt"><span class="letter">أ</span><code>Pyt</code></div>
+        <div class="opt"><span class="letter">ب</span><code>Pyth</code></div>
+        <div class="opt"><span class="letter">ج</span><code>yth</code></div>
+        <div class="opt"><span class="letter">د</span><code>Python</code></div>
+      </div>
+    </article>
+
+    <article class="q">
+      <div class="q-head"><span class="q-num">4</span><div class="q-text">ما ناتج تنفيذ الكود التالي؟ <code>print(len([1, 2, 3, 4]))</code></div></div>
+      <div class="options">
+        <div class="opt"><span class="letter">أ</span><code>3</code></div>
+        <div class="opt"><span class="letter">ب</span><code>4</code></div>
+        <div class="opt"><span class="letter">ج</span><code>5</code></div>
+        <div class="opt"><span class="letter">د</span>رسالة خطأ</div>
+      </div>
+    </article>
+
+    <article class="q">
+      <div class="q-head"><span class="q-num">5</span><div class="q-text">أي كلمة مفتاحية تُستخدم لتعريف دالة (Function) في Python؟</div></div>
+      <div class="options">
+        <div class="opt"><span class="letter">أ</span><code>func</code></div>
+        <div class="opt"><span class="letter">ب</span><code>def</code></div>
+        <div class="opt"><span class="letter">ج</span><code>function</code></div>
+        <div class="opt"><span class="letter">د</span><code>lambda</code></div>
+      </div>
+    </article>
+
+    <article class="q">
+      <div class="q-head"><span class="q-num">6</span><div class="q-text">ما ناتج تنفيذ الكود التالي؟</div></div>
+      <pre class="codeblock">x = [10, 20, 30]
+x.append(40)
+print(x[-1])</pre>
+      <div class="options">
+        <div class="opt"><span class="letter">أ</span><code>10</code></div>
+        <div class="opt"><span class="letter">ب</span><code>30</code></div>
+        <div class="opt"><span class="letter">ج</span><code>40</code></div>
+        <div class="opt"><span class="letter">د</span>رسالة خطأ</div>
+      </div>
+    </article>
+
+    <article class="q">
+      <div class="q-head"><span class="q-num">7</span><div class="q-text">ما ناتج تنفيذ الكود التالي؟ <code>print(10 &gt; 5 and 3 &gt; 7)</code></div></div>
+      <div class="options">
+        <div class="opt"><span class="letter">أ</span><code>True</code></div>
+        <div class="opt"><span class="letter">ب</span><code>False</code></div>
+        <div class="opt"><span class="letter">ج</span><code>10</code></div>
+        <div class="opt"><span class="letter">د</span>رسالة خطأ</div>
+      </div>
+    </article>
+
+    <article class="q">
+      <div class="q-head"><span class="q-num">8</span><div class="q-text">أي تركيب يُستخدم للتعامل مع الأخطاء (Exceptions) في Python؟</div></div>
+      <div class="options">
+        <div class="opt"><span class="letter">أ</span><code>try / except</code></div>
+        <div class="opt"><span class="letter">ب</span><code>if / else</code></div>
+        <div class="opt"><span class="letter">ج</span><code>for / in</code></div>
+        <div class="opt"><span class="letter">د</span><code>switch / case</code></div>
+      </div>
+    </article>
+
+    <article class="q">
+      <div class="q-head"><span class="q-num">9</span><div class="q-text">ما ناتج تنفيذ الكود التالي؟ <code>print(3 * "ab")</code></div></div>
+      <div class="options">
+        <div class="opt"><span class="letter">أ</span><code>ababab</code></div>
+        <div class="opt"><span class="letter">ب</span><code>ab3</code></div>
+        <div class="opt"><span class="letter">ج</span><code>33ab</code></div>
+        <div class="opt"><span class="letter">د</span>رسالة خطأ</div>
+      </div>
+    </article>
+
+    <article class="q">
+      <div class="q-head"><span class="q-num">10</span><div class="q-text">ما ناتج تنفيذ الكود التالي؟</div></div>
+      <pre class="codeblock">def add(a, b=2):
+    return a + b
+
+print(add(5))</pre>
+      <div class="options">
+        <div class="opt"><span class="letter">أ</span><code>5</code></div>
+        <div class="opt"><span class="letter">ب</span><code>7</code></div>
+        <div class="opt"><span class="letter">ج</span><code>2</code></div>
+        <div class="opt"><span class="letter">د</span>رسالة خطأ TypeError</div>
+      </div>
+    </article>
+  </section>
+
+  <section class="answer-key" aria-label="مفتاح الإجابات">
+    <div class="key-head">
+      <h2><span class="key-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#10162F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span> مفتاح الإجابات والشرح</h2>
+      <span class="note">نموذج توضيحي — حلّها</span>
+    </div>
+    <table class="key-table">
+      <thead><tr><th>#</th><th>الإجابة</th><th>الشرح المختصر</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><span class="ans">ب</span></td><td>العامل <code>//</code> هو القسمة الصحيحة (Floor Division)، فيعطي <code>3</code> ويُهمل الكسر.</td></tr>
+        <tr><td>2</td><td><span class="ans">ج</span></td><td>القوائم <code>list</code> قابلة للتعديل بعد الإنشاء، بينما <code>tuple</code> و<code>str</code> و<code>int</code> غير قابلة للتعديل.</td></tr>
+        <tr><td>3</td><td><span class="ans">أ</span></td><td>التقطيع <code>[0:3]</code> يبدأ من الفهرس 0 وينتهي قبل الفهرس 3، أي المحارف <code>Pyt</code>.</td></tr>
+        <tr><td>4</td><td><span class="ans">ب</span></td><td>الدالة <code>len()</code> تُعيد عدد العناصر في القائمة، وعددها 4.</td></tr>
+        <tr><td>5</td><td><span class="ans">ب</span></td><td>تُعرَّف الدوال في Python بالكلمة المفتاحية <code>def</code> متبوعة باسم الدالة والقوسين.</td></tr>
+        <tr><td>6</td><td><span class="ans">ج</span></td><td><code>append(40)</code> تضيف العنصر في نهاية القائمة، والفهرس <code>-1</code> يشير إلى آخر عنصر وهو 40.</td></tr>
+        <tr><td>7</td><td><span class="ans">ب</span></td><td>العامل <code>and</code> يحتاج تحقق الشرطين معاً؛ الشرط الثاني <code>3 &gt; 7</code> خاطئ، فالناتج <code>False</code>.</td></tr>
+        <tr><td>8</td><td><span class="ans">أ</span></td><td>نستخدم <code>try</code> لتنفيذ الكود و<code>except</code> لالتقاط الخطأ والتعامل معه دون توقف البرنامج.</td></tr>
+        <tr><td>9</td><td><span class="ans">أ</span></td><td>ضرب النص في عدد صحيح يكرر النص: <code>"ab"</code> ثلاث مرات = <code>"ababab"</code>.</td></tr>
+        <tr><td>10</td><td><span class="ans">ب</span></td><td>القيمة الافتراضية <code>b=2</code> تُستخدم عند عدم تمرير وسيط ثانٍ، فالناتج <code>5 + 2 = 7</code>.</td></tr>
+      </tbody>
+    </table>
+    <footer class="quiz-foot">
+      <span class="brand-mini"><img src="../../assets/img/logo-mark.svg" alt=""> حلّها — واجبات · كويزات · مشاريع برمجية</span>
+      <span>من 5 إلى 50 شيكل حسب الواجب</span>
+    </footer>
+  </section>
+</main>
+</body>
+</html>
